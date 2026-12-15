@@ -1,0 +1,271 @@
+[
+ {
+  "src": "tutorial",
+  "cat": "Introduction",
+  "q": "What the MCMCtree tutorials cover and what you need before starting",
+  "a": "MCMCTree performs Bayesian estimation of species divergence times using soft fossil\nconstraints[11] under various molecular clock models[6, 7, 11]. The general theory of molecular\ndating is given in chapter 7 of Yang[9] and in dos Reis and Yang[4]. A general review of Bayesian\nclock dating is given in [1]. The program uses for input a sequence alignment (nucleotide or protein), a phylogenetic tree with fossil calibrations, and a control file (usually called mcmctree.ctl) that\ncontains the instructions for the program. MCMCTree is part of the PAML package[10].\nIt is assumed that you have some basic knowledge of using the command line in Windows or Unix\nsystems (e.g. Linux and MacOS). You need to download and install the PAML package from\nhttp://abacus.gene.ucl.ac.uk/software/paml.html.\nMake sure you have the latest version, currently 4.9e (as of March 2017). There are executables for\nWindows (*.exe) but Unix users may need to compile the programs. Please follow the instructions in\nthe PAML website to modify your operating system PATH variable (see “Downloading and Setting up\nPAML” section). This is necessary so that you can call the programs from the command line without\nhaving to type their full folder (path) location.",
+  "alt": [
+   "MCMCtree tutorial",
+   "how to start with MCMCtree",
+   "getting started with divergence time estimation"
+  ],
+  "kw": [
+   "tutorial",
+   "mcmctree",
+   "installation",
+   "path"
+  ]
+ },
+ {
+  "src": "tutorial",
+  "cat": "Tutorial 1: Divergence time of apes",
+  "q": "Tree file with fossil calibrations for MCMCtree",
+  "a": "In this tutorial we will analyze a data set of mitochondrial protein-coding genes for 7 ape species.\nThis is the same data set analyzed by Yang and Rannala[11], and is included in the PAML[10] release (examples/DatingSoftBound). File “mtCDNApri123.txt” contains the nucleotide alignment.\nThe alignment is divided into 3 partitions corresponding to the 1st, 2nd and 3rd codon sites. File\n“mtCDNApri.trees” contains the phylogenetic tree relating the 7 species with the fossil calibrations.\nThe tree file looks like this\n7 1\n((((human, (chimpanzee, bonobo)) '>.06<.08', gorilla),\n(orangutan, sumatran)) '>.12<.16', gibbon);\n//end of file\n((((human, (chimpanzee, bonobo)) 'B(.06, .08)', gorilla),\n(orangutan, sumatran)) 'B(.12, .16)', gibbon);\n\nThe first line has the number of species (7) and the number of trees (1). Then the tree in Newick format\nis given. The tree must not have branch lengths. The tree has two fossil calibrations, one for the most\nrecent common ancestor of human-chimp: ’> .06 < .08’ and another for the most recent common\nancestor of the greater apes: ’> .12 < .16’. The time unit is 100 Million years (Myr). So the first\ncalibration restricts the common ancestor of human-chimp to be between 6-8 Myr ago. Calibration\nbounds in MCMCTree are soft, and there is a small probability (0.025 by default) that the bounds\nmay be violated. Note that the tree does not have a fossil calibration at the root. MCMCTree always\n\nneeds a calibration on the root of the tree, and when this calibration is not present in the tree file, it\nmust be specified in the control file (variable RootAge).",
+  "alt": [
+   "how to write calibrations in the tree file",
+   "soft bounds in the tree file",
+   "time unit of 100 million years",
+   "root age calibration"
+  ],
+  "kw": [
+   "calibration",
+   "fossil",
+   "soft bound",
+   "tree file",
+   "RootAge",
+   "time unit"
+  ]
+ },
+ {
+  "src": "tutorial",
+  "cat": "Tutorial 1: Divergence time of apes",
+  "q": "The mcmctree.ctl control file: seed, data, usedata, clock, RootAge and model",
+  "a": "The control file “mcmctree.ctl” contains all the necessary instructions to run the MCMCTree\nprogram. You can open this file with a text editor (e.g. Notepad or TextEdit). The file should look\nlike this\nseed = -1\nseqfile = mtCDNApri123.txt\ntreefile = mtCDNApri.trees\nmcmcfile = mcmc.txt\noutfile = out.txt\nndata = 3\nseqtype = 0\n* 0 : nucleotides; 1: codons; 2: AAs\nusedata = 1\n* 0: no data; 1:seq; 2:approximation; 3:out.BV (in.BV)\nclock = 2\n* 1: global clock; 2: independent; and 3: correlated rates\nRootAge = '<1.0' * safe constraint on root age, used if no fossil for root.\nmodel = 0\n* 0:JC69, 1:K80, 2:F81, 3:F84, 4:HKY85\nalpha = 0\n* alpha for gamma rates at sites\nncatG = 5\n* No. categories in discrete gamma\ncleandata = 0\n* remove sites with ambiguity data (1:yes, 0:no)?\nBDparas = 1 1 0.1 * birth, death, sampling\nkappa_gamma = 6 2\n* gamma prior for kappa\nalpha_gamma = 1 1\n* gamma prior for alpha\nrgene_gamma = 2 20 1\n* gammaDir prior for rate for genes\nsigma2_gamma = 1 10 1\n* gammaDir prior for sigma^2\n(for clock=2 or 3)\nfinetune = 1: .1 .1 .1 .1 .1 .1 * auto (0 or 1) : times, rates, mixing...\nprint = 1 * 0: no mcmc sample; 1: everything except branch 2: ev...\nburnin = 2000\nsampfreq = 10\nnsample = 20000\n\nseed: this sets the random seed used by the program. When set to a negative integer (such as –1,\nlike in the example given above), the program will use the computer’s current time to set the seed, so\nevery time you run MCMCTree it will start with a different seed and the results of the MCMC will\nlook different. If you need reproducible results, you can set the seed to an odd number or an even\nnumber. You should use this option and run the program at least twice, to confirm that the results are\nvery similar between runs.\nseqfile and treefile: these are the names of the sequence alignment file and the tree file respectively.\nmcmcfile: report of the MCMC runs regarding the parameters analysed.\noutfile: once the program completes, it will write a summary of the results to this file.\nndata: the number of partitions in the alignment file. In our example, we have three partitions,\ncorresponding to each one of the three codon positions in the mitochondrial proteins.\nusedata: when set to 1, the likelihood function is calculated in the normal way, and the MCMC\nanalysis proceeds as usual. When usedata=0, the likelihood is not calculated (it is set to 1), so only the\nprior is computed. When usedata=2 and =3, approximate likelihood calculation and ML estimation\nof branch lengths is performed[3]. They can be used to analyze nucleotide, amino acid, and codon\nsequences; using nucleotide, amino acid, and codon substitution models, respectively. It specifies the\napproximate likelihood calculation, with the input (gradient and Hessian matrix, etc.) in the file.\nseqtype: variable that sets 0 for nucleotide sequences, 1 for codon sequences, and 2 for amino\nacid sequences.\nclock: the clock model to use. Here we will work with the independent rates model (clock=2),\nwhere the rates follow a log-normal distribution (that is, the logarithm of the rate is normally distributed).\nRootAge: a calibration to use for the root if this is not provided in the tree file. Here we use ’< 1.0’\nor a maximum constraint of 100 Myr for the age of the most recent common ancestor of all apes.\nmodel, alpha and ncatG: the substitution model to be used. In this example we will use JC69\n(it is very quick to compute). Because alpha=0, We do not use a gamma model of rate variation in\n\nthis example. The example mcmctree.ctl file in the PAML package may have model=4 and alpha=0.5\n(HKY85+G5), if that is the case, change to the JC69 model instead (model = 0 and alpha = 0).",
+  "alt": [
+   "what does usedata mean",
+   "which clock model to use in MCMCtree",
+   "independent rates vs correlated rates",
+   "random seed in MCMCtree"
+  ],
+  "kw": [
+   "mcmctree.ctl",
+   "seed",
+   "ndata",
+   "usedata",
+   "clock",
+   "RootAge",
+   "model",
+   "alpha"
+  ]
+ },
+ {
+  "src": "tutorial",
+  "cat": "Tutorial 1: Divergence time of apes",
+  "q": "The mcmctree.ctl control file: cleandata, BDparas, rate priors, finetune and chain length",
+  "a": "cleandata = 0 means that alignment gaps and ambiguity characters will be treated as missing data\nin the likelihood calculation (see pages 107-108 in Yang 2006). = 1 means that any sites at which at\nleast one sequence has an alignment gap or ambiguity character will be deleted before analysis. This\nvariable is used for usedata = 1 and 3 and has no effect if usedata = 2.\nBDparas: parameters controlling the birth-death process. The birth-death process is used to construct the time prior for the nodes in the tree that do not have a fossil calibration. Here we used the\ndefault 1 1 0.1, which generates uniform node age priors.\nkappa_gamma and alpha_gamma: gamma priors for the substitution model parameters κ (transition/transversion rate ratio) and α (gamma shape parameter for variable rates among sites).\nrgene_gamma: Dirichlet-gamma prior for the mean substitution rate [5]. This sets a gamma prior\nfor the mean rate across loci, and a Dirichlet distribution is used to partition the prior across loci\n[5]. The gamma distribution has mean α/β and variance α/β 2 . The first parameter (α) controls the\nshape of the distribution. Values of α = 1 or = 2 lead to fairly diffuse priors. It is advisable to set α\nto one of those two values, and then fix β so that then mean rate is reasonable. In this example we set\nα = 2 and β = 20 for a mean rate of 1 substitution per 100 Myr. Users of the R program for statistics\n(www.r-project.org) can easily plot the gamma distribution with\n> curve(dgamma(x, shape=2, rate=2), from=0, to=10)\n\nWe use a value of αD = 1 for the Dirichlet parameter. This is the default value, that produces a\nreasonable partitioning of the rate across loci.\nsigma2_gamma: Dirichlet-gamma prior for the rate drift parameter (i.e, the variance of the logarithm of the rate, σ 2 ) [5]. Larger values of σ 2 imply more rate heterogeneity. The prior on σ 2 can\nhave a strong impact on posterior time estimates[6], particularly for short alignments and few loci.\nfinetune: step sizes for proposals during the MCMC. From version 4.4e, auto-finetune has been\nimplemented so setting the step sizes is not as critical as before. This parameter is now deprecated\n(due to the automatic finetuning) and may be removed in future versions of the program.\nprint: if set to 1, the output of the MCMC and a summary of the results will be written to the hard\ndisk (the MCMC is written to the mcmc.out file and the summary to the outfile as set above). If set to\n2, the rates for branches for each locus (partitions) will be appended to the output. Note that, for the\nrelaxed-clock models (clock = 2 or 3), the output for the rates is quite big and it might take more time\nto write them all in the output file (print = 2). Therefore, depending on the model you use, you might\ndecide if “print” is set to 1 or 2. If set to 0, results will be printed to the screen only. You don’t want\nthat.\nburnin, sampfreq and nsample: in our example, the program will discard the first 2,000 iterations\nas burn-in, and then it will sample every 10 iterations until it has gathered 20,000 samples. In total, the\nMCMC will run for 2, 000 + 10 × 20, 000 = 202, 000 iterations. Normally, you should gather between\n10,000 to 20,000 samples for a good statistical summary. Large sample sizes (say 100,000) tend to\nwaste a lot of hard drive space providing very little statistical improvement. It may also take a long\ntime for the program to summarize the results. If you need to increase the length of the MCMC (to\nimprove convergence), increase sampfreq but keep nsample at a reasonable value.",
+  "alt": [
+   "how to set rgene_gamma",
+   "how to set sigma2_gamma",
+   "how long should the MCMC run",
+   "burnin sampfreq nsample",
+   "birth-death process prior"
+  ],
+  "kw": [
+   "cleandata",
+   "BDparas",
+   "rgene_gamma",
+   "sigma2_gamma",
+   "finetune",
+   "burnin",
+   "sampfreq",
+   "nsample"
+  ]
+ },
+ {
+  "src": "tutorial",
+  "cat": "Tutorial 1: Divergence time of apes",
+  "q": "Running MCMCtree: auto-finetune and acceptance proportions",
+  "a": "We are now ready to run the program and look at the results. Open a terminal window (the command prompt in Windows) and go to the directory where the tutorial files have been saved. Create a\nnew directory called “run01” (mkdir run01), and copy the tree, alignment and control files into this directory. On my Windows computer, the tutorial files were copied into C:\\Users\\Mario\\Tutorial\\run01.\nGo into this new directory (cd C:\\Users\\Mario\\Tutorial\\run01) and, on the command line (terminal\nwindow), type\n\nmcmctree mcmctree.ctl\n\nThe MCMC program will start. It will read the alignment, tree and control files and it will first\nperform some safety checks. When the MCMC itself starts running, the output on the terminal should\nlook like\nlnL0 = -42492.12\nStarting MCMC (np = 12) . . .\nparas: 6 times, 3 mu, 3 sigma2 (& rates, kappa, alpha)\n(nsteps = 49)\nCurrent Pjump:\n0.49250 0.28250 0.10000 0.09500 0.93250 ...\nCurrent finetune:\n0.03226 0.03700 0.09022 0.09181 0.00175 ...\nNew\nfinetune: 0.06183 0.03452 0.02805 0.02709 0.03226 ...\n(nsteps = 49)\nCurrent Pjump:\n0.24500 0.20250 0.39750 0.44750 0.66000 ...\nCurrent finetune:\n0.06183 0.03452 0.02805 0.02709 0.03226 ...\nNew\nfinetune: 0.04915 0.02231 0.03966 0.04505 0.10707 ...\n(nsteps = 49)\nCurrent Pjump:\n0.27500 0.45250 0.35250 0.34500 0.27750 ...\nCurrent finetune:\n0.04915 0.02231 0.03966 0.04505 0.10707 ...\nNew\nfinetune: 0.04447 0.03770 0.04812 0.05323 0.09788 ...\n(nsteps = 49\nCurrent Pjump:\n0.39000 0.38250 0.28750 0.33250 0.30500 ...\nCurrent finetune:\n0.04447 0.03770 0.04812 0.05323 0.09788 ...\nNew\nfinetune: 0.06135 0.05070 0.04581 0.06014 0.09978 ...\n0% 0.27 0.30 0.27 0.25 0.29 0.152 0.143 0.092 0.067 0.029 0.052 - 0.039 0.031\n-34996.2 0:06\n(nsteps = 49)\nCurrent Pjump:\n0.26750 0.29500 0.27250 0.25000 0.29000 ...\nCurrent finetune:\n0.06135 0.05070 0.04581 0.06014 0.09978 ...\nNew\nfinetune: 0.05379 0.04972 0.04102 0.04889 0.09594 ...\n1% 0.29 0.26 0.35 0.32 0.31 0.162 0.150 0.096 0.069 0.029 0.055 - 0.042 0.037\n-34995.8\n2% 0.29 0.24 0.35 0.33 0.31 0.163 0.152 0.097 0.070 0.030 0.055 - 0.040 0.034\n-34996.2\n3% 0.29 0.23 0.35 0.33 0.32 0.164 0.152 0.097 0.070 0.030 0.056 - 0.040 0.033\n-34996.1\n4% 0.28 0.23 0.35 0.33 0.32 0.164 0.153 0.098 0.070 0.030 0.056 - 0.041 0.032\n-34996.1\n5% 0.28 0.23 0.35 0.33 0.32 0.165 0.153 0.098 0.070 0.030 0.056 - 0.040 0.033\n-34996.1 0:33\n\nThe initial likelihood is lnL0= −42, 492.12. Our rooted tree of 7 species has 7 − 1 = 6 internal\nnodes and 7 × 2 − 2 = 12 branches. Therefore we are estimating 6 divergence times; 3 mean mutation\nrates and 3 rate drift parameters, one for each one of our 3 partitions (codon sites); and 12 × 3 = 36\nbranch rates. In total we are estimating 48 parameters. Note that, if you set “print” to 1 (example\nshown above), you will only see 12 parameters (np = 12), as you are not printing branch rates, 48-36\n= 12. However, if you decided to set “print” to 2, you will see 48 parameters (np = 48).\nNow let’s analyse the information printed on the screen while the MCMC is running. You can\nsee that the program goes through various rounds of finetune improvement (paragraphs of four lines,\nwhich first line starts with “(nsteps = 49)” and the last one starts with “New finetune”) . Note that,\nin this new version v4.9e, the acceptance proportions of the burn-in stage are not printed. When the\nburn-in is finished, the next line is printed:\n0% 0.27 0.30 0.27 0.25 0.29 0.152 0.143 0.092 0.067 0.029 0.052 - 0.039 0.031\n-34996.2 0:06\n\nThe line starting with “0%” indicates that the burn-in stage of the MCMC has finished. The next 5\nnumbers are acceptance proportions for parameters. A good MCMC analysis should have acceptance\nproportions close to 30% (20-40% being a good range and 15-70% being acceptable).\nThe next six numbers are the mean divergence times for six nodes. The first number (0.152) is the\nage of the root. At this stage, the MCMC is estimating the average time for the ancestor of apes to be\n15.2 Myr ago. After the dash, we see some locus rates, the likelihood (−34, 996.2), and the time it\nhas taken the MCMC to run up to that point: 6 seconds (0:06). The rest of the output looks like\n\n6% 0.29 0.23 0.35 0.33 0.32 0.164 0.153 0.097 0.070 0.030 0.056 - 0.041 0.034\n-34996.0\n7% 0.29 0.23 0.35 0.33 0.32 0.164 0.153 0.098 0.070 0.030 0.056 - 0.041 0.034\n-34996.0\n8% 0.29 0.24 0.35 0.33 0.32 0.164 0.153 0.097 0.070 0.030 0.056 - 0.041 0.034\n-34996.0\n9% 0.29 0.24 0.36 0.33 0.32 0.164 0.153 0.097 0.070 0.030 0.056 - 0.040 0.034\n-34996.0\n10% 0.29 0.25 0.36 0.33 0.32 0.164 0.153 0.097 0.069 0.030 0.056 - 0.040 0.035\n-34996.1 1:01\n...\n96% 0.29 0.24 0.36 0.33 0.32 0.164 0.152 0.097 0.070 0.030 0.056 - 0.042 0.033\n-34996.1\n97% 0.29 0.24 0.36 0.33 0.32 0.164 0.152 0.097 0.070 0.030 0.056 - 0.042 0.033\n-34996.1\n98% 0.29 0.24 0.36 0.33 0.32 0.164 0.152 0.097 0.070 0.030 0.056 - 0.042 0.033\n-34996.1\n99% 0.29 0.24 0.36 0.33 0.32 0.164 0.152 0.097 0.070 0.030 0.056 - 0.042 0.033\n-34996.1\n100% 0.29 0.24 0.36 0.33 0.32 0.164 0.152 0.097 0.070 0.030 0.056 - 0.042 0.033\n-34996.1 9:58\n\nIt is important to look at the values in each column (the acceptance proportions, times and rates).\nThey should be stable throughout the MCMC run. If the acceptance proportions are changing too\nmuch (specially at the beginning), it means that the burn-in was not long enough, so you should\nincrease the burnin variable in the control file and run the analysis again. If the age of the root\nwanders too much, specially if it seems to be wandering in a particular direction (getting older or\nyounger as the MCMC progresses), increase the burning and sampfreq in the control file. Similarly\nexamine the behavior of the other times, the rates and the likelihood and modify the length of the\nMCMC if necessary.\nAchieving convergence in an MCMC analysis is a tricky business. Even if the acceptance proportions, the times and rates look stable, convergence of the MCMC is not guaranteed. The only way to\ncheck whether convergence has been achieved is by repeating the analysis. Create a new directory,\ncall it “run02”, and copy the necessary files (alignment, tree, and control file) into this new directory.\nRun the analysis again and then compare the output of the two analyses. They should be similar (but\nnot identical).",
+  "alt": [
+   "how to run mcmctree",
+   "what do the acceptance proportions mean",
+   "finetune step sizes",
+   "screen output of MCMCtree"
+  ],
+  "kw": [
+   "run",
+   "acceptance",
+   "finetune",
+   "nsteps",
+   "screen output"
+  ]
+ },
+ {
+  "src": "tutorial",
+  "cat": "Tutorial 1: Divergence time of apes",
+  "q": "MCMCtree output files and checking convergence between two runs",
+  "a": "Once the MCMC has finished (it reached 100%) the program will summarize the results and\nwill print the summary to the screen. The program will also generate several output files: “out.txt”,\n“SeedUsed”, “mcmc.txt” and “FigTree.tre”. The “out.txt” file contains a summary of the results.\nOpen this file with your favorite text editor (Notepad, TextEdit, etc.). There is a lot of rubbish printed\nat the beginning of the file which you can usually ignore. Scroll down the file until you see three\nphylogenetic trees (if print = 1; if print = 2 you will see six):\nSpecies tree for FigTree. Branch lengths = posterior mean times; 95% CIs = labels\n((((1_human, (2_chimpanzee, 3_bonobo) 12 ) 11 , 4_gorilla) 10 , (5_orangutan, ...\n((((human: 0.070024, (chimpanzee: 0.030118, bonobo: 0.030118): 0.039905): 0.02...\n((((human: 0.070024, (chimpanzee: 0.030118, bonobo: 0.030118) [&95%={0.0245948...\n\nThe first tree simply contains node labels. The second tree contains branch lengths in time units.\nThe third tree contains branch lengths in time units, plus credibility intervals for the ages of the nodes.\nThe last three trees (only written in the output file if you set “print” to 2) have substitution rates\ninstead of branch lengths, each tree representing each locus (in our example, each one of the three\ncodon positions). After the trees, the posterior means, the corresponding 95% credibility intervals\nand the highest posterior density 95% confidence intervals (HPD, i.e. the shortest possible interval\nthat under the posterior has a given probability, in this case 0.95), and the corresponding width for the\n48 (if print = 1) or 14 (if print = 2) estimated parameters are printed to the screen. For example\nt_n8 0.1638 (0.1422, 0.1846) (0.1427, 0.1849) 0.0422 (Jnode 12)\n\nis the age (time) for node 8 (the root of the tree). The Jnode is the node number used by the program\nMultidivtime, written by Jeff Thorne[8].\nTo check for convergence, you can use Excel or R.\n\nConvergence plot\nYou can use a program such as Excel or R to plot the posterior mean times from run01 vs. run02. If\nthe two MCMC chains have converged to a posterior distribution, then the two sets of posterior times\nshould be very similar and, in the plot, the points should fall almost perfectly on the straight line,\nx = y. If not, convergence was not achieved and you may need to run the MCMC chain for longer\n(increasing either nsamp, burnin, or both). This is one of the most important steps in any MCMC\nanalysis. You must always do this. Below, we show such a plot generated with R:\n\nThe file “mcmc.txt” contains the raw output of the MCMC. In our example, this file has 50 (if\nprint = 2) or 14 (if print = 1) columns and 20,002 lines. The first column is the generation (iteration) number of the sample, the next 48 (print = 2) or 12 (print = 1) columns correspond to each\nof the 48 or 12 parameters analyzed, respectively; and the last column (50th column, if print=2; or\n14th column, if print=1) has the likelihood. The number of lines corresponds to the number of samples taking during the MCMC. The “mcmc.txt” file is suitable for analysis with the Tracer program\n(http://beast.bio.ed.ac.uk/Tracer).\nThe file “SeedUsed” contains the random seed used to initialize the MCMC. If you copy the value\nin the file (in my case it is 1909227009) into the seed variable of the control file, you can run the\nanalysis again and get identical results.\nThe file “FigTree.tre” has a version of the posterior tree in nexus format, suitable for the FigTree\nprogram of Andrew Rambaut (http://tree.bio.ed.ac.uk/software/figtree/). Note that this is a text file,\nand at the end of it there are some notes about options you may use for Figtree. Below we show the\nposterior tree plotted in FigTree:\n\nAs the number of sites and loci tend to infinity, a plot of mean posterior times vs. credibility\ninterval widths will tend to a straight line. This is known as the infinite-sites plot. It is useful to\ngenerate this plot to assess whether collecting additional molecular data would improve the analysis.\nOpen the “out.txt” file with your favorite text editor and look for the divergence times:\nt_n8\nt_n9\nt_n10\nt_n11\nt_n12\nt_n13\n\n0.1638 (0.1422, 0.1846) (0.1427, 0.1849) 0.0422 (Jnode 12)\n0.1525 (0.1343, 0.1615) (0.1367, 0.1624) 0.0257 (Jnode 11)\n0.0973 (0.0850, 0.1083) (0.0857, 0.1088) 0.0231 (Jnode 10)\n0.0700 (0.0607, 0.0793) (0.0604, 0.0790) 0.0186 (Jnode 9)\n0.0301 (0.0246, 0.0360) (0.0247, 0.0361) 0.0114 (Jnode 8)\n0.0556 (0.0463, 0.0649) (0.0460, 0.0645) 0.0185 (Jnode 7)\n\nFor example, for the root (node 8), the 95% equal-tail credibility interval width is\n0.1846 − 0.1422 = 0.0424. Now, you can use Excel or R to generate the plot. For example,\nusing LibreOffice Calc, I get:\n\nIn this case I plotted column E (CI width) vs. column B (Mean time). As an exercise, try adding\na trend line (passing through the origin) so that you can better gauge the linearity of the data. This is\nthe infinite sites plot[7, 11].",
+  "alt": [
+   "how to check convergence in MCMCtree",
+   "compare two MCMC runs",
+   "out.txt mcmc.txt FigTree.tre",
+   "plot posterior times of run 1 against run 2",
+   "infinite-sites plot"
+  ],
+  "kw": [
+   "out.txt",
+   "mcmc.txt",
+   "FigTree",
+   "convergence",
+   "posterior",
+   "HPD",
+   "infinite sites"
+  ]
+ },
+ {
+  "src": "tutorial",
+  "cat": "Tutorial 1: Divergence time of apes",
+  "q": "Running MCMCtree without data to check the time prior (usedata = 0)",
+  "a": "Now, open the “mcmctree.ctl” file and change the usedata variable:\nseed = -1\nseqfile = mtCDNApri123.txt\ntreefile = mtCDNApri.trees\noutfile = out\nndata = 3\nseqtype = 0\n* 0: nucleotides; 1:codons; 2:AAs\nusedata = 0\n* 0: no data; 1:seq; 2:approximation; 3:out.BV (in.BV)\n\nNow, repeat the analysis in a new folder called “prior_distribution”. The program will run the MCMC\nwithout using the molecular data, that is, the prior distribution of times will be generated. Open the\n“out.txt” file and examine the prior times, compare them to the posterior times obtained above (the\nvalues from your run may look slightly different):\nt_n8\nt_n9\nt_n10\nt_n11\nt_n12\nt_n13\n\n0.5841 (0.1627, 1.0039) (0.1632, 1.0043) 0.8411\n0.1399 (0.1199, 0.1600) (0.1201, 0.1601) 0.0400\n0.1047 (0.0683, 0.1470) (0.0672, 0.1455) 0.0783\n0.0699 (0.0600, 0.0800) (0.0599, 0.0800) 0.0200\n0.0347 (0.0016, 0.0713) (0.0000, 0.0678) 0.0678\n0.0704 (0.0037, 0.1425) (0.0000, 0.1350) 0.1350\n\n(Jnode 12)\n(Jnode 11)\n(Jnode 10)\n(Jnode 9)\n(Jnode 8\n(Jnode 7)\n\nNote that the program uses the fossil calibrations to generate the time prior, and that sometimes\nthe time prior may look very different to the original fossil calibrations. You should always run the\nprogram with usedata=0 to check that the time prior is sensible. Using these results, prepare an infinite\nsites plot. How does it compare to the results with usedata=1?\n\nNow run the program again using model=4 and alpha=0.5 in the “mcmctree.ctl” file. This is the\nHKY85+G5 model (G5 because ncatG=5). How do the times compare with those estimated under\nthe JC69 model? Calculate the time prior again, is it different from the prior under the JC69 model?",
+  "alt": [
+   "how to check the prior in MCMCtree",
+   "effective prior",
+   "the prior does not match the calibrations",
+   "sampling from the prior"
+  ],
+  "kw": [
+   "prior",
+   "usedata 0",
+   "effective prior",
+   "calibration",
+   "time prior"
+  ]
+ },
+ {
+  "src": "tutorial",
+  "cat": "Tutorial 2: Approximate likelihood",
+  "q": "Approximate likelihood, step 1: branch lengths, gradient and Hessian (usedata = 3)",
+  "a": "For large alignments, calculation of the likelihood function during the MCMC is computationally\nexpensive, and estimation of divergence times is very slow. Thorne et al.[8] suggested using an approximate method to calculate the likelihood that improves the speed of the MCMC dramatically.\nThe approximate method is explained in detail by dos Reis and Yang[3]. As of MCMCTree v4.5, a\nmodification of Thorne’s method has been introduced, and the arcsine-based approximation is now\nthe default[3]. An example of a very large alignment (over 20 million sites) analysed with the approximate method is given in dos Reis et al.[2].\nEstimation of divergence times using the approximate method follows two steps. In the first step\nthe branch lengths are estimated by maximum likelihood, together with the gradient and Hessian\n(i.e. vector of first derivatives and matrix of second derivatives) of the likelihood function at the\nmaximum likelihood estimates. The gradient and Hessian contain information about the curvature\nof the likelihood surface. In the second step, estimation of divergence times proceeds using MCMC,\nbut using the gradient and Hessian to construct an approximation to the likelihood function by Taylor\nexpansion[3].\nGo to the same folder where you ran the previous tutorial. Create a new folder called “Hessian”,\nand copy the tree, alignment and control files into this folder. Open the control file “mcmctree.ctl”\nusing your favorite text editor. Set the usedata variable to 3:\nusedata = 3\n\n* 0: no data; 1:seq; 2:approximation; 3:out.BV (in.BV)\n\nNow run the MCMCTree program:\nmcmctree mcmctree.ctl\n\nMCMCTree will create four temporary files for each partition in the alignment: “tmp000X.txt”\ncontaining the alignment for the first partition, “tmp000X.trees” with the tree for the first alignment, “tmp000X.ctl” a control file for the BASEML program to analyze “tmp000X.trees”, and\n“tmp000X.out” with a summary of the analysis ; being X the number of the analysis (e.g. 1, 2,\n3, ...). MCMCTree will then call BASEML three times to perform maximum likelihood estimation of\nbranch lengths, gradient and Hessian for the three partitions (for this step to work properly, you need\nto have set your operating system PATH variable correctly, see above).\nNow, open the file called “out.BV”. This file contains the three sets of branch lengths, gradient\nand Hessian for each partition. The beginning of the file should look like\n(((human: 0.025136, (chimpanzee: 0.013241, bonobo: 0.010461): 0.014365): 0.01...\n0.025520 0.013406 0.025136 0.014365 0.013241 0.010461 0.029460 0.04160...\n0.000000 0.006210 0.000000 0.000000 0.000000 0.000000 0.000000 0.00000...\nHessian\n-9.652e+04\n-3713 -1.037e+04 -1.176e+04 -1.373e+04 -2.065e+04\n-8997 ...\n-3713 -1.766e+05\n-4315\n-143.4 -1.372e+04\n-9111 -2.129e+04\n...\n\nThe first line is the number of species (7), then there is the (unrooted) tree with branch lengths,\nthen the vector of 2 × 7 − 3 = 11 branch lengths, then the gradient (usually all zero values) and the\n\nHessian matrix (11 × 11 = 121 values). If you scroll down the file, you will see another block with\nanother tree, set of branch lengths, etc. corresponding to the second partition; and further down, a\nfinal block corresponding to the third partition. Every time BASEML finishes analyzing a partition,\nit writes the tree, gradient and Hessian to a file called “rst2”. MCMCTree collects the “rst2” files and\njoins them together in the larger “out.BV” file.",
+  "alt": [
+   "how to compute the Hessian for MCMCtree",
+   "what is out.BV",
+   "approximate likelihood calculation",
+   "usedata = 3"
+  ],
+  "kw": [
+   "approximate likelihood",
+   "Hessian",
+   "gradient",
+   "out.BV",
+   "rst2",
+   "usedata 3",
+   "baseml"
+  ]
+ },
+ {
+  "src": "tutorial",
+  "cat": "Tutorial 2: Approximate likelihood",
+  "q": "Approximate likelihood, step 2: MCMC with in.BV (usedata = 2)",
+  "a": "Return to the parent directory (in my example, C:\\Users\\Mario\\Tutorial), and create a new folder\ncalled “approx01”. Into this folder copy the tree, alignment, control and “out.BV” files. Go into\nthe new folder, and rename file “out.BV” as “in.BV”. Open the “mcmctree.ctl” file and modify the\nusedata variable:\nusedata = 2\n\n* 0: no data; 1:seq; 2:approximation; 3:out.BV (in.BV)\n\nand then run the program\nmcmctree mcmctree.ctl\n\nMCMCTree will now perform divergence time estimation, but this time using the gradient and\nHessian to approximate the likelihood. As with any MCMC, you need to run the analysis again\nto check for convergence. Create a new folder and call it “approx02” and repeat the MCMC step\nof the analysis (it is not necessary to repeat the first step of estimation of branch lengths, gradient\nand Hessian). Compare the results obtained with the approximate method with those from the exact\nmethod. They should be very similar. Compare the time used by both types of analyses (look for a\nline starting with “Time used” in the “out.txt” file of each analysis).\nNote that the approximate method should not be used with the strict clock (clock=1) as the approximation in this case is very poor and the results will be incorrect[3].",
+  "alt": [
+   "how to use in.BV",
+   "rename out.BV to in.BV",
+   "usedata = 2",
+   "approximate method with the strict clock"
+  ],
+  "kw": [
+   "in.BV",
+   "usedata 2",
+   "approximate likelihood",
+   "strict clock"
+  ]
+ },
+ {
+  "src": "tutorial",
+  "cat": "Tutorial 3: Changing the time scale",
+  "q": "Changing the time scale: how the rate priors must change",
+  "a": "[Equations from the PDF, written out:] Under the independent-rates model (clock = 2) the rate r follows a log-normal distribution with mean E(r) = µ and variance Var(r) = (exp(σ²) − 1) µ², where σ² is the variance of log(r). If the time scale changes by a factor k (t′ = kt), the rate becomes r′ = r/k, with E(r′) = µ/k and Var(r′) = (exp(σ²) − 1) µ²/k², so r′ is log-normally distributed with parameters σ² and µ′ = µ/k.\n\nWhen changing the time scale, we need to change the rate prior accordingly. If µ has a gamma\nprior\nf (µ) = Gamma(µ | α, β ),\nthen µ 0 must have the equivalent gamma prior\nf (µ 0 ) = Gamma(µ 0 | α, kβ ).\nHowever, note that σ 2 is unchanged during the scale transformation, therefore the prior on σ 2\nmust remain unchanged. The birth and death rates (but not the sampling fraction) in the birth-death\nprocess also need to be changed. Because these are rates, they must be divided by k. For example,\nin the ape phylogeny above, if we change the time scale from 100 Myr to 1 Myr (i.e. t 0 = 100t and\nr0 = r/100), the tree with rescaled fossil calibrations would look like\n7 1\n((((human, (chimpanzee, bonobo)) '>6<8', gorilla),\n(orangutan, sumatran)) '>12<16', gibbon);\n\nand the RootAge, BDparams and rgene_gamma parameters in the control file would need to be modified accordingly (compare with the file on page 2)\nseed = -1\nseqfile = mtCDNApri123.txt\ntreefile = mtCDNApri.trees\nmcmcfile = mcmc.txt\noutfile = out.txt\nndata = 3\nseqtype = 0\n* 0 : nucleotides; 1: codons; 2: AAs\nusedata = 1\n* 0: no data; 1:seq; 2:approximation; 3:out.BV (in.BV)\nclock = 2\n* 1: global clock; 2: independent; and 3: correlated rates\nRootAge = '<100.0' * safe constraint on root age, used if no fossil for root.\nmodel = 0\n* 0:JC69, 1:K80, 2:F81, 3:F84, 4:HKY85\nalpha = 0\n* alpha for gamma rates at sites\nncatG = 5\n* No. categories in discrete gamma\ncleandata = 0\n* remove sites with ambiguity data (1:yes, 0:no)?\nBDparas = .01 .01 0.1 * birth, death, sampling\nkappa_gamma = 6 2\n* gamma prior for kappa\nalpha_gamma = 1 1\n* gamma prior for alpha\nrgene_gamma = 2 2000 1\n* gammaDir prior for rate for genes\nsigma2_gamma = 1 10 1\n* gammaDir prior for sigma^2\n(for clock=2 or 3)\nfinetune = 1: .1 .1 .1 .1 .1 .1 * auto (0 or 1) : times, rates, mixing...\nprint = 1 * 0: no mcmc sample; 1: everything except branch rates 2: everything\nburnin = 2000\nsampfreq = 10\nnsample = 20000",
+  "alt": [
+   "time unit 1 Myr or 100 Myr",
+   "how to change the time unit in MCMCtree",
+   "rescale rgene_gamma when the time unit changes"
+  ],
+  "kw": [
+   "time scale",
+   "time unit",
+   "rgene_gamma",
+   "sigma2_gamma",
+   "rate prior"
+  ]
+ },
+ {
+  "src": "tutorial",
+  "cat": "Tutorial 3: Changing the time scale",
+  "q": "Changing the time scale: control files for clock = 2 and clock = 3",
+  "a": "The sample proportion in the birth-death prior and the Dirichlet parameter in the rate and σ 2 prior\nreimain unchanged in time scale. Without auto-finetune, the finetune parameters should also be modified to achieve better mixing. Running the analysis with the new time scale leads to the same results\nas before, with all posterior times (rates) multiplied (divided) by constant k.\nIn the correlated rates model (clock=3), the rate follows a log-normal distribution with parameters\nµ and tσ 2 . Note that the variance of log(r) is now a function of the time t. With the change of time\nscale this variance becomes t 0 σ 02 , where σ 02 = σ 2 /k. If the prior on σ 2 is Gamma(σ 2 | α, β ), then for\nσ 02 it is Gamma(σ 02 | α, kβ ). For example, if the time scale is 100Myr and we are using correlated\nrates, the control file would look like\nseed = -1\nseqfile = mtCDNApri123.txt\ntreefile = mtCDNApri.trees\noutfile = out.txt\nmcmcfile = mcmc.txt\nndata = 3\n\nseqtype = 0\n* 0 : nucleotides; 1: codons; 2: AAs\nusedata = 1\n* 0: no data; 1:seq; 2:approximation; 3:out.BV (in.BV)\nclock = 3\n* 1: global clock; 2: independent; and 3: correlated rates\nRootAge = '<1.0' * safe constraint on root age, used if no fossil for root.\nmodel = 0\n* 0:JC69, 1:K80, 2:F81, 3:F84, 4:HKY85\nalpha = 0\n* alpha for gamma rates at sites\nncatG = 5\n* No. categories in discrete gamma\ncleandata = 0\n* remove sites with ambiguity data (1:yes, 0:no)?\nBDparas = 1 1 0.1 * birth, death, sampling\nkappa_gamma = 6 2\n* gamma prior for kappa\nalpha_gamma = 1 1\n* gamma prior for alpha\nrgene_gamma = 2 20 1\n* gammaDir prior for rate for genes\nsigma2_gamma = 1 10 1 * gammaDir prior for sigma^2\n(for clock=2 or 3)\nfinetune = 1: .1 .1 .1 .1 .1 .1 * auto (0 or 1) : times, rates, etc.\nprint = 1 * 0: no mcmc sample; 1: everything except branch rates 2: everything\nburnin = 2000\nsampfreq = 10\nnsample = 20000\n\nand with a time scale of 1 Myr the control file would be\nseed = -1\nseqfile = mtCDNApri123.txt\ntreefile = mtCDNApri.trees\noutfile = out.txt\nndata = 3\nseqtype = 0\n* 0 : nucleotides; 1: codons; 2: AAs\nusedata = 1\n* 0: no data; 1:seq; 2:approximation; 3:out.BV (in.BV)\nclock = 3\n* 1: global clock; 2: independent; and 3: correlated rates\nRootAge = '<100.0' * safe constraint on root age, used if no fossil for root.\nmodel = 0\n* 0:JC69, 1:K80, 2:F81, 3:F84, 4:HKY85\nalpha = 0\n* alpha for gamma rates at sites\nncatG = 5\n* No. categories in discrete gamma\ncleandata = 0\n* remove sites with ambiguity data (1:yes, 0:no)?\nBDparas = .01 .01 0.1 * birth, death, sampling\nkappa_gamma = 6 2\n* gamma prior for kappa\nalpha_gamma = 1 1\n* gamma prior for alpha\nrgene_gamma = 2 2000 1\n* gammaDir prior for rate for genes\nsigma2_gamma = 1 1000 1 * gammaDir prior for sigma^2\n(for clock=2 or 3)\nfinetune = 1: .1 .1 .1 .1 .1 .1 * auto (0 or 1) : times, rates, etc.\nprint = 1 * 0: no mcmc sample; 1: everything except branch rates 2: everything\nburnin = 2000\nsampfreq = 10\nnsample = 20000\n\nAs an exercise, repeat the analysis using a time scale of 100 Myr and clock=3 and compare the\nresults with those from clock=2 (from tutorial 1). Then repeat changing the time scale to 1 Myr.",
+  "alt": [
+   "sigma2 prior under the correlated rates model",
+   "time scale with correlated rates"
+  ],
+  "kw": [
+   "clock 3",
+   "correlated rates",
+   "sigma2_gamma",
+   "time scale"
+  ]
+ },
+ {
+  "src": "tutorial",
+  "cat": "Tutorial 4: Protein data",
+  "q": "Approximate likelihood with protein data (WAG+Gamma Hessian with codeml)",
+  "a": "If the input alignment are amino acid sequences, a few extra steps are necessary if we want to use the\napproximate method. We will work with the “abglobin.aa” alignment file in the “examples” directory.\nThis file contains globin sequences for five mammals. Create a new directory called “mcmctreeglobin”, and copy the “abglobin.aa” file into it. Using your favorite text editor (Notepad, TextEdit,\netc.), create the tree file and call it “abglobin.trees”:\n5 1\n((((rabbit, rat), human), goat-cow), marsupial)'B(1.7,1.9)';\n\nWe use a time unit of 100 My and so we calibrate the marsupial/placental divergence to be between\n170-190 Ma. Copy the primates “mcmctree.ctl” file (the same tutorial 2 above) into the “mcmctreeglobin” directory. Open the file in your favourite text editor and edit it:\n\nseed = -1\nseqfile = abglobin.aa\ntreefile = abglobin.trees\nmcmcfile = mcmc.txt\noutfile = out.txt\nndata = 1\nseqtype = 2\n* 0: nucleotides; 1:codons; 2:AAs\nusedata = 3\n* 0: no data; 1:seq like; 2:normal approximation; 3:out.BV (in.BV)\nclock = 2\n* 1: global clock; 2: independent rates; 3: correlated rates\nRootAge = '<1.0' * safe constraint on root age, used if no fossil for root.\nmodel = 0\n* 0:JC69, 1:K80, 2:F81, 3:F84, 4:HKY85\nalpha = 0\n* alpha for gamma rates at sites\nncatG = 5\n* No. categories in discrete gamma\ncleandata = 0\n* remove sites with ambiguity data (1:yes, 0:no)?\nBDparas = 1 1 0.1 * birth, death, sampling\nkappa_gamma = 6 2\n* gamma prior for kappa\nalpha_gamma = 1 1\n* gamma prior for alpha\nrgene_gamma = 2 20 1\n* gamma prior for rate for genes\nsigma2_gamma = 1 10 1 * gamma prior for sigma^2\n(for clock=2 or 3)\nfinetune = 1: .1 .1 .1 .1 .1 .1 * auto (0 or 1): times, rates, mixing, paras, RateParas, FossilErr\nprint = 1 * 0: no mcmc sample; 1: everything except branch rates 2: everything\nburnin = 2000\nsampfreq = 10\nnsample = 20000\n\nNow go to the command and run the program\nmcmctree mcmctree.ctl\n\nMCMCTree will generate the “tmp0001.ctl”, “tmp0001.trees”, “tmp0001.out” and “tmp0001.txt”\nfiles and will call CODEML to generate the Hessian matrix for the protein data. However, MCMCTree will use the simplest protein model (Poisson and no gamma rates) which is not very useful for\nreal data analysis. Delete the “out.BV” and “rst” files that were generated. Copy file “wag.dat” from\nthe “dat” directory into “mcmctree-globin”. Open “tmp0001.ctl” with your favorite text editor and\nedit it\nseqfile = tmp0001.txt\ntreefile = tmp0001.trees\noutfile = tmp0001.out\nnoisy = 3\nseqtype = 2\nmodel = 2 * 2: Empirical\naaRatefile = wag.dat\nfix_alpha = 0\nalpha = .5\nncatG = 4\nSmall_Diff = 0.1e-6\ngetSE = 2\nmethod = 1\n\nThis new control file will run with an empirical rate matrix (WAG) and with gamma rates among\nsites. Now you can call CODEML\ncodeml tmp0001.ctl\n\nto generate the appropriate Hessian matrix using WAG+Gamma. Rename file “rst2” as “in.BV” and\nnow you have a nice Hessian matrix calculated using WAG+Gamma. Now you can edit “mcmctree.ctl” and set\nusedata = 2\n\nand then run MCMCTree with the approximate method. The steps are the same as for the last part of\ntutorial 2.\nYou can also use a similar procedure if you want to run codon models. Furthermore, if you have\nseveral partitions, say RNA genes and some protein sequences, you can run BASEML on the RNA\ndata with a nucleotide substitution model, and CODEML on the proteins. Then you can join together\nthe two “rst2” files for each data type into one larger “in.BV” file, and you can then run MCMCTree\non a combined nucleotide/protein data set. More details about this, perhaps, in a future tutorial.",
+  "alt": [
+   "MCMCtree with amino acid data",
+   "protein alignment in MCMCtree",
+   "wag.dat for the Hessian",
+   "codeml Hessian for MCMCtree"
+  ],
+  "kw": [
+   "protein",
+   "amino acid",
+   "WAG",
+   "wag.dat",
+   "codeml",
+   "Hessian",
+   "in.BV"
+  ]
+ },
+ {
+  "src": "tutorial",
+  "cat": "Tutorial 5: Infinite sites",
+  "q": "Infinite-sites analysis under the clock (Infinitesites program)",
+  "a": "This tutorial assumes that you have a fairly good understanding of Bayesian statistics, the theory\nof divergence time estimation, and that you are pretty competent using PAML, code compilers, etc.\nYou should have read the infinite-sites theory in [11, 7, 4]. The “Infinitesites” program estimates\ndivergence times assuming infinitely long sequence alignments. Windows users should have a copy\nof the program in the bin folder in the PAML distribution. Users of Unix-type operating systems\n(Mac, Linux, etc.) need to compile the program.\nThere are two types of analysis that can be carried out: (1) Estimation under the clock[11, 4], and\n(2) Estimation under relaxed clocks[7].\n(1) Estimation under the clock: First you need to prepare a special file that contains all the distances (in substitutions per site) from the tips to the internal nodes in the rooted tree. The distances are\nusually calculated by maximum likelihood from a species phylogeny under the clock, using BASEML\nor CODEML (that is, you set clock=1 in baseml.ctl or codeml.ctl). For example, for the primate phylogeny of tutorial 1, I used BASEML to estimate the branch lengths under the clock for the third codon\nsites, using the HKY85+G5 substitution model. The tree with branch lengths from the “mlb.txt” file\nis\n((((human: 0.224767, (chimpanzee: 0.062487, bonobo: 0.062487): 0.162279): 0.118038,\ngorilla: 0.342804): 0.426831, (orangutan: 0.132715, sumatran: 0.132715): 0.636921):\n0.315408, gibbon: 1.085044);\n((((human: 0.270861, (chimpanzee: 0.066698, bonobo: 0.056882): 0.124104): 0.139081,\ngorilla: 0.310795): 0.391339, (orangutan: 0.152555, sumatran: 0.114175): 0.696514):\n0.706084, gibbon: 0.706234);\n\nThe tree with node numbers is\n((((1_human, (2_chimpanzee, 3_bonobo) 12 ) 11 , 4_gorilla) 10 , (5_orangutan,\n6_sumatran) 13 ) 9 , 7_gibbon) 8 ;\n\nand the tree plotted with FigTree is\n\nCreate a folder called “inf”, and inside prepare a file called “FixedDsClock1.txt” that has the\ndistances:\n1.085 0.7696 0.3428 0.2248 0.0625 0.1327\n\nFor a tree with s species under the clock, there will be s − 1 distances, one for each internal node in\nthe tree. The first line in the file is the number of species in the phylogeny (in this case 7), then the\n6 distances are provided, starting with the distance from the tips to the root (node 8), which is 1.085,\nand then the distances to the internal nodes (nodes 9 to 13 in that order). For example, the distance\nfrom orangutan to node 9 is 0.1327 + 0.6369 = 0.7696. If you use BASEML or CODEML with\nclock=1, the distances are provided in the right order in the output file (usually “mlb.txt”, if running\nBASEML, or “mlc.txt”, if running CODEML) below the line of the log-likelihood (starts with “lnL”).\nCopy the tree, alignment and control files from tutorial 1 into the “inf” folder. From the alignment file\n(“mtCDNApri123.txt”), delete the first two alignments (1st and 2nd codon sites). Open the control\nfile, “mcmctree.ctl” and edit it:\nseed = -1\nseqfile = mtCDNApri123.txt\ntreefile = mtCDNApri.trees\noutfile = out\nndata = 1\nseqtype = 0 * 0: nucleotides; 1:codons; 2:AAs\nusedata = 1 * 0: no data; 1:seq like; 2:normal approximation; 3:out.BV (in.BV)\nclock = 1\n* 1: global clock; 2: independent rates; 3: correlated rates\n\nWe can now run the program from the folder “inf”:\nInfinitesites\n\nThe program assumes that the distances are perfect MLEs (variance zero) estimated from an infinitely\nlong sequence alignment, and will use these, together with the prior on the rate and times to calculate\nthe posterior of the root age (t8 ). See the appropriate equations in [11] for details on how this is\ndone. Note that the substitution model variables (kappa, alpha, etc.) in the “mcmctree.ctl” file have\nno effect, since the model used is the one specified in BASEML to estimate the branch lengths. At\nthe end of the run, the program outputs the posterior summary to the screen, not in the mcmc.txt file:\nmean (95% CI) CI-width for times\nNode 8: 0.274710 ( 0.248121, 0.292213)\nNode 9: 0.194854 ( 0.175994, 0.207269)\n\n0.044092\n0.031275\n\nNode 10: 0.086793 ( 0.078393,\nNode 11: 0.056917 ( 0.051408,\nNode 12: 0.015824 ( 0.014293,\nNode 13: 0.033598 ( 0.030346,\nmean & 95% CI for rates\ngene 1: 3.949625 ( 3.713045,\n\n0.092323)\n0.060543)\n0.016833)\n0.035739)\n\n0.013931\n0.009135\n0.002540\n0.005393\n\n4.372864)\n\nNote that the posterior distribution is one-dimensional. If we know the distribution of the root age,\nwe know the distribution of all the other ages. The posterior means of times are proportional: t9 /t8 =\nd9 /d8 . If we plot the mean times vs. the CI widths, the points will form a perfectly straight line.\nThe above assumes one locus. To use more than one locus, the branch lengths (node ages)\nmust be proportional across loci. The FixedDsClock1.txt file then has one additional line for each\nadditional locus, with the age of the root (distance) on it.",
+  "alt": [
+   "what is the infinite-sites limit",
+   "Infinitesites program",
+   "uncertainty from fossil calibrations"
+  ],
+  "kw": [
+   "infinite sites",
+   "Infinitesites",
+   "clock",
+   "FixedDsClock1"
+  ]
+ },
+ {
+  "src": "tutorial",
+  "cat": "Tutorial 5: Infinite sites",
+  "q": "Infinite-sites analysis with relaxed clocks and several loci",
+  "a": "(2) Estimation with relaxed clocks: When the clock is relaxed the situation becomes more complicated. Having infinitely many sites is not enough to achieve a one-dimensional posterior distribution\nof the node ages. We need infinitely many loci as well [7]. Infinite sites will estimate divergence\ntimes using a finite number of loci, but each loci with an infinite number of sites. Infinitesites needs\na list of trees (one per locus) with the MLE of branch lengths for each tree. In theory, the tree should\nbe unrooted with branch lengths estimated without the clock (that is, use clock=0 in baseml.ctl or\ncodeml.ctl). However, Infinitesites currently assumes the tree is rooted and the branch lengths are\nestimated without the clock (that is, use clock=0 in baseml.ctl or codeml.ctl). The program will then\nsum up the two branch lengths around the root. I used BASEML to estimate the branch lengths on the\nrooted tree with no clock, HKY85+G5 model, for each one of the three alignments (codon positions)\nin the primate data of tutorial 1. You should use the tree file with fossil calibrations as the user tree in\nBASEML. Create a folder called “inf-loci” and copy the tree with fossil calibrations, the mcmctree.ctl\nfile and the alignment into this folder. Now prepare a text file called “FixedDsClock23.txt” and copy\nthe ML trees from BASEML:\n((((human: 0.029042, (chimpanzee: 0.014554, bonobo: 0.010905): 0.016727): 0.015343,\ngorilla: 0.033886): 0.033817, (orangutan: 0.026872, sumatran: 0.022434): 0.069644):\n0.094705, gibbon: 0.003237);\n((((human: 0.012462, (chimpanzee: 0.002770, bonobo: 0.003825): 0.003322): 0.004486,\ngorilla: 0.014271): 0.006297, (orangutan: 0.010814, sumatran: 0.008844): 0.030549):\n0.031825, gibbon: 0.001778);\n((((human: 0.270861, (chimpanzee: 0.066698, bonobo: 0.056882): 0.124104): 0.139081,\ngorilla: 0.310796): 0.391339, (orangutan: 0.152555, sumatran: 0.114175): 0.696514):\n0.067705, gibbon: 1.344613);\n\nNow, remember to change the parameters in the “mcmctree.ctl” file. Open this file, and edit ndata\n(you now have three partitions) and the clock variable (set it to 2 if you use independent rates or 3 if\ncorrelated rates). The first few lines of the edited file to run under independent rates are:\nseed = -1\nseqfile = mtCDNApri123.txt\ntreefile = mtCDNApri.trees\noutfile = out\nndata = 3\nseqtype = 0 * 0: nucleotides; 1:codons; 2:AAs\nusedata = 1 * 0: no data; 1:seq like; 2:normal approximation; 3:out.BV (in.BV)\nclock = 2\n* 1: global clock; 2: independent rates; 3: correlated rates\n\nNow, you can run the program from the “inf-loci” folder:\nInfinitesites\n\nThe output in the screen should look like:\n\nPosterior mean (95% Equal-tail CI) (95% HPD CI) HPD-CI-width\nt_n8\n0.2010 (0.1656, 0.2542) (0.1606, 0.2447) 0.0841 (Jnode 12)\nt_n9\n0.1572 (0.1469, 0.1629) (0.1481, 0.1636) 0.0155 (Jnode 11)\nt_n10\n0.0951 (0.0851, 0.1080) (0.0844, 0.1071) 0.0227 (Jnode 10)\nt_n11\n0.0636 (0.0593, 0.0726) (0.0586, 0.0711) 0.0126 (Jnode 9)\nt_n12\n0.0263 (0.0202, 0.0336) (0.0196, 0.0327) 0.0132 (Jnode 8)\nt_n13\n0.0495 (0.0385, 0.0621) (0.0382, 0.0616) 0.0234 (Jnode 7)\nmu_L1\n0.4850 (0.4071, 0.5689) (0.4044, 0.5646) 0.1602\nmu_L2\n0.1634 (0.1280, 0.2111) (0.1244, 0.2059) 0.0814\nmu_L3\n2.9290 (2.0410, 3.7829) (2.0729, 3.8109) 1.7380\nsigma2_L1 0.0605 (0.0176, 0.1690) (0.0114, 0.1385) 0.1271\nsigma2_L2 0.1525 (0.0643, 0.3328) (0.0500, 0.2889) 0.2389\nsigma2_L3 0.2332 (0.0830, 0.5431) (0.0631, 0.4725) 0.4095\nr_left_L1 0.4566 (0.2543, 0.7116) (0.2380, 0.6857) 0.4477\nr_left_L2 0.1578 (0.0657, 0.3113) (0.0479, 0.2787) 0.2308\nr_left_L3 3.3205 (0.8853, 7.9580) (0.4522, 6.8594) 6.4072\n\nIn this case, because we only have three loci, the time posterior is not one-dimensional as in the clock\ncase. However, if you could increase the number of loci and make it really large, the time posterior\nwill become one-dimensional and a plot of mean times vs. CI-widths will approach a straight line.\nNote that Infinitesites reads the sequence alignment file even though the sequences are ignored.\nThus if you have ndata=3 in the control file, you should have at least three sequence alignments in\nthe sequence file (the sequences are read and ignored by the program) and three trees with branch\nlengths in FixedDsClock23.txt.",
+  "alt": [
+   "infinite sites with relaxed clock",
+   "infinitely many loci"
+  ],
+  "kw": [
+   "infinite sites",
+   "relaxed clock",
+   "loci",
+   "Infinitesites"
+  ]
+ }
+]

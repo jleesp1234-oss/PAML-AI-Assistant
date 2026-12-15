@@ -1,0 +1,587 @@
+[
+ {
+  "src": "github",
+  "id": "issue92",
+  "num": 92,
+  "url": "https://github.com/abacus-gene/paml/issues/92",
+  "cat": "codeml",
+  "q": "Is it safe to use non-binary trees (polytomies) in PAML?",
+  "a": "**In short:** codeml accepts multifurcating trees (polytomies). The maximum number of descendants per node is MAXNSONS (10) in codeml.c; edit it and recompile if you need more.\n\n**Question:** Hi PAML team,\n\nI have a quick regarding the tree input requirements for PAML (codeml, etc.).\nTo be specific, I have a phylogenetic tree that contains some unresolved nodes (polytomies, e.g., (A, B, C);), and I am planning to run codeml.\n\nThus, I would like to confirm that:\n1. Does codeml natively support non-binary trees for this type of analysis?\n2. Will the program automatically resolve the polytomies internally (e.g., by adding zero-length branches), and if so, is it statistically safe to rely on this automatic resolution?\n3. Or is it strictly recommended to manually resolve all polytomies …\n\n**Ziheng Yang (PAML team):** i think multifurcating trees should be ok for codeml. \nthere is an upper-limit in the source file codeml.c, so you can edit the number and recompile. \n#define MAXNSONS 10\nbest, ziheng\n\n(2 replies in total — open the thread on GitHub for the full discussion.)"
+ },
+ {
+  "src": "github",
+  "id": "issue90",
+  "num": 90,
+  "url": "https://github.com/abacus-gene/paml/issues/90",
+  "cat": "mcmctree",
+  "q": "Error when running TipDate example with MCMCTree v4.10.9",
+  "a": "**Question:** **Description**\n\nI am testing the latest TipDate example provided in the PAML repository (see attached example files) using the most recent MCMCTree release, but I encountered an error related to the birth–death process prior.\n\n---\n\n### Environment\n- **Program**: MCMCTree \n- **Version**: PAML 4.10.9 (7 May 2025) \n- **OS**: Windows 10 (x86_64)\n\n---\n\n### Steps to reproduce\n1. Use the example files from \n `paml-master/examples/TipDate.HIV2/`\n2. Run MCMCTree with the provided control file \n `mcmctree.ctl`\n3. Command used:\n `bash mcmctree.exe mcmctree.ctl **Error message**` MCMCTREE in paml …\n\n**Ziheng Yang (PAML team):** i downloaded a copy from github and compiled the program (both the main and dev branches), and the program seems to be working.\nplease check that there is the option 'M' on the following line:\n BDparas = 2 1 0 1.8 M * lambda, mu, rho, psi for birth-death-sampling model\n\ncheck that the tree file HIV2ge.tre specifies 1 tree rather than 5 trees:\n 33 1\nbest , ziheng\n\n**Sandra Álvarez-Carretero (PAML team):** Hi everyone,\n\nThanks for reporting this issue!\n\nWe can confirm that the bug you report was fixed 4 months ago but is only available in the `master` branch. We are currently working on a new release where this issue has been addressed, which we hope to launch next week. In the meantime, please find attached the Windows executable files in case you have had issues compiling them from the source code on the `master` branch -- please confirm whether they work now :)\n\nI will wait until the new release is available to close this issue. Thanks again for letting us know!\n\nAll the best,\nSandy\n\npaml-4.10.9-issue90-win-x86_64.tar.gz\n\n(5 replies in total — open the thread on GitHub for the full discussion.)"
+ },
+ {
+  "src": "github",
+  "id": "issue89",
+  "num": 89,
+  "url": "https://github.com/abacus-gene/paml/issues/89",
+  "cat": "PAML",
+  "q": "870 out of 870 sequences do not have any resolved nucleotides. Giving up.",
+  "a": "**In short:** Every column contained gaps or missing data, so with cleandata = 1 nothing was left. Use cleandata = 0, or check the alignment.\n\n**Question:** 750 sites are removed. 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49 50 51 52 53 54 55 56 57 58 59 60 61 62 63 64 65 66 67 68 69 70 71 72 73 74 75 76 77 78 79 80 81 82 83 84 85 86 87 88 89 90 91 92 93 94 95 96 97 98 99 100 101 102 103 104 105 106 107 108 109 110 111 112 113 114 115 116 117 118 119 120 121 122 123 124 125 126 127 128 129 130 131 132 133 134 135 136 137 138 139 140 141 142 143 144 145 146 147 148 149 150 151 152 153 154 155 156 157 158 159 160 161 162 163 164 165 166 167 168 169 170 171 …\n\n**Sandra Álvarez-Carretero (PAML team):** Hi there,\n\nThanks for your message! Nevertheless, we are unable to reproduce this error as we do not have the input sequence and tree files -- perhaps there is a formatting problem?\n\nIf you share these files, we shall be able to further troubleshoot what may be going wrong.\n\nThanks!\n\n(2 replies in total — open the thread on GitHub for the full discussion.)"
+ },
+ {
+  "src": "github",
+  "id": "issue88",
+  "num": 88,
+  "url": "https://github.com/abacus-gene/paml/issues/88",
+  "cat": "baseml",
+  "q": "baseml is quitting before printing ancestral states to rst file",
+  "a": "**Question:** I am noticing and end to my baseml runs at fh calculation, which didn't happen before, and I'm wondering if maybe it's an insufficient memory issue? I have attached my ctl and input files. …\n\n**Ziheng Yang (PAML team):** please change \nnhomo = 4\nto \nnhomo = 0\nthere are notes in the doc about those nonhomogeneous models. nhomo = 4 is for a nonhomogenous model that may be useful for very deep phylogenies. with different sequences having very different base compositions \nYour sequences are very similar, and some sequences look identical, so the nonhomogeous models are irrelevant. if you are unsure about some control variables, just leave them as they are, and don;t change 0 to some other value.\nAlso \nmethod = 1\nseems to make the program run faster comapred with \nmethod = 0\nbest wishes, ziheng\n\n**Ziheng Yang (PAML team):** i have deleted my testing files and don't feel like recreating them again.\ni suspect the problem is due to some numerical issues at the boundary of the parameter space and does not reflect anything major. \ni am not sure whether the problem will \"go away\" if you use a smaller value for SmallDiff. as many sequences are identical , many parameters are at the boundary of the parameter space. then in the difference approximation if the step length is a bit too large, the used value may be implausible causing numerical troubles. for the sake of argument, suppose a branch length is b = 0. in the program it is not exactly 0, but a small value, say 1e-6. in the differenec calculation, one shifts the branch length to the left and to the right by a small amount to see how much the log likelihood changes to calculate the gradient (slope) at the point. if we shift to the left by 1e-5, the branch length will become negative: 0.000001 - 0.00001 = -0.000009 (i think). negative branch lengths may sometimes lead to a negative probability for the data. \n\nnow back to your data and analysis, if your sequences are all highly similar i think you should not be using nhomo = 4. if that is what you used 6 months ago, it might as well rerun the analysis by using nhomo = 0. the run took no more than 3 secs so even if you have thousands of datasets, it won't be more than 1 hour.\nbest wishes, ziheng\n\n(4 replies in total — open the thread on GitHub for the full discussion.)"
+ },
+ {
+  "src": "github",
+  "id": "issue87",
+  "num": 87,
+  "url": "https://github.com/abacus-gene/paml/issues/87",
+  "cat": "mcmctree",
+  "q": "mcmctree kept saying error: set RootAge in control file when there is no upper bound on rootse[]",
+  "a": "**Question:** MCMCTREE in paml version 4.10.9, 7 May 2025\n\n**treefile**\n31 1\n((((((((Hap1,Hap2),(Hap3,(Hap4,Hap5))),((Hap6,Hap7),(Hap8,(Hap9,(Hap10,Hap11))))),(((Hap12,((Hap13,Hap14),(Hap15,Hap16))),Hap17),Hap18)),NC_030609),(MK344763,MT317272)),((NC_031428,(MW167117,(KY861055,MT317258))),(NC_080275,(MT317300,(NC_050244,NC_050245)))))'>0.1597',(NC080503,NC034640))'G(10,25.76)';\n\n**Control file**\nseed = -1 * Seed number, type -1 to generate a random seed number\n seqfile = ./Alignment.phy * Path to the input sequence file\n treefile = ./input.tree * Path to the input tree file\n mcmcfile = mcmc.txt * Path to …\n\n**Sandra Álvarez-Carretero (PAML team):** Hi there,\n\nThanks for your message! Could you please attach your alignment file, tree file, in.BV file, and control file for us to troubleshoot what may be going wrong? I have tested your calibration settings (same node age constraints) with a dummy dataset and control file and have not been able to reproduce your error.\n\nThanks in advance!\n\n**Sandra Álvarez-Carretero (PAML team):** Hi there!\n\nIssue found: you had included variable `TipDate`, which is only supposed to be used when tip dating is enabled. In your case, you are not using tip dating, hence you should not enable this variable. The node age constraints that you include in your tree file should be already scaled (e.g., 100 Myr). The root age constraint should be included in the control file using variable `RootAge` only when you use tip dating (this is mentioned in the PAML Wiki). You can find more details about the control file variables and their usage in the PAML Wiki.\n\nHope this helps!\nSandy\n\n(3 replies in total — open the thread on GitHub for the full discussion.)"
+ },
+ {
+  "src": "github",
+  "id": "issue86",
+  "num": 86,
+  "url": "https://github.com/abacus-gene/paml/issues/86",
+  "cat": "pamp",
+  "q": "PAML PAMP",
+  "a": "**Question:** Hello!\n\nI am attempting to run PAMP, but I am getting the following error message:\n\nError: ns in the tree file.\n\nI am unsure as to what this is referring to. Happy to provide input files if necessary here.\n\n**Ziheng Yang (PAML team):** the tree file format is not correct. \ni think the program accepts the following format\n\n3 1\n(A, B, C);\n\nwhere the first number is the number of sequences (ns), and the second is the number of trees.\nsome programs in paml may work if the number 3 is missing, or if both the numbers 3 and 1 are missing, but i can't remember the details.\nyou can look at examples in the package.\nziheng\n\n(2 replies in total — open the thread on GitHub for the full discussion.)"
+ },
+ {
+  "src": "github",
+  "id": "issue85",
+  "num": 85,
+  "url": "https://github.com/abacus-gene/paml/issues/85",
+  "cat": "codeml",
+  "q": "Segmentation fault issue PAML model D",
+  "a": "**In short:** The clade model D crash came from a memory request larger than 2 GB (an int overflow), fixed on the dev branch. Branch lengths and bootstrap values in the tree also interfere with branch labels and should be removed.\n\n**Question:** I have been running a few models (model M2a_rel, models C& D) and have experienced a segmentation fault error that crashes the model run. Previously I was finding the same error for 2 different model D runs. The first had a single foreground lineage, labeled on 3 different branches (e.g. (((aa, aaa) $1, a), ((bb, bbb) $1, b),((cc, ccc) $1, c)). The second had three foreground branches: (((aa, aaa) $1, a), ((bb, bbb) $2, b),((cc, ccc) $3, c)). After the staff at my HPC cluster updated to v4.10.9 from v4.10.6, the error was resolved when running the first scenario, but still remains for the …\n\n**Ziheng Yang (PAML team):** Hi Nate,\nSandra forwarded the files you posted to me.\nHowever, they don't seem to match your descriptions above.\nanyway here are some comments on your files. \nin the tree file you have branch lengths and bootstrap support values. these interfer with the labeling of branches for specifying the clade model, and should be deleted, for example\n\":0.0293683814[75]\".\nactually i don't seem to see any labels for branches in the tree file.\nthe examples/CladeModelCD/ folder has examples for running the clade models. you can look at those and specify things correctly.\nor if you can confirm that the files are correct i am happy to take a closer look. are you using a linux server?\nziheng\n\n**Ziheng Yang (PAML team):** i have posted an update on the dev/ branch.\nthe crash of codeml in this case is caused by a memory problem. \nthis is an interesting case. i used an int for the size of memory needed which is 32bit and has the maximum of 2GB. \nthe memory required in this case (clade model D with 4 clades as in table 4 in the manual) is 4.4GB, so that the code ended up asking for only 105MB of memory.\ni have now changed int to size_t which is 64bits.\nin theory i should do some error checks and give up, for example if the user specifies 5 clades, but i haven't done so. \nyou can copy the MLEs into a filed called in.codeml and rerun codeml so that it bypasses the iteration. you can search for \"in.codeml\" in the manual if you have not used this before.\nthe BEB calculation will take a few hours for your data.\ni also edited the notes below table 4 in the manual pamlDOC.pdf.\ni hope this fixes the problem, but please let me know if it does not.\nziheng\n\n(8 replies in total — open the thread on GitHub for the full discussion.)"
+ },
+ {
+  "src": "github",
+  "id": "issue84",
+  "num": 84,
+  "url": "https://github.com/abacus-gene/paml/issues/84",
+  "cat": "codeml",
+  "q": "codeml_site_models.pl",
+  "a": "**In short:** Scripts for running and summarising many genes are in the paml-tutorial `positive-selection` repository and in the FigShare files of the genome-wide dN/dS beginner's guide.\n\n**Question:** Hello! \nIs the codeml_site_models.pl script available anywhere? I am having trouble finding it in GitHub or Figshare. It's the Perl script mentioned in the working example and beginners' guide. Thank you!\n\n**Sandra Álvarez-Carretero (PAML team):** Hi there,\n\nIf you are referring to the \"Beginner's Guide on the Use of PAML to Detect Positive Selection\", please note that all relevant scripts and step-by-step tutorial can be found in the `positive-selection` GitHub repository. Nevertheless, I do not recall any Perl script named like this. Could you please let us know which script you are referring to?\n\nThanks!\n\n**Sandra Álvarez-Carretero (PAML team):** Unfortunately, Table 5 has no list of scripts, it contains the Likelihood Ratio Test (LRT) Under Branch Models tested -- perhaps you have gotten confused with the paper you are referring to? I am not entirely sure what script you are referring to.\n\nFor details about the analyses described in the paper, please visit the `positive-selection` GitHub repository. This question is not related with any PAML technical problems, and thus I will close this issue.\n\nFor general discussions, please use the PAML discussion group, thank you!\n\n**Sandra Álvarez-Carretero (PAML team):** Ah, that makes more sense :) I think either this link or this other link may have the script you are looking for -- they will lead you to different FigShare repositories published by the corresponding author. If the script you are looking for is not there (or in any other repositories uploaded by the author), you may want to contact them directly. Hope this helps!\n\n(5 replies in total — open the thread on GitHub for the full discussion.)"
+ },
+ {
+  "src": "github",
+  "id": "issue80",
+  "num": 80,
+  "url": "https://github.com/abacus-gene/paml/issues/80",
+  "cat": "mcmctree",
+  "q": "Why is rootage mandatory in MCMCtree but not in other dating tools like r8s or BEAST?",
+  "a": "**Question:** Dear MCMCtree development team,\n\nThank you for developing such a powerful and useful tool for molecular dating research. I am trying to understand why MCMCtree requires users to specify the rootage parameter explicitly. Other molecular dating tools, such as r8s and BEAST, seem to allow dating analyses without directly setting a root age prior.\nWhat is the theoretical or algorithmic reason that makes rootage mandatory in MCMCtree?\nCould rootage be inferred implicitly from fossil calibrations or other constraints, as in BEAST?\n\nThank you for your help!\n\nDong Zhang\n\n**Ziheng Yang (PAML team):** this is explained in some papers. the following is from stadler & yang 2013:\n\"We require the user to specify a diffuse prior\non the root age. While conditioning on the number of\nsampled tips N and the sampling times z is sufficient\nto generate a prior distribution on tmrca from the BDSS\nmodel, the information provided by N and z may be\ntoo diffuse and misleading, running the risk that the\nposterior time estimates are unduely influenced by the\nprior without the user’s knowledge. Similarly in the\nmethod of Yang and Rannala (2006) and Rannala and\nYang (2007) for dating species divergences, the prior of\ntimes is conditioned on the root age and the user is\nrequired to specify a prior distribution for the root age.\"\n\nin the case of beast, there is a prior on the rootage specified by the program even if you are not aware of it. r8s is not a bayesian program and so is not part of the discussion.\nziheng\n\n(2 replies in total — open the thread on GitHub for the full discussion.)"
+ },
+ {
+  "src": "github",
+  "id": "issue79",
+  "num": 79,
+  "url": "https://github.com/abacus-gene/paml/issues/79",
+  "cat": "codeml",
+  "q": "Help with Clade Model C in PAML: No BEB Sites Detected",
+  "a": "**In short:** Answered in the PAML Google group (link in the thread).\n\n**Question:** Dear Professor Yang,\n\nI hope this message finds you well.\n\nI am currently using PAML (codeml) to detect positive selection with Clade Model C, following the specification of model = 3 and NSsites = 2. My goal is to compare different clades in a phylogeny of 13 species of African mole-rats (family Bathyergidae), grouped into three clades of interest.\n\nFor the Clade Model C analysis, I used the following control file settings (excerpt below):\n\n `[code]` \nThe tree is unrooted, and I manually specified the three clades as follows in the tree file:\n`(Bsu #1, ((Cho #2, ((((Fan, Fmi), Fdm), Fda), …\n\n**Sandra Álvarez-Carretero (PAML team):** This issue has been resolved in the PAML discussion group: https://groups.google.com/g/pamlsoftware/c/TIOvGbrksaM/m/put4dUtdAQAJ?utm_medium=email&utm_source=footer"
+ },
+ {
+  "src": "github",
+  "id": "issue76",
+  "num": 76,
+  "url": "https://github.com/abacus-gene/paml/issues/76",
+  "cat": "baseml",
+  "q": "Likelihood test in `treesub.c` is too strict",
+  "a": "**Question:** In optimisation with `minB`, the following likelihood check is made (lines 7937 to 7939 in `treesub.c`, version `4.10.8`):\n `C if (fabs(*lnL - lnL0) > 1e-3) printf(\"%.6f != %.6f lnL error. Something is wrong in minB\\n\", *lnL, lnL0); free(space_minbranches);` \nFor large phylogenomic datasets, this tests is too stringent, as the calculated likelihoods can be quite large. For example, in a test optimising DNA models using the mammalian orthomam set for 190 species, `baseml` failed with the following error message:\n `122121821.829808 != 122121821.828431 lnL error. Something is wrong in minB` \nIn …\n\n**Ziheng Yang (PAML team):** i have posted an update. i changed 1e-3 to 0.1, and \"is wrong\" to \":may be wrong\".\nthe message is a warning rather than error and so can be ignored.\nin theory log likelihood difference is more meaningful than relative log likelihood difference. i suppose an issue might be the number of significant digits. right now it seems that we have not reached the limit yet.\nziheng"
+ },
+ {
+  "src": "github",
+  "id": "issue75",
+  "num": 75,
+  "url": "https://github.com/abacus-gene/paml/issues/75",
+  "cat": "mcmctree",
+  "q": "Remove multiplicative prior as default in MCMCtree",
+  "a": "**Question:** ## Problem\n\nIn the latest version of MCMCTree `version 4.10.8`, the multiplicative time prior construction is now the default. This change is undesirable, as users of the program will obtain different posterior distributions simply by switching to old programme versions (older versions uses the conditional construction).\n\n## Suggested solutions\n\n**Solution 1 - break backward compatibility:** Remove any defaults in the time prior and require the user to explicitly set the type of prior (multiplicative or conditional) in the control file. If a control file without the specification is provided, …\n\n**Ziheng Yang (PAML team):** i have posted an update, and chosen your solution 1. the user is now forced to choose either conditional or multiplicative construction. old control files won't work anymore, and will trigger an error message:\n\"error: Flag for birth-death process prior expected: C for conditional, M for multiplicative\"\nziheng"
+ },
+ {
+  "src": "github",
+  "id": "issue74",
+  "num": 74,
+  "url": "https://github.com/abacus-gene/paml/issues/74",
+  "cat": "mcmctree",
+  "q": "Feasibility of Merging Independent MCMCtree Runs Initialized from a Shared Burn-in Checkpoint",
+  "a": "**Question:** Dear developers,\n\nThank you for developing this excellent tool. I have been studying your documentation of MCMCTREE and came across the following guidance regarding checkpoint file usage:\n `[code]` \nFollowing these content, I am thinking if there is a way to create a parallel function for mcmctree, i.e. first run a chain with 2000 generations as burin, then copy the output checkpoint file into multiple folders, run them using seed = -1 simultaneously, after they finished, concatenate all mcmc samples into 1 file, then use print=-1 to summarize this file. This way, I assume it will increase …\n\n**Ziheng Yang (PAML team):** i think all those ideas are fine. i am not sure whether they were mentioned somewhere. we are assuming a relatively simple posterior surface with one mode so that the chain is wondering around the mode after the burnin.\nif there are multiple modes, a worry is that the chain is at one mode after the burnin. however, multi-moded posteriors are challenging to deal with whatever algorithms are used. i have the impression that multi-moded posteriors are not common in mcmctree dating analyses.\nziheng\n\n(2 replies in total — open the thread on GitHub for the full discussion.)"
+ },
+ {
+  "src": "github",
+  "id": "issue69",
+  "num": 69,
+  "url": "https://github.com/abacus-gene/paml/issues/69",
+  "cat": "PAML",
+  "q": "error: error in tree: too many species in tree",
+  "a": "**Question:** when i set tree time,it's error: error in tree: too many species in tree. When I set one time, it can run\n\n**Sandra Álvarez-Carretero (PAML team):** Hi there,\n\nThanks for your message! Could you please include your input tree and alignment files as well as the control file you are using so that we can further troubleshoot this issue? Without them, we cannot reproduce the error you have encountered.\n\nPlease note that this type of questions are posted on the PAML discussion group as the issues on GitHub should be used to report technical issues only (e.g., compiling, programs abort, etc.). You may want to read other answers that were given to a similar question to the one you posted by using some keywords in the search bar (e.g., the error you have encountered) 🤗"
+ },
+ {
+  "src": "github",
+  "id": "issue67",
+  "num": 67,
+  "url": "https://github.com/abacus-gene/paml/issues/67",
+  "cat": "PAML",
+  "q": "error: end of tree file.",
+  "a": "**In short:** “end of tree file” can be ignored if the results look right; put the header line (number of sequences and number of trees, e.g. `13 1`) at the top of the tree file to get rid of it.\n\n**Question:** d123[*] = 0.18576 0.14007 1.02433 average 0.45005\n [B] = 1.62825 1.64644 1.42453 average 1.56641\naccept = 0.11408 0.08508 0.71907\n\nw = 0.08508 dN = 0.13326 dS = 1.56641 d4 = 1.25724 (205.6 four-fold sites)\n dN*= 0.13602 dS*= 1.46193 S* = 312.63 N* =1007.37\n\nd123[*] = 0.08280 0.06243 0.45658 average 0.20060\n [B] = 0.72576 0.73387 0.63496 average 0.69819\naccept = 0.11408 0.08508 0.71907\n\nw = 0.08508 dN = 0.05940 dS = 0.69819 d4 = 0.56039 (205.6 four-fold sites)\n dN*= 0.06063 dS*= 0.65162 S* = 312.63 N* =1007.37\n\nerror: end of tree file.\n\nThe prompt error occurred, but the results file still …\n\n**Ziheng Yang (PAML team):** \"error: end of tree file.\"\nyou can ignore that message if everything else looks right.\nyou can include the number of trees at the beginning of the tree file to get rid of that \"error message\".\nziheng\n\n(2 replies in total — open the thread on GitHub for the full discussion.)"
+ },
+ {
+  "src": "github",
+  "id": "issue66",
+  "num": 66,
+  "url": "https://github.com/abacus-gene/paml/issues/66",
+  "cat": "mcmctree",
+  "q": "help！My server is about to shut down",
+  "a": "**Question:** My server is about to power outage in this weekend, but my mcmctree does not finish, anyone can offer a useful method to store the output file and continue running my mcmctree while my server is normal\n\nthank you very much!\n\n**Sandra Álvarez-Carretero (PAML team):** Hi there,\n\nThanks for your message! If you included the \"checkpoint\" variable in your control file as explained in the PAML Wiki, you will be able to resume your run. Nevertheless, if you did not include the \"checkpoint\" variable in your control file, the \"ckpt\" file that `MCMCtree` uses to resume the chain will not exist, and thus you will have to, unfortunately, restart the chain again.\n\nYou have more details regarding how to enable checkpointing in the PAML Wiki and in the PAML documentation -- I suggest you enable this option in your control files :)\n\nHope this is somewhat helpful!\n\n(2 replies in total — open the thread on GitHub for the full discussion.)"
+ },
+ {
+  "src": "github",
+  "id": "issue65",
+  "num": 65,
+  "url": "https://github.com/abacus-gene/paml/issues/65",
+  "cat": "evolver",
+  "q": "evolverNSbranches tree paramenter",
+  "a": "**Question:** Hi, authors,\nI'm using evolverNSbranches to simulte codon sequeuce under the branch model. I have some confusion about how to set the parameter of MCcodonNSbranches.dat :\nI run the codeml branch model use the real sequence, and I got the ML tree and omega value of each branch from the output file of codeml, I'm not sure:\n(1) tree length: I guess it's correct to get this parameter from codeml output file? \n(2) tree: should I use the ML tree of output or my species tree with accurate branch length? I know the branch means the substitution count but I'm not sure should I use the `mutation …\n\n**Sandra Álvarez-Carretero (PAML team):** Hi there!\n\nThanks for your message! Please find below the answers to your question:\n\n* You can use \"-1\" for the tree length if your tree has absolute branch lengths; this option is a scale factor used to multiply.\n* This is actually up to you and shall always depend on the type of simulation you are considering according to your hypothesis 😄 \n\nPlease remember to check the PAML Wiki, where there is a section for Evolver with all the details for each of the variables to be included in the control file that you need to know! You shall also find the links to various examples for the control files depending on whether you are to simulate codon, nucleotide, or amino acid data.\n\nHope this helps!\n\nP.S.: In case you have further questions in the future, please **do not** cross-post them both here and on the PAML discussion group, choose the latter if they are not related to technical issues as you had already done 😄 We always try to get back to users as soon as possible, but please bear in mind that we may not be able to reply immediately due to our academic duties (e.g., teaching, research, attending conferences/seminars abroad, etc.), and thus you may need to wait some additional days."
+ },
+ {
+  "src": "github",
+  "id": "issue64",
+  "num": 64,
+  "url": "https://github.com/abacus-gene/paml/issues/64",
+  "cat": "evolver",
+  "q": "can evolver generate many simulations with one rootseq",
+  "a": "**Question:** Hi,authors, \nI'm using Evolver to simulate sequence, I'm studing how does the repeat sequence evolution, for example, the sequence (300bp) is made of 10 tandem repeat sequence, each repeat unit contain 30bp (10aa), each repeat unit are highly similar to each other within this species. I want to simulate the repeat evolution conseqeuce under neutral model, to compare the expected repeat similarity within species with observed data. I have noticed the caution that not use the fixed rootseq, but i do want the root sequence present as repeat structure, so I come up with 2 ways but I met some …\n\n**Sandra Álvarez-Carretero (PAML team):** Hi there,\n\nThanks for your message. I am posting Ziheng's answer on his behalf, hope this helps!\n\n* * *\n\nI think your method 1 should be fine, simulating the evolution of repeats by using the same root sequence. In this case the number of replicates should be the number of repeats.\n\nApparently the program will try to read the root sequence from the file\n\nRootSeq.txt\n\nif it exists.\n\nYou can do some small tests to confirm that the option is working. For example you can use a small tree with branch lengths near 0 in which case the sequences at the tips should be nearly identical to the root sequence. And then use larger branch lengths. It should be very easy to tell if all replicates are generated using the same root sequence. \n\nziheng\n\n(2 replies in total — open the thread on GitHub for the full discussion.)"
+ },
+ {
+  "src": "github",
+  "id": "issue63",
+  "num": 63,
+  "url": "https://github.com/abacus-gene/paml/issues/63",
+  "cat": "PAML",
+  "q": "Analysis of selection pressure on genes and selection pressure on sites in the branch-site model",
+  "a": "**In short:** If the branch-site LRT is not significant, do not interpret the BEB sites: codeml prints BEB output whatever the LRT result.\n\n**Question:** Dear Professor,\n\nI am conducting a selection analysis for convergent evolution across multiple species and aim to examine the selection status of specific amino acid sites in the foreground branches. Therefore, I chose the branch-site model. However, for some genes of interest, the LRT calculation resulted in a non-significant p-value. In this case, is the positive selection at amino acid sites identified in the BEB analysis (Positive sites for foreground lineages, Prob(ω > 1)) still meaningful? (Especially since most sites do not even have *)\n\n**Sandra Álvarez-Carretero (PAML team):** Hi there,\n\nThanks for your message! If the LRT is still not significant (i.e., you fail to reject the null hypothesis, which in this analysis means that there is no statistical evidence for positive selection), you would not proceed to search for sites under positive selection as you are not supporting evidence for that case. Note that CODEML will always print the BEB results regardless of the results you get with the LRT, so you should ignore the BEB output if the LRT is not significant. If you have very high posterior densities (i.e., 95-99%) in the BEB results, perhaps there is weak evidence for positive selection, and that's why the BEB results conflict with the LRT.\n\nPlease note that this type of questions are posted on the PAML discussion group as the issues on GitHub should be used to report technical issues only (e.g., compiling, programs abort, etc.). You may want to read other answers that were given to a similar question to the one you posted (e.g., discussion thread 1, discussion thread 2).\n\nHope this helps!"
+ },
+ {
+  "src": "github",
+  "id": "issue62",
+  "num": 62,
+  "url": "https://github.com/abacus-gene/paml/issues/62",
+  "cat": "codeml",
+  "q": "codeml branch-site with AAs issue",
+  "a": "**In short:** Branch-site and site models (model, NSsites, CodonFreq) work only with codon data (seqtype = 1). Use the CDS / codon alignment, not amino acids.\n\n**Question:** When I set seqtype = 2, Nsite = 2, the program reports an error: use NSsites=0 for amino acids?\r\nI am wondering can amino acid sequences use the branch-site model to calculate the ω of foreground branches compared to background branches? Attached is my .ctl file.\r\n\nIf you can answer, it will be very grateful.\r\n\nBest regards, \r\nVincent\r\n\ncodeml1.ctl.txt\r\ncodeml1_null.ctl.txt\n\n**Sandra Álvarez-Carretero (PAML team):** Dear Vincent,\r\n\nThanks for your message! There are some options in the control file that can only be used with codon models such as `model`, `CodonFreq`, and `NSsites` (see p. 38 in the PAML documentation for more details; we are still migrating this section to the PAML Wiki so it is still only available in the main documentation file). \r\n\nI have taken a look at your control files and you seem to be using these options for AA data. Unfortunately, the models that you want to use can only be enabled with codon data. If you can back-translate your AA data to nucleotide data and then format it to codon data, you may be able to then use the branch-site model!\r\n\nHope this is useful, have a good one!\n\n**Sandra Álvarez-Carretero (PAML team):** Hi there,\n\nThe results will always depend on the quality of the sequence data, and so one needs to make sure that all filtering and bioinformatics processes have taken place prior to subsequent analyses such as detecting selection. In addition, whether an ambiguous or a non-ambiguous back-translated alignment is used will also have an effect, and so you may want to assess how much missing data and/or the overall quality of your alignment may be impacting your inference :) \n\nHope that makes sense, have a good one!\n\n(3 replies in total — open the thread on GitHub for the full discussion.)"
+ },
+ {
+  "src": "github",
+  "id": "issue61",
+  "num": 61,
+  "url": "https://github.com/abacus-gene/paml/issues/61",
+  "cat": "mcmctree",
+  "q": "MCMCTree error: oom p2s or zt",
+  "a": "**Question:** I'm using MCMCTree's approximate likelihood method to estimate the divergence time. But the program didn’t generate the out.BV file; it only runs up to “Sequences read” and then terminates (can't go to “Compressing” step) with a message “error: oom p2s or zt”. At first I thought this is related to OOM Killer, but there is no OOM related information in the syslog, and the system memory should be very sufficient.\r\n[image]\r\n\nWhat can I do to solve this problem?\n\n**Sandra Álvarez-Carretero (PAML team):** Dear Yong Zeng,\n\nI have now managed to go through your input files, and can confirm that the error you have seen is triggered when trying to collect the site patterns as per the code in the \"treesub.c\" script:\n\n `C if (p2s == NULL || zt == NULL) zerror(\"oom p2s or zt\");` \n\nI have managed to open one of your input sequence files (they are very large, >5Gb!), and have seen that the format may not be ideal — it is recommended to use one line per sequence, not the interleaved format. In addition, you seem to be using both upper and lower characters for the sequences, which perhaps is also causing problems. \nI suggest you create a sequence file where you have a header line, a blank line, and then one line for each of your sequences (i.e., 4 lines as you have four sequences for four taxa). You should also use the same case for all character data (i.e., upper or lower case, but not both). I believe there are some issues with your sequence alignment, and so you need to spend some time trying to think what sequences you have, whether you need to further process them, what may have gone wrong when obtaining your alignment, etc. \nPlease note that `MCMCtree` assumes that you have carried out all these checks prior to running timetree inference, and so any issues with the sequence alignment will affect the results you obtain and/or throw errors/warnings when trying to run the program, as you have experienced.\n\nIn addition, I can see that there is an inconsistency in your control file: …\n\n(3 replies in total — open the thread on GitHub for the full discussion.)"
+ },
+ {
+  "src": "github",
+  "id": "issue57",
+  "num": 57,
+  "url": "https://github.com/abacus-gene/paml/issues/57",
+  "cat": "PAML",
+  "q": "Why a fully conserved site was identified as a positive selection site?",
+  "a": "**In short:** A fully conserved site can receive a high posterior probability when the parameter estimates are extreme (e.g. a class with ω > 1 at a very high proportion). NEB is discouraged; rely on BEB, check the input formats and follow the 2023 beginner's guide.\n\n**Question:** I used the branch-site model (model 2, NSsites = 2) to identify the positive selection site with PAML. It is very strange that a fully conserved Ser residue in both foreground and background lineages was identified as a positive selection site (Bayes Empirical Bayes possibility>0.99). Is this possible? I am looking forward to your reply as soon as possible!\n\n**Sandra Álvarez-Carretero (PAML team):** I see, that is a shame -- it is a great group where you can explore various discussions on the usage of PAML and ask your own questions to the whole community :)\r\n\nCan you please attach your input sequence and tree files and your control file in your next message so that we can troubleshoot the analysis you carried out?\r\n\nThank you!\n\n**Sandra Álvarez-Carretero (PAML team):** Hi again,\r\n\nI have now had time to go through your files! The most important thing for you to do first is to get a bit more familiar with the PAML documentation, and so I suggest you go through the PAML Wiki to understand which formats are required to run PAML programs, how PAML programs are run, etc.\r\n\nTo better understand how to run CODEML to test for positive selection, which is what I think you are trying to do after checking your input files, you should first read our latest protocol: Beginner's Guide on the Use of PAML to Detect Positive Selection (Álvarez-Carretero et al., 2023). You can find the example data that we use in the protocol in our GitHub repository `positive-selection`. You have all the steps from the data collection until CODEML analyses in the `00_data` directory, and plenty of examples to run various models implemented in CODEML to test for positive selection in directory `01_protocol_analyses`. If you follow all the `README.md` files from directory `00_data`, you will be able to navigate the whole GitHub repository!\r\n\nWhen going through your files, I saw that your tree file did not have the correct format: you missed your PHYLIP header and you had to remove the branch lengths. I assume that you have properly filtered and aligned your sequence alignment (we give suggestions in our paper and in our repository mentioned above) but, if not, please check. \r\n\nWith regards to your control file, please note that there you have included lots of unused options …\n\n**Sandra Álvarez-Carretero (PAML team):** Apologies for my late reply, @Tangbbmc , I have been busy with other projects and did not see the repository notifications as this issue is closed.\r\n\nA fully conserved residue can be identified as a positively selected site when the MLEs of parameters are extreme. For example, under the site model, you may get 100% for a site class with w > 1. The NEB calculation then will suggest that every site is under positive selection with w > 1. The BEB calculation may and may not do so. Nevertheless, please bear in mind that the results under NEB are discouraged to be used, and you should focus on those given by the BEB.\r\n\nI know that you could not access the PAML discussion group but, in case you can find a way to do so (e.g., someone could post on your behalf), you would be able to benefit from the input of other users -- the PAML GitHub issues are aimed at troubleshooting technical issues, they are not intended for discussions on results interpretations :) \r\n\nHope the details above can clarify your question!\r\n\nAll the best,\r\nSandy\n\n(12 replies in total — open the thread on GitHub for the full discussion.)"
+ },
+ {
+  "src": "github",
+  "id": "issue56",
+  "num": 56,
+  "url": "https://github.com/abacus-gene/paml/issues/56",
+  "cat": "PAML",
+  "q": "Error: end of tree file..",
+  "a": "**In short:** The tree file lacked the header line (`nseq  1`) and contained branch lengths; add the header and remove the lengths.\n\n**Question:** tree.zip\r\n\nWhen testing site-models with PAML, the terminal window issued a message \"Error: end of tree file..\" I have uploaded the tree file.\n\n**Sandra Álvarez-Carretero (PAML team):** Hi there,\r\n\n While this issue should have been posted on the PAML discussion group, please find below some guidelines to answer your question.\r\n\nI can see that your tree file is missing the PHYLIP header and you need to remove the branch lengths as specified in the Data formatting section in the PAML Wiki. I suggest you read our \"Beginner's guide on the use of PAML to detect positive selection\" (Álvarez-Carretero et al., 2023 , which includes all the details you need to know to run CODEML to test for positive selection. The analyses detailed in the protocol can be reproduced if you follow the step-by-step tutorial in our GitHub repository `positive-selection` -- you have template scripts and the input/output files described in the protocol.\r\n\nIf you still find the same error or other errors when using CODEML, please ask your question in the PAML discussion group and attach your input and control files so that we can troubleshoot this issue :)\r\n\nThank you!"
+ },
+ {
+  "src": "github",
+  "id": "issue55",
+  "num": 55,
+  "url": "https://github.com/abacus-gene/paml/issues/55",
+  "cat": "PAML",
+  "q": "How to obtain an unrooted tree from a rooted tree?",
+  "a": "**In short:** Root or unroot the Newick tree in a text editor or a tree viewer (FigTree, TreeViewer), save it as Newick, remove branch lengths and add the header line. For clock = 0 codeml expects an unrooted tree (a trifurcation at the base).\n\n**Question:** I constructed a ML tree with iq-tree software. When testing site-models (NSsites = 0 1 2 7 8 ) with PAML, this program issued a warning message \"This is a rooted tree. Please check!\" Then, how to obtain an rooted tree from the current rooted tree created by iq-tree? Thank you!\n\n**Sandra Álvarez-Carretero (PAML team):** Hi there,\r\n\n While this issue is not really related to PAML, please find below some guidelines to answer your question.\r\n\nPhylogenetic software tend to output unrooted trees unless the user specifies an outgroup to root it. When you obtain an unrooted tree, you can either manually root the Newick-formatted tree using your favourite text editor or using one of the many graphical interfaces out there (e.g., TreeViewer, FigTree, etc.). Once you root your tree, you can save it in the most convenient format for subsequent phylogenetic analyses. For PAML analyses, you should save it in Newick format. In addition, please remember to remove the branch lengths if you are to use them when running CODEML and add a PHYLIP header as explained in our \"Beginner's guide on the use of PAML to detect positive selection\" (Álvarez-Carretero et al., 2023 and in our PAML Wiki.\r\n\nThank you!"
+ },
+ {
+  "src": "github",
+  "id": "issue54",
+  "num": 54,
+  "url": "https://github.com/abacus-gene/paml/issues/54",
+  "cat": "mcmctree",
+  "q": "maintree file can have only one tree",
+  "a": "**Question:** Hi PAML team,\r\n\nI have a brief question regarding the following error while attempting to run mcmctree: maintree file can have only one tree\r\n\nMy treefile definitely contains only a single tree, and I believe my calibration points are properly formatted according to the documentation.\r\n\nMy tree and control file are attached, combined into a single pdf as the original file types are not supported.\r\nmcmctree_issue.pdf\r\n\nThanks in advance!\n\n**Sandra Álvarez-Carretero (PAML team):** Hi there,\r\n\n While this issue should have been posted on the PAML discussion group, please find below some guidelines to answer your question.\r\n\nI suspect you are missing the PHYLIP header in your tree file as specified in the Data formatting section in the PAML Wiki. In addition, I have seen you still have option `RootAge` in the control file, but we recommend to add the root age constraint directly in the calibrated tree file (i.e., at the end of the Newick tree topology; `Sparasion_cullaris_1322137))) '>1.82<2.237';`) and remove the option from the control file. Regarding other options in the control file, you may want to add option `seqtype` to specify the type of data you have (i.e., 0: nucleotides; 1:codons; 2:AAs). In addition, I think the sampling frequency is too low, but it may work with your dataset -- just check the traces and convergence plots during the MCMC diagnostics to check your chains are healthy! Lastly, I see that you have commented option `mcmcfile`, and so you will not generate an output file with the samples collected during the MCMC -- you should uncomment this :)\r\n\nIf you still find the same error or other errors when using MCMCtree, please ask your question in the PAML discussion group and attach your input and control files so that we can troubleshoot this issue :)\r\n\nThank you!"
+ },
+ {
+  "src": "github",
+  "id": "issue53",
+  "num": 53,
+  "url": "https://github.com/abacus-gene/paml/issues/53",
+  "cat": "codeml",
+  "q": "pairwise model require tree file now?",
+  "a": "**In short:** Some versions asked for a tree file with runmode = −2 (a bug). Workaround: point treefile to an empty file.\n\n**Question:** I was using runmode=-2 in codeml.ctl, it returned error \"tree file not found.\"\n\n**Sandra Álvarez-Carretero (PAML team):** Hi there,\r\n\n While this issue should have been posted on the PAML discussion group, please find below some guidelines to answer your question.\r\n\nTo answer your questions, however, we need to be able to reproduce the error you are getting, and so we need the input files and control file you are using. I believe it may be due to issues with the format of your input files, and so I recommend you check those in the `Data formatting` section in the PAML Wiki. If you still find the same error, please ask your question in the PAML discussion group and attach your input and control files so that we can troubleshoot this issue.\r\n\nThank you!\n\n(2 replies in total — open the thread on GitHub for the full discussion.)"
+ },
+ {
+  "src": "github",
+  "id": "issue52",
+  "num": 52,
+  "url": "https://github.com/abacus-gene/paml/issues/52",
+  "cat": "PAML",
+  "q": "model 7/REV/GTR not working",
+  "a": "**Question:** I tried to run model 7/REV/GTR on the sample datasets: brown.nuc, brown.trees. The output file looks like this:\r\n\nDistances: TN93 (kappa) (alpha set at 0.50)\r\nThis matrix is not used in later m.l. analysis.\r\n\nHuman \r\nChimpanzee 0.121378 (42.4634)\r\nGorilla 0.148462 (31.9110) 0.156233 (28.5860)\r\nOrangutan 0.270027 (11.3980) 0.310131 (13.1537) 0.294433 (13.5463)\r\nGibbon 0.321731 ( 9.5815) 0.357258 (10.5068) 0.354428 (10.2059) 0.350069 ( 8.2174)\r\n\nIt seems the run was using model 6/TN93.\r\n\nI tried running paml versions 4.9 and 4.10 in linux after compiling the source codes. I also tried changing …\n\n**Sandra Álvarez-Carretero (PAML team):** Hi there,\r\n\nThanks for attaching the input and control files! I have run the analysis with PAML v.4.10 -- I saw you ran your analysis with an older version of PAML (PAML v4.9j), but the output seems to be the same.\r\n\nFrom lines 40 onwards, the parameters in the rate matrix do definitely change: when specifying `model = 7` the MLEs are estimated under the REV model and, when `model = 6`, they are estimated under the TN93 model.\r\n\n* When `model = 7`...\r\n\n `[code]` \r\n\n* When `model = 6`:\r\n\n `text Parameters (kappa) in the rate matrix (TN93) (Yang 1994 J Mol Evol 39:105-111): 21.67627 24.92991 alpha (gamma, K=5) = 0.23058 rate: 0.00050 0.01997 0.16286 0.75489 4.06178 freq: 0.20000 0.20000 0.20000 0.20000 0.20000` \r\n\nPerhaps the matrix printed out in lines 18-25 is just not updated (it also states that \"This matrix is not used in later m.l. analysis\", so I think it is not relevant, but I may be wrong).\r\n\nI will check whether this is just a printing issue (i.e., printing the wrong matrix) or whether there is another technical issue related to this.\r\n\nThanks for your patience with this!!\n\n**Sandra Álvarez-Carretero (PAML team):** Hi again!\r\n\nI confirm that the distance matrix is not used during ML inference in `BASEML` -- please ignore the matrix!\r\n\nI have labelled this issue so that it is related to printing statements and it will be revised during the next release.\r\n\nThanks for letting us know!\n\n**Sandra Álvarez-Carretero (PAML team):** Replying on behalf of Ziheng:\r\n\nActually, it is not. Simple distance formulas are available for the following models: JC, K80, F84, TN93. Nevertheless, they are not available for HKY or GTR/REV.\r\n\nIf you wanted to estimate distances by ML, you would need to write some code to generate input files, each containing a pair of sequences, and then run BASEML to use ML to get the distance between the two sequences -- you would have to do this for every pair. The advantage of distance methods is that the distance calculation is simple. It makes little sense to do it this way using ML. Also, it does not sound like a good idea to estimate distances using GTR as the model involves many parameters.\r\n\nHope this helps to clarify how it works!\n\n(8 replies in total — open the thread on GitHub for the full discussion.)"
+ },
+ {
+  "src": "github",
+  "id": "issue51",
+  "num": 51,
+  "url": "https://github.com/abacus-gene/paml/issues/51",
+  "cat": "mcmctree",
+  "q": "MCMCTREE in paml version 4.10.7, June 2023 Reading main tree.  error: raise NS?(base)",
+  "a": "**Question:** After constructing a Maximum Likelihood (ML) tree using the amino acid sequences of 16 single-copy genes from 808 microbial genomes, I conducted a molecular clock analysis using this ML tree and the amino acid alignment file. However, when using the complete dataset, the following error occurred, while using data from 500 genomes allowed the process to run normally.\r\n\nMCMCTREE in paml version 4.10.7, June 2023\r\n\nReading options from mcmctree.ctl..\r\nfinetune is deprecated now.\r\n\nReading main tree.\r\n\nerror: raise NS?(base)\r\n\nHow can I solve this problem? Additionally, which parameters in the …\n\n**Sandra Álvarez-Carretero (PAML team):** Hi there,\r\n\n While this issue should have been posted on the PAML discussion group, please find below some guidelines to answer your question.\r\n\nVarious questions regarding the `raise NS?` have been posted on the PAML discussion group; you may want to take a look at this thread of messages where I also included a picture showing how to sort this problem. With regards to the options that should be included in the control file, you should read the PAML documentation, where everything is detailed under the section referring to analyses with `MCMCtree`. I also have some examples and guidelines in one of my GitHub repositories which you may want to check.\r\n\nHope this helps!"
+ },
+ {
+  "src": "github",
+  "id": "issue50",
+  "num": 50,
+  "url": "https://github.com/abacus-gene/paml/issues/50",
+  "cat": "mcmctree",
+  "q": "ndata of MCMCtree analysis using Single Copy orthologs in multiple genomes",
+  "a": "**Question:** Dear Dr. Ziheng Yang,\r\n\nHello, I am Hyeonseon Park, currently conducting research on the genome sequencing and comparative genomics of plants in the Poaceae family. To infer the divergence times of these species, I am planning to perform an MCMCTree analysis. I have identified around 300 single-copy orthologs across 11 species.\r\n\nI am wondering whether I should set ndata=300 in the control (.ctl) file for this analysis. I have noticed in other research papers that multiple single-copy orthologs are concatenated and analyzed with ndata=1. Could you please explain the difference between these …\n\n**Sandra Álvarez-Carretero (PAML team):** Hi there!\r\n\n While this issue should have been posted on the PAML discussion group, please find below some guidelines to answer your question.\r\n\nOption `ndata` is used to specify the number of alignment blocks in your input sequence file. You will need to decide whether you want to partition (i.e., have more than one alignment block) or concatenate (i.e., have one big alignment block with one gene concatenated after another) your data based on the biological question you want to answer and the type of data you have. There are various papers that have tried to assess the effect of partitioning (e.g., Angelis et al. 2017 and reference therein), so you may consult them to decide whether you want to partition your data or not. Note that, for deep divergences, it is common to concatenate the sequences (e.g., Mahendrarajah et al., 2023). You may also want to read a bit more into the basics of Computational Molecular Evolution (Yang, 2014) to better understand what types of analyses can be carried out, as well as the PAML documentation and PAML Wiki if you are to use PAML programs -- important to understand the format of input files, the options that you need to specify in the control files, etc.\r\n\nI shall now close this issue as it is not related to any technical problems. If you have further non-technical questions, please post them in the PAML discussion group :) \r\n\nAll the best,\r\nSandy"
+ },
+ {
+  "src": "github",
+  "id": "issue49",
+  "num": 49,
+  "url": "https://github.com/abacus-gene/paml/issues/49",
+  "cat": "codeml",
+  "q": "Same lnLs in Model A and corresponding null model of the Branch-Site models",
+  "a": "**In short:** No input files were provided, so it was not resolved in the thread. Identical lnL under model A and its null usually means ω₂ was estimated at 1 or the foreground mark (#1) was missing from the tree.\n\n**Question:** hi, guys!\r\nI'm in trouble with codeml for **positve selection**\r\nModel A:\r\n[image]\r\n[image]\r\nNull model:\r\n[image]\r\n[image]\r\nBut the results of both are always the same\r\n[image]\r\ncrazy!\r\n\nThanks, \r\nJinloong\n\n**Sandra Álvarez-Carretero (PAML team):** Hi there!\r\n\n While this issue should have been posted on the PAML discussion group, please find below some guidelines to answer your question.\r\n\nWithout the input files or the control file, it is very hard to troubleshoot this issue. Could you please post this issue on the PAML discussion group and attach your input files so that the PAML community can assist you further? :)\r\n\nAll the best,\r\nSandy"
+ },
+ {
+  "src": "github",
+  "id": "issue48",
+  "num": 48,
+  "url": "https://github.com/abacus-gene/paml/issues/48",
+  "cat": "codeml",
+  "q": "How to identify positive selected sites using Branch site model",
+  "a": "**In short:** BEB is described in Yang, Wong & Nielsen (2005); how to run and read it is shown in the 2023 beginner's guide (Álvarez-Carretero et al.) and its tutorial repository.\n\n**Question:** Hello, Professor\r\nI am running /data/01/user157/software/paml4.8/bin/codeml test.ctl to identify positive selected genes. I can see the positive selected sites in the foreground Hgl clade, which is marked by blue box in the picture. However the codeml output show no positive selected sites \r\nfor the gene. \r\n[image]\r\n[image]\r\nI have uploaded these input file: sequence file (cds.paml), ctl file (branch-site.Hgl.nofix.ctl), tree file (tree.Hgl) and the output file (branch-site.Hgl.nofix.mlc) for your viewing. I could not actually understand the BEB test, could you give me any suggestions?\r\nThank …\n\n**Sandra Álvarez-Carretero (PAML team):** Hi there!\r\n\n While this issue should have been posted on the PAML discussion group, please find below some guidelines to answer your question.\r\n\nThe BEB test is described in Yang and Nielsen (2005). We also explained how to run tests for positive selection and showed how to interpret the BEB results on our latest protocol (Álvarez-Carretero et al., 2023). You can also find a reproducible tutorial on our `positive-selection` repository. Hope these resources help you better understand how to interpret the BEB results! \r\n\nAll the best,\r\nSandy\r\n\nP.S.: For further related non-technical issues, please use the PAML discussion group :)"
+ },
+ {
+  "src": "github",
+  "id": "issue47",
+  "num": 47,
+  "url": "https://github.com/abacus-gene/paml/issues/47",
+  "cat": "mcmctree",
+  "q": "Dating soft bound broken",
+  "a": "**Question:** The examples in `examples/TipDate.HIV2/` and `examples/TipDate.FluH1/` do not work. When trying any of the five mcmctree control files in those directories, the following error is printed on the screen:\r\n\n`Trace/BPT trap: 5`\r\n\nand the MCMC run is aborted before starting. This was tested on a MacBook air M2.\r\n\n `$ uname -a Darwin roraima.home 23.4.0 Darwin Kernel Version 23.4.0: Wed Feb 21 21:51:37 PST 2024; root:xnu-10063.101.15~2/RELEASE_ARM64_T8112 arm64` \r\n\nSome of the control files were tested with mcmctree 4.9j and they appear to be running correctly.\n\n**Sandra Álvarez-Carretero (PAML team):** Hi Mario,\r\n\nHave you tried to download the source code from the `dev` branch and use it to compile `MCMCtree`? \r\n\nIt seems that there are some invalid memory access problems (conditional jumps depending on uninitialized values). It is possible those values are automatically initialised by Linux/Windows binaries to 0 and so there is no segfault, but arm64 initialises them differently (or is stricter) because it is a risc processor. Ziheng fixed the source code in the `dev` branch but has not yet been merged with the `main` branch. The bug that affects only newer Macs was related to the use of `strcpy(t,s);`, which copes source string `s` to target string `t`, when `s` and `t` are the same string at the same address.\r\n\nLet me know if using the compiled version using the source code in the `dev` branch fixes the issue!\r\n\nAll the best,\r\nSandy\n\n(3 replies in total — open the thread on GitHub for the full discussion.)"
+ },
+ {
+  "src": "github",
+  "id": "issue45",
+  "num": 45,
+  "url": "https://github.com/abacus-gene/paml/issues/45",
+  "cat": "mcmctree",
+  "q": "Mcmctree not running when using a Mac M1 silicon",
+  "a": "**Question:** Hello everyone! :)\r\n\nI just installed PAML in my Mac (Mac mini (M1, 2020)). Baseml and others work, but mcmctree gives me an error related to hardware incompatibility: \"zsh: illegal hardware instruction /Users/palomaruizdd/paml/bin/mcmctree\", after reading the tree correctly. \r\n\nI have tried using Roseta 2 (and I have checked the path and the permits, they are fine), and I have compiled and tried two different versions of PAML (4.8 and 4.10), but the error persists. Any clues? Is there any compatible version of mcmctree with Mac M1? \r\n\nI have used it previously installing it with miniconda, …\n\n**Sandra Álvarez-Carretero (PAML team):** Hi there,\r\n\nThanks for reporting this problem! You may need to download the `dev` branch of the PAML GitHub repository and recompile the programs if the currently executable files are not compatible with your Mac M1. You can follow the next steps:\r\n\n1. Change to the `dev` branch in the main GitHub repository (by default, you should see the branch is `main`).\r\n2. Press the green button with the word `Code` , then you should see that a zip file called `paml-dev.zip` starts being downloaded.\r\n3. From then onwards, you can follow the same instructions given in the installation procedures for UNIX/Linux in the PAML Wiki, which will compile all PAML programs.\r\n4. Once you have the new `MCMCtree` executable file, give it executable permissions and try to run a test analysis with this binary. \r\n\nPlease let us know if this approach works so that we can close this issue or suggest other alternatives :) \r\n\nAll the best,\r\nS.\n\n**Sandra Álvarez-Carretero (PAML team):** Hi Paloma,\n\nThanks for your message and for your kind words! 😄 \n\nPAML v4.10.8 should work with M1 chips too -- we have included pre-compiled binaries for Macs using the ARM architecture in the last release, so they should work. If you encounter any issues when using these binaries, however, please reopen the issue so that we can look further into this!\n\nAll the best,\nSandy\n\n(6 replies in total — open the thread on GitHub for the full discussion.)"
+ },
+ {
+  "src": "github",
+  "id": "issue44",
+  "num": 44,
+  "url": "https://github.com/abacus-gene/paml/issues/44",
+  "cat": "mcmctree",
+  "q": "mcmctree terminated with errors \"resetting lnL\" when usedata =2",
+  "a": "**Question:** Hello, I meet a problem when using approximate likelihood calculation during the MCMC. Please help me.\r\n\nMy phylogenetic tree is over 100 taxa, I want to shorten the estimation of divergence time, so I use approximate likelihood calculation. The first step \"usedata = 3\" is smooth, but the next step \"usedata = 2\"in nohup.out file, e.g., 910275614542723227185095639040.000000 = 910275614542725760459886034944.000000? Resetting lnL \r\nSimilar sentences appear five times. Please check my compressed files including 4 input files (input.tre\r\ninput.tre.zip\r\n, input.phy\r\ninput.phy.zip\r\n, …\n\n**Sandra Álvarez-Carretero (PAML team):** Hi there!\r\n\nThanks for your message, but please note that there is a PAML discussion group where this type of questions should be posted as then all users can benefit from the answers given by the PAML community :)\r\n\nI have checked your input files and I can see that you do not have a constrain in your root age in your tree file. Instead, you just added option `RootAge` in the control file specifying an upper bound of max. 1.0 (time unit), which is currently deprecated. I just wanted to check that this was indeed the constrain you wanted to apply for your root age. Option `finetune` is deprecated, so there is no need to include it in the control file. \r\n\nAs I cannot see the `in.BV` file, I cannot really troubleshoot what may have gone wrong there. Regarding the format of this file, you should make sure that there are as many blocks with branch lengths, gradient, and Hessian in the `in.BV` file as alignment blocks you have in your alignment file (i.e., 353 according to variable `ndata` in your control file). They also should be in the same order as the alignment blocks in your alignment file (first block with branch lengths, gradient, and Hessian in the `in.BV` file should correspond to the first alignment block in your alignment file, etc.). Can you confirm that the `in.BV` follows this format? \r\n\nPlease post a message in the PAML discussion group and attach a compressed file with the `in.BV` file, control file, alignment file, and input file that you are using to continue …\n\n(2 replies in total — open the thread on GitHub for the full discussion.)"
+ },
+ {
+  "src": "github",
+  "id": "issue43",
+  "num": 43,
+  "url": "https://github.com/abacus-gene/paml/issues/43",
+  "cat": "baseml",
+  "q": "baseml does not parse dates when using a clock model",
+  "a": "**Question:** I apologize if this not the sort of issue to post here, but I think it is related to a bug in the code and not my use of the program. (Please close this without comment if you disagree!)\r\n\nI was not able to get `baseml` to parse tip dates when using a clock model. The output always returned tip dates of 0 for all tips. \r\n\nI think this is is because `GetTipDate` in treesub.c iterates over the species in `stree` and as far as I can tell this is 0 in baseml (and maybe codeml as well). In my own experiments I was able to get baseml to parse the dates if I instead iterate over `com.ns` and use …\n\n**Ziheng Yang (PAML team):** i will need some example files to look into this. can you crete a set of files to duplicate the problem? try to make the files small.\r\n\nalso in the examples/TipDate.HIV2/\r\nfolder, there are some examples, including the control file baseml.ctl and the data file HIV2ge.txt. \r\nperhaps you can take a look.\r\nbest, ziheng\n\n**Ziheng Yang (PAML team):** sorry it just occurred to me that i directed some print-out onto the monitor during debugging and forgot to return it to the main output file. i pushed another update to fix this.\r\nsorry this has taken several rounds. it has been a busy time and i had trouble focusing.\r\nbest wishes, ziheng\n\n**Sandra Álvarez-Carretero (PAML team):** Hi there!\r\n\nApologies for the late reply, we have just recently had some time to look into this! We could reproduce the issue and Ziheng has now fixed the bug and pushed the new code onto the `dev` branch! Please find below the notes he also wrote while troubleshooting this issue:\r\n\nIf you now go to directory `TipDate.HIV2` on the `dev` branch and run BASEML... \r\n\n `sh # Go to examples directory cd examples/TipDate.HIV2 # Run BASEML baseml` \r\n\n... you should be able to generate the following lnL values:\r\n\n `text lnL(ntime: 33 np: 35): -12352.105674 +0.000000 lnL(ntime: 23 np: 25): -12410.378747 -58.273074 lnL(ntime: 33 np: 35): -12355.591293 -3.485619 lnL(ntime: 22 np: 24): -12411.964470 -59.858797 lnL(ntime: 25 np: 27): -12394.634800 -42.529126` \r\n\nZiheng has also documented the changes on the `pamlHistory.txt` file, which read as follows:\r\n\n `[code]` \r\n\nThanks for reporting the issue, please let us know if things also work when you try the new code! :)\n\n(10 replies in total — open the thread on GitHub for the full discussion.)"
+ },
+ {
+  "src": "github",
+  "id": "issue42",
+  "num": 42,
+  "url": "https://github.com/abacus-gene/paml/issues/42",
+  "cat": "PAML",
+  "q": "High Sequence Count (>2000) Causes Extended Computation Time in ConDEML",
+  "a": "**Question:** Hi,\r\nI extend my heartfelt gratitude for providing such outstanding software. I analysised with over 2000 sequences and performed site model, branch model, and branch-site model analyses using condeml. The computation has been running for a week, and I've observed that it operates as a single thread on Linux.\r\nI wanted to inquire if condeml supports multi-threading functionality, as enabling this feature could significantly reduce the computation time, especially when dealing with a large number of sequences. \r\n Thanks.\n\n**Sandra Álvarez-Carretero (PAML team):** Hi there,\r\n\nThanks for your message! Unfortunately, PAML programs do not support this feature at the moment.\r\n\nAll the best,\r\nS."
+ },
+ {
+  "src": "github",
+  "id": "issue40",
+  "num": 40,
+  "url": "https://github.com/abacus-gene/paml/issues/40",
+  "cat": "codeml",
+  "q": "error: edid 253 / 253 patterns (codeml)",
+  "a": "**In short:** “did 253 / 253 patterns” is a progress message, not an error. The real problem was the tree-file header (`9 1293` instead of `9 1`).\n\n**Question:** Hello, when running codeml (paml v4.10.7) on MacBook Pro M1, the program quits during NSsites Model 8 with the following error:\r\n\n`\r\nerror: edid 253 / 253 patterns 4:02(base) ~/desktop/paml$\r\n`\r\n\nI've included the output from running the codeml command, the control file, and the multiple sequence alignment, and the tree. Any help would be greatly appreciated. \r\nerr.txt\r\npaml_out.txt\r\nconsensAlign.ordered.phylip.txt\r\nconsensAlign.ordered.phylip.treefile.txt\r\ncodeml.ctl.txt\n\n**Sandra Álvarez-Carretero (PAML team):** Hi there!\r\n\nYour tree file seems to have the wrong header as you only have one tree in Newick format, not 1,293 trees. In other words, instead of having ` 9 1293` in your `consensAlign.ordered.phylip.treefile` file, you should have `9 1`. Nevertheless, I can see that you have the results for model M8 in the `paml_out.txt` file you attach (you can find them from line 463 onward, and I paste them below too):\r\n\n `[code]` \r\n\nI ran `CODEML` on my PC with the header changed and it ran without issues. The printed messages on the terminal when running model 8 are the following:\r\n\n `[code]` \r\n\nI believe that you just thought that the `did 253 / 253 patterns` was an error, but this is just a message printed on the terminal to let you know how many site patterns have been parsed on your input file.\r\n\nHope this helps!"
+ },
+ {
+  "src": "github",
+  "id": "issue39",
+  "num": 39,
+  "url": "https://github.com/abacus-gene/paml/issues/39",
+  "cat": "codeml",
+  "q": "error for run: codeml codem.ctl",
+  "a": "**In short:** “Error: EOF?” while reading sequences: the PHYLIP header promises more sequences than the file contains. A later “file rst2 not found” report was linked to an interleaved alignment format.\n\n**Question:** Hello, when I run codeml codeml.ctl ,it shows\r\n ns = 7 ls = 1643893\r\nReading sequences, sequential format..\r\nReading seq # 1: Arur \r\nReading seq # 2: Daca \r\nReading seq # 3: Dape \r\nReading seq # 4: Lesa \r\n\nError: EOF?.\r\n\n Please tell me how should I solve this problem，thank you very much.\n\n**Sandra Álvarez-Carretero (PAML team):** Hi there,\r\n\nThis error message is letting you know that CODEML has reached the end of the sequence file and there are no more sequences to be read (i.e., you specified that you have 7 sequences in the PHYLIP header, but it seems you only have four, according to your message). Without the input files and the control files, it is hard to troubleshoot what may have gone wrong, however.\r\n\nPlease note that this is just an error message letting you know that there is a problem with your input data, not a technical problem with the program itself. In addition, this question has been asked several times on the PAML Google Group, e.g., latest thread. Most of the times, these questions have been asked before in the PAML Google Group, so you may want to first check if that's the case to avoid having duplicates of the same question that has already been resolved :)\r\n\nHope this helps!\n\n**Sandra Álvarez-Carretero (PAML team):** Hi there,\r\n\n While this issue should have been posted on the PAML discussion group, please find below some guidelines that I hope answer your question.\r\n\nI may be wrong, but it looks as if you used the wrong evolutionary model when trying to run MCMCtree when using `usedata = 3`, and thus `CODEML` inherited the wrong settings. To further troubleshoot this problem, I will need the input files and the control file you are using. Could you please post a message with this information and your input files on the PAML discussion group? To this end, the PAML community will also benefit from any discussions and solutions the PAML community has to suggest.\r\n\nThank you!\n\n**Sandra Álvarez-Carretero (PAML team):** Hi there,\n\nCould you please attach your input files and control file so that we can troubleshoot what may be going on? We never received such files from the user who first reported this screen output on this issue, and thus I could only hypothesise that the issues could have beene related to some settings specified in the control file (e.g., \"usedata\"), but never tested that. \n\nAnother user reported this screen message on the PAML discussion group, which ended up being related to the sequence alignment format -- they had used an interleaved format that was not ideal. If that is your case, I suggest you create an input sequence file with one sequence per line. E.g.: assuming that `n_taxa` is the number of taxa in your alignment, `n_sites` the number of characters in your alignment, `sp_X` the tags to identify your sequences, your sequence alignment should look like the following if having one sequence per line (I am ussing `[...]` to indicate that the sequences continue and that there may be other sequences between `sp_2` and `sp_n`):\n\n `text n_taxa n_sites sp_1 AACCATAG [...] sp_2 AACCATCG [...] [...] sp_n AACATTGA [...]` \n\nIf this does not resolve your issue, please attach your input files and control file so that we can test further. Thanks in advance!\n\n(5 replies in total — open the thread on GitHub for the full discussion.)"
+ },
+ {
+  "src": "github",
+  "id": "issue37",
+  "num": 37,
+  "url": "https://github.com/abacus-gene/paml/issues/37",
+  "cat": "mcmctree",
+  "q": "Error: you should specify # seqs in the tree file.",
+  "a": "**In short:** mcmctree needs the header line (number of species, number of trees) in the tree file.\n\n**Question:** Hi, there is an error when I run the mcmctree, counld you give me some help?\r\n this is my tree:\r\n((Dicentrarchus_labrax,(Larimichthys_crocea,(Acanthopagrus_latus,Sparus_aurata)))'>2.1',((Epinephelus_lanceolatus,Sander_lucioperca#),(Lates_calcarifer,(Oreochromis_niloticus,(Danio_rerio,(Oryzias_latipes,Oryzias_melastigma))))),(Lateolabrax_maculatus,Micropterus_salmoides));\r\n\nthis is error log:\r\n mcmctree mcmctree3.ctl\r\nMCMCTREE in paml version 4.10.0, September 2020\r\n\nReading options from mcmctree3.ctl..\r\nfinetune is deprecated now.\r\nReading master tree.\r\n\nError: you should specify # seqs in …\n\n**Sandra Álvarez-Carretero (PAML team):** Hi there!\r\n\nYou may need to add the PHYLIP header in the tree file. As you have 13 tag IDs, then your tree file should have the following:\r\n\n `13 1 ((Dicentrarchus_labrax,(Larimichthys_crocea,(Acanthopagrus_latus,Sparus_aurata)))'>2.1',((Epinephelus_lanceolatus,Sander_lucioperca#),(Lates_calcarifer,(Oreochromis_niloticus,(Danio_rerio,(Oryzias_latipes,Oryzias_melastigma))))),(Lateolabrax_maculatus,Micropterus_salmoides));` \r\n\nYou may want to check the section on the PAML Wiki with regards to data formatting to make sure your input files are correctly formatted.\r\n\nPlease let me know if that sorted out your issue so that I can close it.\r\n\nHope this helps!\n\n(2 replies in total — open the thread on GitHub for the full discussion.)"
+ },
+ {
+  "src": "github",
+  "id": "issue36",
+  "num": 36,
+  "url": "https://github.com/abacus-gene/paml/issues/36",
+  "cat": "codeml",
+  "q": "Error after update to 4.10.7",
+  "a": "**In short:** “error: end of tree file” after updating to 4.10.7: add the PHYLIP-style header (`6 1` for 6 sequences, 1 tree) to the tree file.\n\n**Question:** Hi,\r\n\nI've encountered an error in codeml after updating to 4.10.7, where the program runs almost to completion but then errors out with \"error: end of tree file\". The below example works fine in 4.9j, but not work with 4.10.7:\r\n\ncontrolfile:\r\n`seqfile = test_codeml_alignment.phy\r\noutfile = test_codeml_null.out\r\ntreefile = test_codeml_tree.nwk\r\nnoisy = 3\r\nverbose = 1\r\nseqtype = 1\r\nCodonFreq = 2\r\nndata = 1\r\nclock = 0\r\nmodel = 2\r\nNSsites = 2\r\nicode = 0\r\nfix_omega = 1\r\nomega = 1\r\ncleandata = 0`\r\n\nalignment:\r\n` 6 87\r\nsequence_1 …\n\n**Sandra Álvarez-Carretero (PAML team):** Hi Axel, \r\n\nI believe you are missing the PHYLIP header in the tree file. In your case, you have 6 sequences and 1 tree file, and thus the PHYLIP header should be the following:\r\n\n `text 6 1` \r\n\nAll the details with regards to the input data format can be found on the PAML Wiki. You will also find an example on how to work with CODEML in our latest protocol for beginners (Álvarez-Carretero et al. 2023) as well as in the corresponding GitHub repository for the examples described in the paper.\r\n\nPlease let me know if that was the problem so I can close this issue.\r\n\nCheers!\n\n(2 replies in total — open the thread on GitHub for the full discussion.)"
+ },
+ {
+  "src": "github",
+  "id": "issue35",
+  "num": 35,
+  "url": "https://github.com/abacus-gene/paml/issues/35",
+  "cat": "codeml",
+  "q": "Errors when running codeml 4.10.7 for mac M1",
+  "a": "**In short:** codeml M8 crashing on Apple M1 with 4.10.7 was fixed in 4.10.8.\n\n**Question:** Hello,\r\n\nRecently, I started running codeml using M7 and M8 to detect positive selection from the latest release PAML 4.10.7 for mac M1. Model 7 was running with no problems, but M8 kept giving me the same error:\r\n\n `# seqs in tree file does not match. Read as the nexus format. Error: tree err1: EOF.` \r\n\nHowever, when I run codeml using the same control file, tree file, and sequence alignment file using 4.10.7 for linux, it ran smoothly without errors. I wonder if there is any issue specific for the mac M1 release. Could you please check? Thanks so much!\r\n\nBest,\r\nSung-Ya\n\n**Sandra Álvarez-Carretero (PAML team):** Hi Sung-Ya,\r\n\nWe have updated the developmental branch and tested that, once Mac M1/M2 users compile it, there are no crashes. \r\n\nCould you please download the source code from the `dev` branch and try to run `codeml` binaries you will compile? \r\nFirst, press the green button `<> Code` you will see when you access the URL above, click \"Download Zip\", and then the download shall start (i.e., once you do that, you will download a file called `paml-dev.zip`). Now, decompress the zip file and go to directory `src`. Once there, run `make -f Makefile` (installation instructions are also given on our PAML Wiki). All the binaries for the PAML programs will be generated. Please try to now use the `codeml` executable file you will get with your dataset to run CODEML with your dataset.\r\n\nIf you are still experiencing issues, please check the format of your input files as this is what the error you shared in your previous message points to. Remember that the names that you give for your sequences need to be the same in both the alignment and the tree files. For instance, if your alignment file has 4 sequences named `seq1`, `seq2`, `seq3`, and `seq4`, your tree file will also need to have these names. Remember that both alignment and tree files need to be in PHYLIP format and the tree topology is expected to be given in Newick format. If you wrote the wrong PHYLIP header (e.g., you said that there are 6 sequences but you only have 4, as in `4 <num_base_pairs`), that will also stop the …\n\n(2 replies in total — open the thread on GitHub for the full discussion.)"
+ },
+ {
+  "src": "github",
+  "id": "issue34",
+  "num": 34,
+  "url": "https://github.com/abacus-gene/paml/issues/34",
+  "cat": "codeml",
+  "q": "Inconsistent LRT results for site models after altering parameters",
+  "a": "**In short:** codeml's optimiser is not guaranteed to find the global optimum: run analyses several times and keep the highest lnL. cleandata changes the data; method and fix_blength only change the optimisation and should in theory give the same result.\n\n**Question:** Hello PAML Community,\r\n\nI am currently working with an alignment of 54 primate sequences, using codeml Nsite models 0, 1, 2, 3, 4, 7, and 8. Since I recently upgraded from PAML version 4.10.5 to 4.10.7, I noticed that in the control file downloaded with the package (v. 4.10.7), the three parameters \"cleandata,\" \"fix_blength,\" and \"method\" are ignored with asterisks. We want to use “cleandata=1” (because there are a couple of places where there is missing data for a few sequences) and “fix_blength=0” (because our tree topologies are reliable but our branch lengths are not). We don’t have any …\n\n**Ziheng Yang (PAML team):** The optimisation algorithm in codeml is not safe, so you need to arrange multiple runs to confirm convergence of the algorithm. if you have thousands of genes, you can run the same analysis multiple times and then use the set of results corresponding to the highest lnL. \r\n\ni suspect that some of the differences you describe may be due to problems with the optimisation algorithm. in other words running the same analysis multiple times using the same version may produce different results.\r\n\nthe values of the control variables \"cleandata,\" \"fix_blength,\" and \"method\" are in a particular control file may be in random states. there are no default or recommended values, as these depend on your datasets and analyses. here are some notes about what they do. you can look at the documentation pamlDOC.pdf for more details. also you may find some past posts that discuss those issues.\r\n\ncleandata = 0 versus 1: this changes the data and may well affect the results. \r\n\nmethod = 0 or 1, fix_branch=0 or 1. these only affect the optimisation algorithm, or the initial values, and should in theory lead to the same results. if the datasets are not very large, method = 0 may be preferable. \r\n\nbest wishes, \r\nziheng"
+ },
+ {
+  "src": "github",
+  "id": "issue33",
+  "num": 33,
+  "url": "https://github.com/abacus-gene/paml/issues/33",
+  "cat": "codeml",
+  "q": "Abrupt termination",
+  "a": "**Question:** Hi,\r\n\nI have been using PAML / codeml with success for the most part, but have stumbled into some issues for a small number of analysis (~ 100 out of 5000).\r\n\nThe CTL file looks like this:\r\n `seqfile = OG6203_CDS.paml treefile = TREE.nwk outfile = OUT noisy = 3 verbose = 1 seqtype = 1 ndata = 1 icode = 0 cleandata = 0 model = 2 NSsites = 0 CodonFreq = 2 estFreq = 0 clock = 0 fix_omega = 0 omega = 0.5` \r\n\nand I'm varying the input tree file and the output name.\r\n\n**Case 1**\r\nIf I run codeml using as input a tree file with 4 trees, it ends up abruptly:\r\n `TREE # 4: (((((((((10, 15), 7), (((8, …\n\n**Sandra Álvarez-Carretero (PAML team):** Hi Braulio, \r\n\nI have just had time to look into your files. It seems that the problem with that specific tree in Newick format (i.e., the one with which `CODEML` stops) may be the placement of the flag `$1`:\r\n\n `[code]` \r\n\nRemember that the semicolon, `;`, is used to finish the Newick format. In that way, you are not really using flag `$1` to label a clade as it is not part of the tree in Newick format. Not sure which clade you wanted to label but, if you wanted to label the root, then you should do the following:\r\n\n `[code]` \r\n\nAlso, note that the symbol `$` is used to label clades. If you wanted to label branches to run the branch or the branch-site \r\nmodel, please use `#` instead -- you can check the `Data file formats` section in the PAML documentation for more details about which special symbol can be used for what :) \r\n\nHope this helps and fixes your problem!\r\nS.\r\n\n---\r\nP.S.: Please make sure that you also have the latest version of PAML as I was getting a different error which, perhaps, may have helped you troubleshoot this issue:\r\n\n `error: we need more than 1 branch type to fit the branch model.`\n\n(4 replies in total — open the thread on GitHub for the full discussion.)"
+ },
+ {
+  "src": "github",
+  "id": "issue32",
+  "num": 32,
+  "url": "https://github.com/abacus-gene/paml/issues/32",
+  "cat": "PAML",
+  "q": "Wrong version number output in 4.10.7 (mac)",
+  "a": "**Question:** Hello,\r\nI noticed today that the 4.10.7 version for mac prints out that it's version 6. I also checked that this is so in the src/paml.h file:\r\n\n`grep version paml.h\r\n#define pamlVerStr \"paml version 4.10.6, November 2022\"`\r\n\nI am assuming this is just a matter of fixing this message, but I wanted to bring it to your attention and also confirm that this version for mac is indeed 4.10.7?\r\n\nThank you\n\n**Ziheng Yang (PAML team):** i have just updated the release files for the mac. there are 2 files, one for the intel chip, another for M1/M2.\r\nhope they both work.\r\nbest wishes, \r\nziheng\n\n(2 replies in total — open the thread on GitHub for the full discussion.)"
+ },
+ {
+  "src": "github",
+  "id": "issue30",
+  "num": 30,
+  "url": "https://github.com/abacus-gene/paml/issues/30",
+  "cat": "codeml",
+  "q": "# seqs in tree file does not match.  Read as the nexus format.",
+  "a": "**In short:** “# seqs in tree file does not match. Read as the nexus format.” came from an outdated source archive of 4.10.6; fixed in 4.10.7.\n\n**Question:** Codeml from PAML 4.10.6 is not correctly processing the site models. Using our or your GitHub examples always lead to the same error: \"# seqs in tree file does not match. Read as the nexus format.\" This error is also reproduced using codeml from PAML 4.10.3. However, the same data sets were used in the codeml from 4.10.0. or older leads to correct processing.\r\nPlease fix this PAML 4.10 issue. \r\nBest regards, Juergen Schmitz\r\n\nAZI2_fasta.txt\r\nAZI2_tree.txt\r\ncodeml_ctl.txt\n\n**Sandra Álvarez-Carretero (PAML team):** Hi there,\r\n\nThanks for reporting this issue! Some days ago, I downloaded your dataset and ran some tests with the `paml-4.10.6` release -- note that I had to change the name of the alignment file you pass to option `seqfile` as it did not match the name you had given to your input alignment file (i.e., you had `seqfile = AZI2_U.fasta.txt` while your file name is `AZI2_fasta.txt`).\r\n\nTo make it easier to debug, I changed the extension of the file names so that the alignment file is `AZI2.fasta` and the tree file is `AZI2.tree`. Note that, however, we recommend using an alignment in PHYLIP format in case issues with the FASTA format occur.\r\n\nI tested the following:\r\n\n1. Your input data + compiled source code after cloning the current GitHub repository.\r\n2. Your input data + compiled source code from release 4.10.6 (Linux and Windows pre-compiled binaries).\r\n3. Your input data + compiled source code from release 4.10.6 (compressed files).\r\n\nThe first two tests were successful, but the last one was not: I could reproduce the problem you mention as I got the same error. The source code available as part of the release that was labelled as \"latest\" when you reported this issue (`paml-4.10.6`) did not include the latest version of the code that you would use if cloning the repository or downloading the pre-compiled binaries. A new release is now available for download where this bug is fixed: `paml-4.10.7`. \r\n\nI will close this issue as it is now resolved, thanks again for letting …"
+ },
+ {
+  "src": "github",
+  "id": "issue29",
+  "num": 29,
+  "url": "https://github.com/abacus-gene/paml/issues/29",
+  "cat": "mcmctree",
+  "q": "‘Error: strange calibration?.’ when second ronud of mcmctree",
+  "a": "**Question:** I used a tree file with calibration for first round of mcmctree, and generated out.BV.\r\nBut when I use the out.BV as in.BV and the same tree file for the second round 0f mcmctree, it failed and reported ‘Error: strange calibration?.’\r\n\nThe tree file is:\r\n30 1\r\n(((Dre,Cau),((Ots,Omy),((Oni,(Pny,Nbr)'B(14.1,30.1)'),(Osi,Ola)))),((Cpi,Gga),(((Ptr,Hsa),(((Fca,(Pti,Ple)'B(11.6,14.7)'),((Clud,(Cluf,Clufgsd)),Vvu)),((Cwa,Ssc),((Bta,(Bmu,Bgr)),(Chi,Oar))))),(Mau,(Mmu,Mca)))));\n\n**Sandra Álvarez-Carretero (PAML team):** Hi there, \r\n\nActually, there are many things that could have gone wrong here. With only a tree file with calibrations, however, it is quite hard to find out whether the issue is in the input files, the settings in the control file, your working environment, etc. Please note that, when you report a problem, you need to make sure that you provide the software developer/s with all the information and files that are required to reproduce the error you are getting (e.g., input files, control files, other settings you defined to run the software, etc.) so they can debug the code accordingly.\r\n\nAlso, please note that this type of queries are to be reported in the PAML discussion group.\r\n\nI am closing this issue as there are no problems with regards to the code in `MCMCtree`. In addition, I do not have enough information to further troubleshoot what may have gone wrong in this analysis. Please post further questions in the PAML discussion group aforementioned and attach any files that are required to reproduce the error you are getting.\r\n\nThanks!"
+ },
+ {
+  "src": "github",
+  "id": "issue28",
+  "num": 28,
+  "url": "https://github.com/abacus-gene/paml/issues/28",
+  "cat": "codeml",
+  "q": "# seqs in tree file does not match.  Read as the nexus format.",
+  "a": "**In short:** Same bug as #30, fixed in 4.10.7.\n\n**Question:** Hello,\r\nI figured out that paml 4.10.6 seems to behave differently than paml 4.9j I got the error\r\n# seqs in tree file does not match. Read as the nexus format.\r\nin 4.10 - but not i 4.9... Is there a reason why?\r\nThanks - N. Grundmann\r\nAZI2.tre.txt\r\nAZI2_U.fasta.txt\r\ncodeml.ctl.txt\n\n**Sandra Álvarez-Carretero (PAML team):** Hi there!\r\n\nThanks for letting us know! This issue has now been resolved. More details about what the problem was and how it was addressed are available in this other issue that reported the same problem."
+ },
+ {
+  "src": "github",
+  "id": "issue27",
+  "num": 27,
+  "url": "https://github.com/abacus-gene/paml/issues/27",
+  "cat": "PAML",
+  "q": "model 8 - newer versions don't always converge - choosing extreme dN/dS instead",
+  "a": "**In short:** M8 failed to converge in builds from the 4.10.6 source archive because of poor initial branch lengths; current versions are fine. Try Small_Diff and method, and run several times keeping the highest lnL.\n\n**Question:** hi there,\r\n\nI recently upgraded from a quite old version (4.9a) to version 4.10.6. \r\n\nI noticed that for some of our 'favorite' genes, the newer PAML version does NOT give robust evidence for sitewise positive selection (M8 versus M8a or M7, also M2 versus M1) when old PAML did. One such gene is MxA where we've got good experimental evidence for functional differences at the sites PAML picks out with BEB (nice!).\r\n\nI think I have a small clue about what's going on. Bottom line is that the older version is better at converging on something like this for the positively selected class in M8 and …\n\n**Ziheng Yang (PAML team):** There has been no change to the optimization routine, so i think it is just a matter of the overall difficulty of the optimisation routine, and the choice of some parameters/settings, rather than a systematic difference between versions. you can check and change some of the following control variables.\r\nSmallDiff = 1e-8 # use a valle between 1e-6 and 1e-9\r\nmethod = 1 or 0\r\n\ni tried version 4.10.6 on a windows laptop and on a linux server for the ACE2_primates_aln1_NT.fa.phy data. here are the results. \r\n i used NSsites= 0 1 2 7 8, but coopy results for M2 and M8 only.\r\n\nModel 2: PositiveSelection (3 categories)\r\nlnL(ntime: 45 np: 50): -5828.826425 +0.000000\r\nMLEs of dN/dS (w) for site classes (K=3)\r\np: 0.63010 0.34142 0.02848\r\nw: 0.00000 1.00000 4.99463\r\n\nModel 8: beta&w>1 (11 categories)\r\nlnL(ntime: 45 np: 50): -5828.919316 +0.000000\r\n p0 = 0.96728 p = 0.00584 q = 0.01095\r\n (p1 = 0.03272) w = 4.69779\r\n\nModel 8: beta&w>1 (11 categories)\r\nlnL(ntime: 45 np: 50): -5828.919319 +0.000000\r\nParameters in M8 (beta&w>1):\r\n p0 = 0.96727 p = 0.01341 q = 0.02542\r\n (p1 = 0.03273) w = 4.69718\r\n\nbest, \r\nziheng\n\n**Ziheng Yang (PAML team):** hi janet,\r\ni took a look at the differences between those two versions. i looked at model M2 but assume that the problem is the same for other models.\r\ni noticed that the initial values (the initial branch lengths for the tree) are different between the two versions you mentioned, and v4.10.6 produced branch lengths that are too small, so that the ML iteration starts from a poor place far away from the peak.\r\nyou can see the initial values used in the screen output after the text :\r\n\"initial w for M2:NSpselection reset.\"\r\n\nIn codeml.c, there is a line of code\r\n int getdistance = 0, i, j, k, idata, nc, nUVR, cleandata0;\r\nif you change the number from 0 to 1, codeml will generate better branch lengths as initial values.\r\ni think this is the major difference between the two versions.\r\n\nalternatively, if you go to the paml github site, and click on releases or go to the following link:\r\nhttps://github.com/abacus-gene/paml/releases\r\nthere is a version for mac. this should work better.\r\nit seems that i updated the code but didn't change the version number.\r\nlet me know if this makes a difference.\r\nbest wishes, ziheng\n\n(7 replies in total — open the thread on GitHub for the full discussion.)"
+ },
+ {
+  "src": "github",
+  "id": "issue26",
+  "num": 26,
+  "url": "https://github.com/abacus-gene/paml/issues/26",
+  "cat": "codeml",
+  "q": "CodeML Site model err",
+  "a": "**In short:** Answered in the PAML Google group (link in the thread).\n\n**Question:** The err is Warning: Hessian matrix may be unreliable for zero branch lengths and then is killed.\r\nI do not how to do it.\r\nThanks for your help!\n\n**Sandra Álvarez-Carretero (PAML team):** Hi there, \r\n\nThis issue was addressed on the PAML Google Group in 2019 (see full discussion on the Google group). Ziheng gave the following answer:\r\n\n `text this is a warning because some branch lengths are 0. obviously if you have some identical sequences, some branch lengths will be 0. i think you can ignore the warning.` \r\n\nCheers!"
+ },
+ {
+  "src": "github",
+  "id": "issue25",
+  "num": 25,
+  "url": "https://github.com/abacus-gene/paml/issues/25",
+  "cat": "PAML",
+  "q": "segmentation fault",
+  "a": "**In short:** Segmentation fault with ~500 sequences was fixed in 4.10.7; on clusters you may also need to request more memory.\n\n**Question:** I have the 'segmentation fault' error for the 4.10 version. I can successfully run the ORF1b data, but have this error with ORF1a data. Total sequences are about 500, and same tree for the ORF1b data and ORF1a data.\n\n**Sandra Álvarez-Carretero (PAML team):** Hi there!\r\n\nAs of today, you can download a new PAML release available in which this problem should have been solved: `paml-4.10.7`.\r\n\nIf you are using the cluster and you get this error, however, you may need to increase the amount of memory you are requesting -- perhaps your sequence alignment is quite large.\r\n\nI am closing now this issue, thanks for letting us know!"
+ },
+ {
+  "src": "github",
+  "id": "issue24",
+  "num": 24,
+  "url": "https://github.com/abacus-gene/paml/issues/24",
+  "cat": "PAML",
+  "q": "Linux packaging",
+  "a": "**Question:** Not a issue, I just let You know that I'm packaging PAML for openSUSE at https://build.opensuse.org/package/show/home:vojtaeus/paml Everything works well, so thank You. :-)\n\n**Sandra Álvarez-Carretero (PAML team):** Hi there!\r\n\nAs of today, you can download the latest PAML release, `paml-4.10.7`, which fixes the last reported bugs in this issue. Please make sure that the latest version is also available via openSUSE :) \r\n\nThanks!\n\n(2 replies in total — open the thread on GitHub for the full discussion.)"
+ },
+ {
+  "src": "github",
+  "id": "issue23",
+  "num": 23,
+  "url": "https://github.com/abacus-gene/paml/issues/23",
+  "cat": "PAML",
+  "q": "Reg. free ration of #999",
+  "a": "**In short:** ω = 999 means no synonymous changes on that branch (like zero heads in a few coin tosses). The LRT is fine, but do not interpret the ω value literally.\n\n**Question:** Dear Dr. Yang, \r\n I agree you have answered several times about this issue in google_groups. Can you kindly clarify by doubt on how to interpret this ratio whether branch with #999 is error or it can be a positive selection ?\r\n\nThanking you!\r\n\nRegards,\r\nDr. Prabhakaran S, Scientist, NIPGR.\n\n**Ziheng Yang (PAML team):** 999 for the dn/ds ratio is probably due to lack of synonymous differences.\r\nit's a bit like tossing a coin 5 or 10 times and observing no heads, so the probabilty of heads will be estimated to be 0.\r\nthe likelihood ratio test is fine.\r\nbut you should not interpret the dn/ds ratio literally.\r\nbest, ziheng"
+ },
+ {
+  "src": "github",
+  "id": "issue22",
+  "num": 22,
+  "url": "https://github.com/abacus-gene/paml/issues/22",
+  "cat": "codeml",
+  "q": "bump version number",
+  "a": "**Question:** hi Ziheng,\r\n\nI just stumbled on this git repo - nice! \r\n\nI downloaded v4.10.6.tar.gz from the 'releases' section of the git repo just now, compiled it, and noticed that the version info is out of date when I run codeml. I can see it is out of date in the `src/paml.h` file, too:\r\n `#define pamlVerStr \"paml version 4.10.0, September 2020\"` \r\n\n(the precompiled version doesn't work on my system, but I imagine that will show the wrong version info too)\r\n\nall the best - hope you are well,\r\n\nJanet\r\n\n------------------------------------------------------------------- \r\n\nDr. Janet Young \r\n\nMalik …\n\n**Sandra Álvarez-Carretero (PAML team):** Hi Janet, \r\n\nJust wanted to let you know that this issue should be now fixed in the latest PAML release `paml-4.10.7`.\r\n\nThanks for letting us know!"
+ },
+ {
+  "src": "github",
+  "id": "issue21",
+  "num": 21,
+  "url": "https://github.com/abacus-gene/paml/issues/21",
+  "cat": "codeml",
+  "q": "problems about \"multiple NSsites models\"",
+  "a": "**In short:** Running several NSsites models in one go printed only M0 because of the 4.10.6 archive bug; fixed in 4.10.7.\n\n**Question:** Hi Professor:\r\n When I run multiple NSsites models in one go by specifying several models on the NSsites line in codeml.ctl: NSsites = 0 1 2 3 7 8, only the results of NSsites=0 was outputted, and revealed \"# seqs in tree file does not match. Read as the nexus format\" in the screen. \r\nHow can I run multiple NSsites models in one analysis? \r\nThank you very much for your reading and replying!\n\n**Sandra Álvarez-Carretero (PAML team):** Hi there!\r\n\nThanks for letting us know! This issue has now been resolved. More details about what the problem was and how it was addressed are available in this other issue that reported the same problem."
+ },
+ {
+  "src": "github",
+  "id": "issue20",
+  "num": 20,
+  "url": "https://github.com/abacus-gene/paml/issues/20",
+  "cat": "codeml",
+  "q": "DO ASR with PAML，But all ancestral sequences I got have same length？",
+  "a": "**In short:** Likelihood programs treat alignment gaps as ambiguities, so reconstructed ancestors have no gaps; infer gaps separately (e.g. 0/1 coding and parsimony).\n\n**Question:** Dear Doc. Yang,\r\n\nI don't know why all ancestral sequences I got by paml4.6 have same length. No matter I use my data or example data in the paml4.6. \r\nFollowing is my output(I changed some sites of the example data stewart.aa to check if there was dash in ancestral sequences, I marked the sites I changed with []):\r\n\nList of extant and reconstructed sequences\r\n\n 10 130\r\n\nLangur KIFERCELAR TLKKLGLDGY KGVSLANWVC LAKWESGYNT EATNYNPGDE STDYGIFQIN SRYWCNNGK[-] PGAVDACHIS CSALLQNNIA DAVACAKRVV SDPQGIRAWV AWRNHCQNKD VSQYVKGCGV \r\nBaboon KIFERCELAR TLKRLGLDGY RGISLANWVC LAKWESDYNT QATNYNPGDQ …\n\n**Ziheng Yang (PAML team):** the ML prorgams in paml, including baseml and codeml, do not deal with alignment gaps properly and treat them as ambiguities. \r\nas a result, they try to reconstruct amino acids for internal nodes. you can delete some columns if they have alignment gaps in most sequences, and keep columns in which most sequences have data. you can then try to guess whether the internal nodes have alignment gaps. given the tree, you can code the column with alignment gaps as 0-1 characters and use a parsimony argument to guess whether the ancestral nodes have gaps.\r\n\nAt any rate, treatment of alignment gaps is improper in essentially all likelihood programs, including raxml, mrbayes, etc. you can easily find descriptions of the problem. the paml doc pamlDOC.pdf has this text:\r\n\"Note that alignment gaps are treated as missing data in baseml and codeml (if cleandata = 1). If cleandata = 1, all sites with ambiguity characters and alignment gaps are removed.\"\r\nyou can also read the following section in my book, Yang 2014:\r\n4.2.6 Missing data, sequence errors, and alignment gaps\r\n\nziheng"
+ },
+ {
+  "src": "github",
+  "id": "issue19",
+  "num": 19,
+  "url": "https://github.com/abacus-gene/paml/issues/19",
+  "cat": "mcmctree",
+  "q": "set model for amino acid sequence in mcmctree",
+  "a": "**Question:** Hello,\r\nI tried to use mcmctree to estimate the divergece time among several species, but I counldn't find the tutorials concering the model setting for amino acid sequence.\r\nThe best-fit model for my data is JTT+G4+F, which was detected using modeltest-ng.\r\nHow should I set the model in ctl file?\r\n\n seed = -1\r\n seqfile = 125_single_copy_gene.phy\r\n treefile = input_tree.txt\r\n mcmcfile = mcmc.txt\r\n outfile =representative_approx\r\n\n ndata = 1\r\n seqtype = 2 * 0: nucleotides; 1:codons; 2:AAs\r\n usedata = 3 * 0: no data; 1:seq like; 2:use in.BV; 3: out.BV\r\n clock = 2 * 1: global clock; 2: …\n\n**Sandra Álvarez-Carretero (PAML team):** Hi there, \r\n\nYou can follow the fourth tutorial (section \"Tutorial 4\") available in the MCMCtree tutorial. Please make sure that you include option `aaRatefile` with the (absolute/relative) path to the file that has the JTT matrix -- you can find all these matrices in the `dat` directory. In addition, please make sure that the settings you have specified in the control file do indeed reflect your knowledge about the data (i.e., do not use default values used by other researchers with other datasets). Also, please note that this type of question should be posted in the PAML discussion group.\r\n\nClosing now this issue now as there are no technical problems with `MCMCtree`.\n\n(2 replies in total — open the thread on GitHub for the full discussion.)"
+ },
+ {
+  "src": "github",
+  "id": "issue18",
+  "num": 18,
+  "url": "https://github.com/abacus-gene/paml/issues/18",
+  "cat": "codeml",
+  "q": "tree file  not found.",
+  "a": "**In short:** With runmode = −2 a tree file should not be needed; the wrong error check was fixed.\n\n**Question:** Hello,\r\n\nI tried to use the example alignment `HIVenvSweden.txt` with the following control file `codeml.ctl`:\r\n `seqfile = HIVenvSweden.txt outfile = results.out noisy = 0 verbose = 0 runmode = -2 seqtype = 1 CodonFreq = 2 model = 0 NSsites = 0` \r\nAnd I get the following error with `codeml`\r\n `CODONML in paml version 4.10.5, March 2022 tree file not found.`\n\n**Ziheng Yang (PAML team):** yes, you are right. there should be no need for a species tree if runmode = -2, so that error check is wrong.\r\ni'll edit the code to get this fixed.\r\nziheng\n\n(3 replies in total — open the thread on GitHub for the full discussion.)"
+ },
+ {
+  "src": "github",
+  "id": "issue17",
+  "num": 17,
+  "url": "https://github.com/abacus-gene/paml/issues/17",
+  "cat": "codeml",
+  "q": "Root-to-tip dN/dS",
+  "a": "**In short:** Root-to-tip dN/dS is not provided; branch models give ω per branch.\n\n**Question:** Hi, \r\nI am using codeml and calculated the dN/dS of an alignment with a user tree. How do I get the root-to-tip parameters for all the tips ? \r\nThank you\n\n**Ziheng Yang (PAML team):** i am not sure how you can get that, but you can look at the branch models in codeml.\r\nziheng"
+ },
+ {
+  "src": "github",
+  "id": "issue16",
+  "num": 16,
+  "url": "https://github.com/abacus-gene/paml/issues/16",
+  "cat": "PAML",
+  "q": "dS > 1",
+  "a": "**In short:** dS is the number of synonymous substitutions per synonymous site, so it can exceed 1; very large values (e.g. 26) indicate saturation or estimation problems.\n\n**Question:** Hi, \r\nI weird results with a dS of 26 for a neutral model. How can this be possible ? Isn't the dS supposed to be the pS devided by the number of positions where a sunonymous mutation is possible ? \r\n\nThanks,\n\n**Sandra Álvarez-Carretero (PAML team):** Hi there, \r\n\nPlease use the PAML Google group to discuss and ask questions about PAML programs given that this repository is meant to deal with technical problems users may encounter when running such programs. \r\n\nWith regards to your question, note the following as per Ziheng's message on the Google group in 2022 (see full discussion thread):\r\n\n `[code]` \r\n\nWithout input datasets, control files, or output files you got is hard to guess what may have happened when you ran the software. Make sure that you attach these files in the future to help troubleshoot :)\r\n\nCheers!"
+ },
+ {
+  "src": "github",
+  "id": "issue15",
+  "num": 15,
+  "url": "https://github.com/abacus-gene/paml/issues/15",
+  "cat": "mcmctree",
+  "q": "help！my mcmctree doesn't work！",
+  "a": "**Question:** When I use mcmctree to analyze the protein sequence, when I import in.BV, I get an error: error strange calibration. May I ask where is the problem? I have been modifying the tree file for several days.\n\n**Ziheng Yang (PAML team):** \"error strange calibration\" means something is wrong with your calibration in the tree file. for example if the age is between 6 and 8 myrs you should specify \">0.06<0.08\", and you will get that error message if you specify \"<0.06>0.08\".\r\ncan you try the example in the examples/DateSoftBound folder and see whether the program runs.\r\nziheng\n\n(2 replies in total — open the thread on GitHub for the full discussion.)"
+ },
+ {
+  "src": "github",
+  "id": "issue11",
+  "num": 11,
+  "url": "https://github.com/abacus-gene/paml/issues/11",
+  "cat": "baseml",
+  "q": "`#elif with no expression` in treesub.c function ‘DistanceMatNuc’",
+  "a": "**Question:** I'm using gcc 7.3.0 and get a compilation error from baseml.c\r\n\n `cc -O3 -Wall -Wno-unused-result -c baseml.c In file included from baseml.c:137:0: treesub.c: In function ‘DistanceMatNuc’: treesub.c:2144:6: error: #elif with no expression #elif ^ make: *** [baseml.o] Error 1` \r\n\nThe error seems to be because `#elif` is used without defining elif condition in treesub.c:\r\n\n `#if(1) if (fout) fprintf(fout, \" %6.3f\", t*com.ls); #elif if (fout) fprintf(fout, \" %9.6f\", com.ls); #endif` \r\n\nI think you may have this conditional to keep old code in the elif around, is so this change may work: \r\n\n …\n\n**Ziheng Yang (PAML team):** yes, the fix you suggested will work fine."
+ },
+ {
+  "src": "github",
+  "id": "issue10",
+  "num": 10,
+  "url": "https://github.com/abacus-gene/paml/issues/10",
+  "cat": "mcmctree",
+  "q": "Can we use snp only to estimate divergence time using mcmctree?",
+  "a": "**Question:** Hi,\r\n\nCan we use snp only (without any non-poly sites) to estimate divergence time using mcmctree? Why or why not?\r\n\nBest,\r\nKun\n\n**Ziheng Yang (PAML team):** mcmctree uses sequences, not SNPs. \r\nplease post questions at the paml discussion site.\r\nziheng"
+ },
+ {
+  "src": "github",
+  "id": "issue9",
+  "num": 9,
+  "url": "https://github.com/abacus-gene/paml/issues/9",
+  "cat": "mcmctree",
+  "q": "Some thing go wrong when species ID is/are numeric.",
+  "a": "**In short:** Avoid using numbers as sequence names.\n\n**Question:** Hi,\r\n\nWhen species name is/are numeric(larger than species number, >122 in my case), mcmctree can not run normally, it seems that only v4.7a/b can handle this situation.\r\nFor example\r\n122 …\n\n**Ziheng Yang (PAML team):** please avoid using numbers as sequence names.\r\nplease post questions at the paml discussion site.\r\nziheng"
+ },
+ {
+  "src": "github",
+  "id": "issue8",
+  "num": 8,
+  "url": "https://github.com/abacus-gene/paml/issues/8",
+  "cat": "baseml",
+  "q": "baseml/codeml printing out large distances in the distance matrix",
+  "a": "**In short:** The distance matrix printed changes per sequence instead of per site; fixed.\n\n**Ziheng Yang (PAML team):** Instead of the distance (expected number of changes per site), the program was printing out the expected number of changes for the whole sequence. This is now fixed."
+ },
+ {
+  "src": "github",
+  "id": "issue2",
+  "num": 2,
+  "url": "https://github.com/abacus-gene/paml/issues/2",
+  "cat": "baseml",
+  "q": "TipDate option in baseml and codeml broken (since 4.9i) and not printing out date estimates",
+  "a": "**Ziheng Yang (PAML team):** I also added the capability to read sample dates in the yyyy-mm-dd format."
+ }
+]

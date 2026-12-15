@@ -1,0 +1,278 @@
+[
+ {
+  "src": "faq",
+  "cat": "Data Files",
+  "q": "Why don’t paml programs read my files correctly?",
+  "a": "Data files used by programs in paml are all plain text files. These include the control files (such as\nbaseml.ctl), sequence data files, and tree files used by baseml, codeml, and yn00. Those\nprograms typically read the control file first, the sequence data file, and then go through and\nevaluate the trees in the tree file. You can run the programs on a few example data sets included\nin the package and get familiar with the output. Then you should be able to tell whether each of\nthese steps is correctly executed by watching the screen output. If there is a problem, you should\nat least be able to tell whether it occurred before or after the data files are correctly read.\nYou should open and check your control file, sequence file, and tree file and make sure they are\nplain text files. A common problem is caused by incorrectly inserted line breaks or missing line\nbreaks. For example, the control file is processed on a line-by-line basis. Sometimes a line break\nis inserted in the middle of a long line by a text editor or email program, and then the file does not\nwork anymore. Some text editors such as MS word might save a text file without proper line\nbreaks, or more precisely, the file seems to have cartridge returns (CR) but no line feeds (LF).\nWhen you display the file contents on the screen using the command type or more, only the last\nline is shown. Such files are not readable by paml programs. The problem can also occur during\nfile transfers between DOS/Windows and UNIX. You can use different text editors and try to save\nthe file again to see whether it works. In MS Word, you can save the file (File-Save As) by\nchoosing \"Text Only with Line Breaks (*.txt)\". Also the more command in my versions of Windows\nXP does not seem to work properly and often does not display the content of a proper text file\nproperly.\nSee also the next two questions about phylip and paup formats."
+ },
+ {
+  "src": "faq",
+  "cat": "Data Files",
+  "q": "Does paml read phylip format?",
+  "a": "Yes, paml programs read both the sequential and interlaved formats used in phylip. However there\nare the following complications. First, paml requires that you have the option variable I on the first\nline if the interlaved format is used. Second, phylip assumes 10 characters in a sequence name,\nwhile paml assumes 30 characters (I think). My suggestion is that you make sure to separate the\nsequence name from the sequence by at least two spaces, in which case both paml and phylip\nprograms can read the same data file with no problem. For example the following works in both\npaml and phylip.\n4 20\nsequence_1\nsequence_2\nsequence_3\nsequence_4\n\nTCATT CTATC TATCG TGATG\nTCATT CTATC TATCG TGATG\nTCATT CTATC TATCG TGATG\nTCATT CTATC TATCG TGATG\n\nThe following works with phylip but not with paml since there is no space between the sequence\nname and the sequence.\n4 20\nsequence_1TCATTCTATCTATCGTGATG\nsequence_2TCATTCTATCTATCGTGATG\nsequence_3TCATTCTATCTATCGTGATG\nsequence_4TCATTCTATCTATCGTGATG"
+ },
+ {
+  "src": "faq",
+  "cat": "Data Files",
+  "q": "Does paml read nexus (PAUP) format?",
+  "a": "PAML reads nexus format if there are no comments in the sequences. PAML reads the sequence\ndata only and ignores everything else."
+ },
+ {
+  "src": "faq",
+  "cat": "Data Files",
+  "q": "“This is a rooted tree, without clock. Check.” What does the message mean?",
+  "a": "In PAML, an unrooted tree should have at least a trifurcation at the root. So for example, ((1,2),3)\nis considered a rooted tree, while the unrooted version is (1,2,3). Similarly (((1,2),3),4) is a\nrooted tree since the root has two descendent nodes. The unrooted version is ((1,2),3,4), or\n(1,2,(3,4)), both of which are equivalent.\nIf the model you use in baseml or codeml does not distinguish between rooted trees, but you use a\nrooted tree, the programs will issue a warning message \"This is a rooted tree. Please check!\" in\nthe output. For most models, the likelihood values are still correct even if you use a rooted tree,\nbut the lengths of the two branches around the root are not stable, as only their sum is estimable.\nFor other models, neither the likelihood nor the parameter estimates are correct. So really you\nshould heed the message and use an unrooted tree in the analysis.\nIf you use PAUP to produce a tree, note that PAML ignores PAUP specifications like \"[U]\" and reads\nonly the parenthesis notation. So you have to edit the paup tree to remove a pair of parenthesis so\nthat the outmost pair of parentheses group together three clades (that is, there is a trifurcation at\nthe root)."
+ },
+ {
+  "src": "faq",
+  "cat": "Data Files",
+  "q": "How do I prepare an unrooted tree?",
+  "a": "In PAML, an unrooted tree should have at least a trifurcation at the root. So for example, ((1,2),3)\nis considered a rooted tree, while the unrooted version is (1,2,3). Similarly (((1,2),3),4) is a\nrooted tree since the root has two descendent nodes. The unrooted version is ((1,2),3,4), or\n(1,2,(3,4)), both of which are equivalent.\nIf the model you use in baseml or codeml does not distinguish between rooted trees, but you use a\nrooted tree, the programs will issue a warning message \"This is a rooted tree. Please check!\" in\nthe output. For most models, the likelihood values are still correct even if you use a rooted tree,\nbut the lengths of the two branches around the root are not stable, as only their sum is estimable.\nFor other models, neither the likelihood nor the parameter estimates are correct. So really you\nshould heed the message and use an unrooted tree in the analysis.\nIf you use PAUP to produce a tree, note that PAML ignores PAUP specifications like \"[U]\" and reads\nonly the parenthesis notation. So you have to edit the paup tree to remove a pair of parenthesis so\nthat the outmost pair of parentheses group together three clades (that is, there is a trifurcation at\nthe root)."
+ },
+ {
+  "src": "faq",
+  "cat": "Data Files",
+  "q": "How do I analyze multiple data sets?",
+  "a": "Programs baseml, codeml, and yn00 have an option variable (ndata) for analyzing multiple data\nsets in one go. You specify ndata = 100 if there are 100 data sets in the sequence file. You can\ngenerate multiple data sets in a file using the simulation program evolver."
+ },
+ {
+  "src": "faq",
+  "cat": "Data Files",
+  "q": "Should I remove alignment gaps and ambiguity characters in my analysis?",
+  "a": "Ambiguity characters (such as Y for pyrimidines T or C, ? for any nucleotide or amino acid) can be\naccommodated by the likelihood programs (baseml and codeml). The idea used is due to Joe\nFelsenstein and has been in use for some years. It was described in Yang (2000 J. Mol. Evol. 51:\npage 424 bottom). Using ambiguity characters will increase the computation (both memory and\nrunning time) compared with removing them.\nAlignment gaps are more difficult. PAML does not have any methods of dealing with them\nproperly. The two options are (1) to remove them, which you could do by manually removing\nthem or by choosing cleandata = 1; and (2) to treat them as ambiguity (undetermined)\nnucleotides or amino acids. The latter is the default behavior if gaps are in the data. Neither is\nideal. One obvious effect is that both strategies under-estimate sequence divergences, while the\neffects on other analyses might not be so clear. Personally I think sites at which most sequences\nhave data except for one or two sequences should perhaps be kept while sites at which all\nsequences except one or two have alignment gaps had better be removed."
+ },
+ {
+  "src": "faq",
+  "cat": "Windows, UNIX, and MAC OS X basics",
+  "q": "Windows, UNIX, and MAC OS X basics",
+  "a": "Paml programs do not have a good interface, so knowing how to double click or drag a file icon is\nnot enough. It would be much easier if you know some basic operations supplied by your\noperating system, being it Windows, UNIX, or OS X. You should know how to create a folder\n(directory), change to a different folder, copy files etc. Some basic commands for Windows and\nUNIX are listed below. It is probably worthwhile if you get a small UNIX basics book; it won’t take\nyou more than an hour or two to get familiar with the simple UNIX commands, and the benefit is\nthat you will be able to use UNIX, MAC OS X, or Windows.\nSuppose that the programs are extracted in a folder (directory) named paml. (It is normally\nnamed something like paml3.13, so you should replace the folder name paml here with whatever\nname you are using.) After you managed to compile the programs, the executables are in the\nfolder paml/src. You can use ls (dir on Windows) to list the files. Since the control and data files\n\nare in the folder paml and not in paml/src, I suggest that you move (mv on UNIX and move on\nWindows) all the executables one level up into the paml folder.\nmv baseml basemlg codeml evolver ..\nmv pamp chi2 ..\nThe “..” at the end of the command means one level up on the folder tree, which from the folder\npaml/src means paml/. Then you change directory to paml as well.\ncd ..\nAgain note the “..”. Now you should be in the paml folder. Use ls to list the files again. You can\nrun a program by typing the program name.\ncodeml\nIf the current folder is not on your search path, you will have to use\nthe command file is in the current folder.\n\n./codeml to tell the OS that\n\nIn general, you can run the program from any folder by specifying the path of the program. For\nexample, on UNIX (linux or MAC OS X), this might be one of the following (“~/” means the root\nfolder of your account)\n~/paml/codeml\n~/paml3.13/src/codeml\n../../paml3.13/codeml etc.\nNote that programs like codeml require a control file and assumes it is in the same folder as the\nprogram.\nWindows\ncd, chdir\ncopy\ndel\ndir\nexit\nfind\nhelp\nmd\nmore\npath\nprint\nrd, rmdir\nren\ntime, date\ntype\nxcopy\nftp\ntelnet\n\nUNIX\ncd, chdir, pwd\ncp\nrm\nls\nexit\nfgrep\nman\nmkdir\nmore, less\nset PATH\nlpr\nrmdir, rm -r\nmv\ndate\ncat\ncp\nftp\ntelnet\nCtrl-Z, followed by bg\nfg\nnice, renice\n\nFunction\nSets and displays current directory (folder)\nCopies files\nDeletes files\nLists files\nExits from the command processor\nSearches for a string in files\nGets help\nMakes a new directory\nDisplays file contents by screenfuls\nSets search path for commands\nPrints files\nRemoves directories\nRenames a file\nDisplays or sets time and date\nDisplays the contents of a file\nCopies files and subdirectories\nStarts an ftp session\nStarts a telnet session\nPuts a foreground job into the background\nBrings a job to the foreground\nBe nice to others by running your jobs at a lower\npriority"
+ },
+ {
+  "src": "faq",
+  "cat": "Common mistakes and pitfalls",
+  "q": "Alignment of protein-coding DNA sequences (for codeml)",
+  "a": "Some programs can be used to construct an alignment of protein-coding DNA sequences by using\nthe alignment of the translated protein sequences. However, it has been noticed that some\nversions of some of those programs have bugs. They corrupt the DNA sequences and use one\nsingle codon for each amino acid irrespective of the codon in the original DNA sequence during the\n“back translation”. As a result, only 20 codons are used even in a large data set which has all the\n61 sense codons present. If you use CodonFreq = 3, the observed codon frequencies are used to\nspecify codon substitution rates, and with most of the codons missing, the Markov chain is not\nconnected anymore. Thus codeml will have problems. The problem is easily spotted by looking at\nthe codon usage tables in the codeml output. Advice: check your alignment carefully when you\nuse those programs to automate the process."
+ },
+ {
+  "src": "faq",
+  "cat": "Common mistakes and pitfalls",
+  "q": "Programs pausing under MS Windows",
+  "a": "If you click on the Windows command prompt (the dos box) more than once when a program such\nas baseml or codeml is running, you might select some text in the window by accident. If that\nhappens, the program will stop running until you hit the “Enter” key to copy your selection onto\nthe clipboard. I have found this irritating but it is presumably a major feature of Microsoft\nWindows. The behavior differs depending on, for example, whether you have turned on “smart\ncopy”. When the program is not running, it won’t be using any CPU time. This can watch from\ntask bar (Click on the Start bar and choose Task Manager)."
+ },
+ {
+  "src": "faq",
+  "cat": "Common mistakes and pitfalls",
+  "q": "Window auto-close under MS Windows",
+  "a": "Run the Windows version from a DOS/Windows command box by typing the program names such\nas baseml. Do not run the programs by double clicking on the file names from Windows\n95/98/2000/NT Explorer. Otherwise, the window will close automatically when the programs finish\nor abort and you won't have the chance to see any error messages."
+ },
+ {
+  "src": "faq",
+  "cat": "Common mistakes and pitfalls",
+  "q": "MAC memory allocation problem",
+  "a": "When your data set is large, you may see a message like \"oom \", which stands for \"out of\nmemory\". If you think your data set should be manageable by the program/computer, you can\nchange the memory that is allowed by the operating system for the program to use. If you select\nthe file name and choose \"File-Get information\", you should see a pop up window. You can\nincrease numbers in this window.\nI understand that this is not a problem anymore under MAC OS X."
+ },
+ {
+  "src": "faq",
+  "cat": "Common mistakes and pitfalls",
+  "q": "How can I put up with so many versions of PAML?",
+  "a": "I have seen some people having many different versions of paml on their computer. Besides being\nembarrassing to me, they can also be confusing. Here is some advice, which may and may not be\nuseful. You could create a directory called bin/ under your home directory. My home directory is\nD:\\ and I am going to assume that below. So the full path name of the bin folder is D:\\bin. In\nyour case, it might be C:\\Documents and Settings\\GoodUser\\bin. Rename the executables\nbaseml.exe and codeml.exe to include the version numbers and then move them into the bin/\nfolder. For example, baseml3.13.exe is baseml.exe from paml v3.13. Add the bin folder D:\\bin\nonto your search path for commands. One way of doing this is Start – Control Panel – System:\nAdvanced - Environment Variables. Edit and add the full name of the bin folder to variable value\nfor variable name path. Note that the different directory names are separated by ‘;’.\nOn UNIX/Linux/MAC OSX, you could similarly create a bin folder under your home folder. Some\nsystems automatically do it for you. Again you can move the executables into that folder and\nmake sure that the folder is on your search path. You can modify the initialization files to change\nthe path. For example, if you use the c shell, you can modify .cshrc.\nAfter this is done, you can use the command baseml3.13 from any directory to run the baseml\nprogram from paml v.3.13. I should point out that the versions may require slightly different file\nformats or older versions might not recognize new control variables.\n\nTip 1. You can move other command-line programs such as MrBayes (mb) into the bin folder as\nwell, and then you can run it from any other folder by simply typing mb.\nTip 2. I do not like the long folder names given by Windows. After a fresh install of XP, “My\nDocuments” is in “C:\\Documents and Settings\\Ziheng\\”. It is long to type and the space in the\nname can cause problems. The first thing I do is to right click on My Documents - Properties –\nMove Target to reassign a folder (a separate data drive D:\\) as my default folder."
+ },
+ {
+  "src": "faq",
+  "cat": "Windows Essentials",
+  "q": "How to turn on file extensions?",
+  "a": "The default windows installation hides file extensions for known file types in Windows Explorer.\nThis is confusing, as being unable to see the full file name, you might be editing the wrong file. To\nshow the file extensions in Windows Explorer, choose\nTools – Folder Options, click on View, and clear the box for “Hide extensions for known file types”.\nThen OK."
+ },
+ {
+  "src": "faq",
+  "cat": "Windows Essentials",
+  "q": "How to use Task Manager?",
+  "a": "MS Windows seems to be very slow and unstable when you run a computation-intensive job at the\nbackground. However, the system seems fine if you run such jobs at low priority. You change the\njob priority using Task Manager. To start Task Manager, right click on the task bar and choose\nTask Manger. Another way is to press the three keys simultaneously: Ctrl – Alt – Del. Here are a\nfew things I do when I start Task Manager.\nView – Update Speed – Low.\nView – Select Columns: I add CPU Percentage and Base Priority.\nOptions – Hide when minimized.\nI will then never close Task Manager but rather minimize it. There will then be an icon on the task\nbar with bright green indicating that the CPU is busy and dark green indicating no CPU usage.\nTo change the priority of a job, click the Processes tab. Right click on the job (process), choose\nSet Priority – Low. If you set the command prompt (cmd) to Low priority, then jobs started from\nthat command prompt window will all have the Low priority."
+ },
+ {
+  "src": "faq",
+  "cat": "BASEML",
+  "q": "How do I interpret the parameters under the REV (GTR) and UNREST models?",
+  "a": "The five parameters under REV are a, b, c, d, e, as defined in my 1994 (JME 39:105-111) paper.\nThe 11 values under the UNREST model are the eleven substitution rates when you read the rate\nmatrix (Q) row by row, disregarding the diagonals. The nucleotides are ordered T, C, A, and G. So\nthe eleven values are qTC, qTA, qTG, qCT, qCA, qCG, qAT, qAC, qAG, qGT, qGC, with qGA = 1 fixed. Again it\nis the notation used in that paper. Note that PAUP uses a different ordering of the nucleotides, and\nthe matrix output does not match the baseml output. Note also that the equilibrium base\nfrequencies under UNREST are calculated from the substitution rate matrix, and so for a fair\ncomparison between REV and UNREST, you should use nhomo = 1 for REV (GTR), so that the base\n\nfrequencies are estimated by maximum likelihood rather than by using the observed frequencies\n(nhomo = 0). Again see my JME paper for the argument."
+ },
+ {
+  "src": "faq",
+  "cat": "BASEML",
+  "q": "How do I interpret the rates and branch lengths under models for multiple genes (Mgene)?...8 What does the mutation rate from the TipDate analysis mean?",
+  "a": "lengths under models for multiple\ngenes (Mgene)?\nThe detailed descriptions of the Mgene models are in Yang (1996 J. Mol. Evol. 42:587-596). The\nmodels assume that branch lengths are proportional among genes (or site partitions). So suppose\nthe branch lengths in gene 1 are b1, b2, b3, .... Then the branch lengths for gene 2 are b1 * r2,\nb2 * r2, b3 * r2, ..., and the branch lengths for gene 3 are b1 * r3, b2 * r3, b3 * r3, and so on.\nThe rate for the first gene r1 = 1 is fixed, so that r2, r3, etc. are relative rates. The output branch\nlengths in the programs are for the first gene, and so is the tree length (defined as the sum of the\nbranch lengths along the tree, measured by the expected number of substitutions per site along\nthe tree).\nThe model requires far fewer branch length parameters than a model that uses separate branch\nlengths for each gene (the Mgene = 1 option).\n\nWhat does the mutation rate from the TipDate analysis mean?\nThe example files are named exampleTipDate.* in the folder examples/clock. The .rst file has\nresults for 2 sets of TipDate runs (D and G). You can check Andrew Rambaut's Bioinformatics\npaper about his TipDate program, but I think the numbers at the end of the sequence names in\nthe sequence data file are years, so the first sequence Brazi82 was determined in 1982.\nbaseml and codeml are the same in the analysis. The only difference is that in baseml the branch\nlengths are measured by the expected number of nucleotide substitutions per nucleotide site,\nwhich in codeml, they are defined as the expected number of nucleotide substitutions per codon.\nSince one codon approximately has 3 nucleotide sites, the branch lengths in codeml are about 3\ntimes as large as those from baseml. The mutation rate is calculated by dividing the branch length\n(distance) by time, and so the same relationship holds. That is, in the exampleTipDate.rst file, the\nmutation rate from baseml is about 0.000774 nucleotide substitutions per site per year, and the\nmutation rate from codeml is about 0.00249 nucleotide substitutions per codon per year. So those\ntwo estimates are pretty much the same.\n(1) baseml output:\nMutation rate = 7.74e-004 +- 1.00e-004\nNode 1 Time 82.00 Node 18 Time 24.09 +- 6.66\nNode 2 Time 83.00 Node 19 Time 31.65 +- 6.10\n(2) codeml output\nMutation rate = 2.49e-003 +- 3.44e-004\nNode 1 Time 82.00 Node 18 Time 22.88 +- 7.32\nNode 2 Time 83.00 Node 19 Time 32.00 +- 6.39"
+ },
+ {
+  "src": "faq",
+  "cat": "BASEML",
+  "q": "How does baseml/codeml deal with ambiguity characters and alignment gaps?",
+  "a": "baseml/codeml treats alignment gaps as ambiguity characters (undetermined nucleotides or amino\nacids) and not as insertion/deletion events, which is unsatisfactory. So the following is about\nambiguity characters. Ambiguity characters are dealt with in the likelihood calculation according to\nan idea of J. Felsenstein’s, mentioned in Yang (2000 JME 51: 423-432).\nbaseml and codeml for amino acids: If the model involves unequal nucleotide or amino acid\nfrequencies, and those frequencies are calculated from the sequence data and not estimated by ML\niteration, ambiguities are resolved through an iteration. So nucleotide Y in the data is counted as\nx% T and (100-x)% C, with x given by p_T/(p_T + p_C). Since the frequencies p_T, p_C, p_A,\nand p_G are unknown and being calculated, an iteration is used until the frequencies stabilize.\nThis of course does not apply to baseml (nhomo = 1), which estimates base frequencies by\niteration.\n\ncodon models: For codon frequency modes F1x4, F3x4, and F61, the different codons have\ndifferent frequencies, which are estimated empirically from the sequence data. Again codeml goes\nthrough an iteration to resolve ambiguities. So codon TTY is considered x% TTT and (100-x)%\nTTC, with x given by the relative frequencies of TTT and TTC. As codon frequencies are unknown,\nan iteration is used. Similarly, codon T-- (treated as TNN or T??) is resolved into 16 compatible\ncodons, in proportion to their frequencies. Note that under F1x4 and F3x4, the codon frequencies\nare calculated using base frequencies, and so the iteration really updates the three base\nfrequencies under F1x4 or 9 base frequencies for codon positions under F3x4.\nIf you choose verbose = 2 in codeml.ctl, the program will print out the codon frequencies in the\nformat required by evolver (with frequencies for 64 codons, including 0’s for stop codons), which\nyou can inspect."
+ },
+ {
+  "src": "faq",
+  "cat": "CODEML",
+  "q": "Some general notes about use of codon models to detect positive selection",
+  "a": "Many messages I have got ask general questions about the suitability of codon models for specific\ndata sets. For example, are the codon models useful for my data, or I have run such and such\nanalyses, but are the results reliable? So here are some general notes, mainly based on the\nfollowing review papers and simulation studies:\nAnisimova et al. 2001 The accuracy and power of likelihood ratio tests to detect positive\nselection at amino acid sites. Mol. Biol. Evol. 18: 1585-1592.\nAnisimova, M., J. P. Bielawski and Z. Yang, 2002 Accuracy and power of Bayes prediction\nof amino acid sites under positive selection. Mol. Biol. Evol. 19: 950-958;\nYang, Z., 2001 Adaptive molecular evolution, pp. 327-350 in Handbook of statistical\ngenetics, edited by D. Balding, M. Bishop and C. Cannings. Wiley, New York.\nYang, Z., 2002 Inference of selection from multiple species alignments. Curr. Opinion\nGenet. Devel. 12: 688-694.\nYang, Z., and J. P. Bielawski, 2000 Statistical methods for detecting molecular adaptation. Trends\nEcol. Evol. 15: 496-503.\n(a) Assessment of information content in your data. The analysis uses the number of silent and\nreplacement changes to “decide” whether there is an excess of replacement changes relative to\nsilent changes. So you need many changes to make an inference. For example, in the site-based\nanalysis (the NSsites models), you need many sequences to accumulate changes at each site.\nWith a typical human nuclear locus, even as many as 500 sequences may not contain enough\nvariation for the codon based methods to have any power. Similarly, if you see a very big ω\n(dN/dS) for a branch (in a branch-based analysis using the variable model in codeml.ctl), but the\nbranch length is very small, the estimate is not reliable. It is obvious that neither highly similar\nsequences nor very divergent sequences are informative. It is hard to specify exact values. You\ncan look at the simulation papers to get a rough idea. Here are a few questions Chung-I Wu asked\nabout applying codon models to identify amino acid sites under selection (the NSsites models).\nTreat the answers with suspicion.\n1) How many species are needed?\nI suppose the absolute minimum is 4 or 5 if the sequence divergence is optimal. 10 would\nbe good, while 20 would be much better. This will depend on how divergent the sequences\nare.\n2) How far should the total distance among these species be? For example, dS should be >\n0.5 in total?\nThe optimum sequence divergence depends on the number of sequences, and a big tree\nwith many sequences can tolerate more changes. I think the method will be reasonable if\ndS summed over all branches on the tree is > 0.5.\n\n3) How much selection can be detected given the parameters of 1) and 2)?\nThe method seems able to identify one or two sites under strong selection. When more\nsites are under selection but the pressure is weak, the LRT might say selected sites exist\nbut the method tends to have trouble identifying them.\n(b) Robustness analysis: One advice is that you vary the model somewhat to see whether your\nmain results are sensitive to the detailed assumptions made in the model. For example, you can\nlook at the effect of codon usage by changing CodonFreq. If you are running the NSsites models,\nyou should try a few of them to see whether the results are consistent. Also look at the general\nconsistency of results between different models. For example, the simplest model (called M0 in\nsome papers, specified by model = 0 NSsites = 0) should be the first you should apply, and\nestimates of branch lengths, κ, and ω under the model should be consistent with estimates under\nmore sophisticated models. I must say that too many times, the user of the program seemed to\nhave no idea about very basic statistics of their data, such as the divergence levels, the base\ncomposition and codon usage bias, even though such information is always in the output.\n(c) Computational issues: Some models are known to have convergence problems. For example,\nthey may get got stuck at a corner of the parameter space, with some parameter estimates to be\nat 0, the lower bound set by the program. The problem can also be exacerbated by lack of\ninformation in the data, when the sequences are highly similar or highly divergent. You should run\nthe program at least twice. Unfortunately the parameter-rich models tend to be more problematic\ncomputationally and they take a long time even if there is no difficulty in the iteration algorithm.\nExamples include the branch-based free-ratios model (model = 1 NSsites = 0), and some of the\nsite-based models (model = 0, NSsites = 7 or 8). The branch-site models have difficulties as well\n(model = 2 NSsites = 2 or 3).\nI typically run M0 (model = 0 NSsites = 0) first to get the branch lengths, and then copy the tree\nwith branch lengths into the tree file and then use them as initial values when I run other difficult\nmodels.\nAlso creating a file of initial values (named in.codeml) might help."
+ },
+ {
+  "src": "faq",
+  "cat": "CODEML",
+  "q": "How can I get codeml to accept more that one data set at a time?",
+  "a": "You use the control variable ndata.\nBy default, the line is commented out with the asterisk * at the beginning of the line. Make sure\nyou remove it."
+ },
+ {
+  "src": "faq",
+  "cat": "CODEML",
+  "q": "What are the limits in terms of number of sequences in the alignment?",
+  "a": "The simple answer is a few hundred sequences for codon-based analysis (codonml), one or two\nthousand sequences for nucleotide or amino acid based analysis (baseml and aaml), if you have a\ngood PC or workstation (as of June 2001). The computation increases more quickly with the\nnumber of sequences than with the number of sites in the sequence. How large data sets the\nprograms can handle will depend on many factors including the complexity of the model, how fast\nand how much memory you have on your machine. (Yang. 2000. J. Mol. Evol. 51:423-432)"
+ },
+ {
+  "src": "faq",
+  "cat": "CODEML",
+  "q": "Are my sequences too divergent for a sensible ML analysis?",
+  "a": "In computer simulations, saturation of substitutions does not seem to be a big problem, as the\nperformance of the models does not seem to deteriorate until the sequences become very\ndivergent, say with 10 or 50 nucleotide substitutions per nucleotide site along the tree (Yang\n1998. Syst. Biol. 47:125-133; Anisimova et al. 2001. Mol. Biol. Evol. in press). Also a large tree\nwith many branches will be able to tolerate more changes than a small tree. Similarly maximum\nlikelihood joint analysis of all sequences is more tolerant of multiple substitutions than pairwise\ndistance methods. However, high sequence divergence is often associated with other problems,\nsuch as difficulty in alignment, different codon usage biases or nucleotide compositions in different\nsequences."
+ },
+ {
+  "src": "faq",
+  "cat": "CODEML",
+  "q": "How do I test positive selection along specific lineages?",
+  "a": "Codonml (codeml with seqtype = 1) has a few models that assign and estimate different ω (=\ndN/dS) ratios for different branches in the phylogeny. The free-ratios model (model = 1) fits one ω\nratio for each branch in the tree, and the two-ratio or three-ratios models (model = 2) let you\ndecide how many ratios you want and which ratio each branch should have. The program will then\nestimate those ω ratios by ML. The reference is Yang (1998 Mol. Biol. Evol. 15:568-573). The\nexample files are in the folder paml/examples/lysozyme/ in the package. Also look at the notes\nunder \"Branch labels\" in the section \"Tree file and representations of tree topology\" in the\ndocumentation."
+ },
+ {
+  "src": "faq",
+  "cat": "CODEML",
+  "q": "Can I conclude positive selection if I found significantly higher dN/dS ratios for my branches of interest than for other branches?",
+  "a": "If your estimates of ω for the branches of interest are not > 1, you might not be able to conclude\npositive selection based on the likelihood ratio test alone. Relaxed selective constraint along the\nlineages of interest is an alternative compatible explanation. Furthermore, under Ohta's hypothesis\nof slightly deleterious mutations, purifying selection is more effective in large populations than in\nsmall populations, and so differences in population sizes along lineages provide another compatible\nhypothesis. If amino acid changes are slightly deleterious, we expect them to be removed from the\npopulation at a higher rate in a large population than in a small population. As a result, we expect\nto see a smaller dN/dS ratio in a large population than in a small one, even if there is no difference\nbetween the two lineages in selective pressure or gene function. For example, the dN/dS ratios in\nmany nuclear genes are lower in rodents than in primates or artiodactyls (Ohta. 1995 J. Mol. Evol.\n40:56-63; Bielawski et al. 2000 Genetics 156:1299-1308; Yang & Nielsen. 1998 J. Mol. Evol.\n46:409-418)."
+ },
+ {
+  "src": "faq",
+  "cat": "CODEML",
+  "q": "What is the effect of assuming the same selective pressure among lineages?",
+  "a": "The lineage-based analysis assumes the same ω (dN/dS) ratio among sites, and detects selection\nonly if the ω averaged over all sites is greater than one. This is expected to make the test\nconservative and lack power."
+ },
+ {
+  "src": "faq",
+  "cat": "CODEML",
+  "q": "Can I obtain a list of probabilities for all sites and all categories under an NSsites model? ...11 How can I run multiple NSsites models in one analysis?",
+  "a": "for all sites and all categories under an\nNSsites model?\nYes, the list is in the file rst. I used such output to make the plot published in Yang & Bielawski\n(2000 TREE 15: 496-503).\n\nHow can I run multiple NSsites models in one analysis?\nYou can run multiple NSsites models in one go by specifying several models on the NSsites line in\ncodeml.ctl:\nNSsites = 0 1 2 3 7 8\n\nThe above specification forces codeml to run M0, M1, M2, M3, M7, and M8 in one go. Note that\nwhen more than one NSsites model is specified in this way, the number of categories (ncatG) used\nwill match those used in Yang et al. (2000), and the ncatG variable in the control file you specify\nwill be ignored."
+ },
+ {
+  "src": "faq",
+  "cat": "CODEML",
+  "q": "What does the “mean w” in the rst file mean when I run an NSsites model?",
+  "a": "It is the approximate posterior mean of ω (omega). Suppose you use M3 (discrete) with 3 site\nclasses and the estimated w’s are w0 = 0.1, w1 = 1.7, and w2 = 3.5. Suppose for a particular\nsite, the posterior probabilities corresponding to the three site classes are 0.8, 0.15, and 0.05.\nThen “mean w” for the site is calculated as 0.8 * 0.1 + 0.15 * 1.7 + 0.05 * 3.5 = 0.51. Note that\nthis value is different from any of the three estimated ω values in the M3 model. This is an\n\nintuitive approach and is based on the idea that ω is really a continuous number. This calculation\nignores sampling errors in estimates of parameters (the frequencies and ω values for the three\nclasses in the above example), and so should not taken with caution. The same warning applies to\nthe posterior probabilities calculated by the program."
+ },
+ {
+  "src": "faq",
+  "cat": "CODEML",
+  "q": "The different NSsites models identified different sites. Which model should I believe?",
+  "a": "Different NSsites models such as M3 and M8 always produce different parameter estimates and\npossibly different lists of sites under positive selection. My experience with real data indicates that\nthe models are almost always consistent about which sites might be under diversifying selection\neven if the lists are different. However, I have heard complaints about the fact that the lists are\nnot exactly the same. There is no easy answer to this question. The list in the main output file is\nbased on a cutoff of P = 50% and sites with P > 95% and P > 99% are marked with * and **\nrespectively. Typically if a site is in the list under one model, it will have a substantial probability\nunder another model as well. The results might not be so different if you view them in this way.\nThe problem of identifying sites is difficult and is prone to errors, partly because we are making so\nmany inferences at the same time. The situation is similar to getting the top few students from a\nclass. The more you include in your list, the poorer the quality."
+ },
+ {
+  "src": "faq",
+  "cat": "CODEML",
+  "q": "How can I make NSsites models 7 and 8 converge?",
+  "a": "Those models have remained computationally difficult to use. When the p and q parameters of the\nbeta distribution are extreme (either very small, say < 0.05, or very large, say > 100), the beta\ndistribution has extreme shapes, and it is difficult to discretize the distribution. It is not clear\nwhen I can get a stable algorithm working. I have come across two data sets, for which I cannot\nmake the program converge. In both cases, parameters p and q for the beta distribution are\nextreme.\nWhen the estimates of the two parameters are not so extreme, the program works most often\nfine. The most effective thing to do seems to try different starting values by using the file\nin.codeml, and see whether the iteration reaches the same place, as it should."
+ },
+ {
+  "src": "faq",
+  "cat": "CODEML",
+  "q": "Can I specify certain branches in a tree file to have independent ω parameters?",
+  "a": "Yes. See the question \"How do I test positive selection along specific lineages?\"."
+ },
+ {
+  "src": "faq",
+  "cat": "CODEML",
+  "q": "Can I specify certain sites in an alignment to have independent ω parameters?",
+  "a": "Yes, you can use prior information such as the protein 3-D structure to partition sites (codons) in\nthe gene into several different classes. You can then specify models that assign and estimate\ndifferent ω (dN/dS) parameters for the different site partitions. The models are implemented in the\nprogram in the framework of analyzing multiple protein-coding genes for the same set of species,\nusing the G option of the sequence data file. You then change the Mgene variable in the control file\ncodeml.ctl. Look at \"Option G\" in the section \"Sequence data format\" in the documentation. The\nreference is Yang & Swanson (2002 Mol. Biol. Evol. 19:49-57).\nNote that these models are different from the NSsites models, which do not require or make use of\nprior information to partition sites into classes. The NSsites models assume that different sites in\nthe sequence have different ω ratios, but that we do not know which sites are conserved or which\nsites are evolving fast. The NSsites models add noise to the model by assuming a statistical\ndistribution (such as a general discrete distribution, M3, or beta, M7) to account for the variability."
+ },
+ {
+  "src": "faq",
+  "cat": "CODEML",
+  "q": "Can I estimate dN and dS between all pairs of taxa in an alignment?",
+  "a": "Yes, you use runmode = -2. The ML iteration is still slow, and each pairwise comparison takes\nseveral seconds. Some people use yn00 for this purpose."
+ },
+ {
+  "src": "faq",
+  "cat": "CODEML",
+  "q": "Why did I get duplicated ω estimates when I used many categories under M3?",
+  "a": "If you use a large number (say, >5) for ncatG when you run the discrete model (NSsites = 3), you\nwill find that some proportions become 0 or some ω ratios are identical. The model effectively\ncollapse into one of fewer categories. The discrete-model is a typical “finite-mixture” model, and it\nis fairly well-known that you can’t fit more than a few categories to real data sets. Even if you\nsimulate long sequences with millions of codons and assume 20 distinct ω ratios (which you can\neasily do with evolver), you will find that you won’t be able to fit more than say 5 or 6 categories\nwhen you analyze the data using codeml. If you use more categories, the model will just fall back\nto one of fewer categories. Three or four categories are more than enough for typical datasets.\nOften even the three-category model falls back to two categories, although you will rarely end up\nwith one single category."
+ },
+ {
+  "src": "faq",
+  "cat": "CODEML",
+  "q": "Why do the inferred site classes not match the estimated proportions under the NSsites models?",
+  "a": "Thanks to Chris Woelk for asking the question originally. Here are more details about the question.\nThe parameter estimates under M2 (NSsites = 2) suggest the following proportions and ω (dN/ds)\nvalues:\nFrequencies for categories (K=3)\n0.721330 0.000000 0.278670\ndN/dS rate ratios for categories (K=3)\n0.000000 1.000000 0.156520\nYet when I counted up the number of sites assigned to Class 3, there were 86 of them. 86/517 =\n0.166. This is not equivalent to the frequency 0.278670 cited above.\nAnswer: Those proportions are not expected to match, and your case is not extreme.\nIdentification of the site classes for each site is to predict the realized values of random variables.\nThe statistical nature of the problem is the same as in the following simple case. Suppose I tell you\nthat nine boys wear black hats and one boy wears a white hat. I then ask you to guess the colour\nof each of the ten boys' hats. Your best bet will be \"black\", for each and every boy. The colour for\neach boy is black with 90% probability and white with 10% probability. Because we ignore the\nsmall probability of 10% in each case, the combined result is an intrinsic \"bias\" in the exercise (I\nam not very sure whether bias is the right word).\nThere is nothing wrong with the exercise, as the probabilities are all correct (given that your\nestimates of parameters are reliable). And it is also the best we can do, if people want to know the\nmost likely site class for each site (you can try to come out with a better solution to the hat colour\nproblem I posed.) However, you should bear in mind that it is almost certain that the inference at\none or more sites is wrong, and also that you should not use the inferred site classes to perform\nfurther statistical analysis (or otherwise you need to bear in mind the bias). For example if you use\nyour \"inferred\" colours of hats to \"estimate\" the proportion of black hats, you get 10/10 rather\nthan 9/10.\nBy the way, the calculation is done using the Bayes theorem, and the method is known as the\n(empirical) Bayes method. It is a proper and standard statistical method. Quite a few analyses in\npaml use it, and my comments above should apply to all those cases. Those include (1) the\ninference of the rate (or rate class) for sites under models of variable substitution rates among\nsites (like the gamma model), (2) inference of most likely ancestral nucleotides, amino acids, or\ncodons (that is, ancestral reconstruction). Ancestral reconstruction has been so popular and many\npeople are using reconstructed characters as if they were observed data, and so those methods\nare at least not proper.\nSimilarly the most likely rates for individual sites predicted by the gamma-rates models (Yang\n1994) or the most likely ancestral character states predicted by the empirical Bayes method (Yang\n\net al. 1995) all involve such systematic biases. Ideally they should not be used as data to\nconstruct statistical tests.\nMore comments due to a post at the PAML discussion group (#######Get the URL.). The\nquestion is whether the average posterior probabilities match the MLEs? In the simple hat-colour\nexample, each boy has 90% and 10% probabilities for hat colours and the average over the boys\nmatch the observed proportions. The answer to this question is rather mystifying. If the branch\nlengths are estimated, there is a match, while if the branch lengths are fixed, there is no match. I\ndo not understand why this is the case."
+ },
+ {
+  "src": "faq",
+  "cat": "CODEML",
+  "q": "My data set is too large. Can I still analyze them?",
+  "a": "For a large data set, estimating the branch lengths in a codon-based model can be very slow. One\npossibility is to estimate the branch lengths under model M0 (NSsites = 0, model = 0, method =\n1). Then copy the tree with branch lengths from the main output file (say mlc) into the tree file\nand choose fix_blength = 2 when you run the other codon models such as NSsites = 1 2 7 8.\nAnother option is to estimate the branch lengths under a nucleotide-substitution model. However,\ndifferent definitions of branch lengths are used in the codon and nucleotide models. In nucleotide\nbased analysis (DNAML, fastDNAML, PAUP and baseml), the branch length is defined as the\nexpected number of nucleotide substitutions per nucleotide site, while in codon based analysis, it is\ndefined as the expected number of nucleotide substitutions per codon. Note that branch\nlengths estimated from PAUP or DNAML in PHYLIP are not directly usable. Since a codon\nusually has 3 nucleotide sites, you should multiply the nucleotide-based branch lengths by 3 to get\nthe branch lengths for codon models.\nIf you put the option variables GC on the first line of the sequence data file (see the\ndocumentation on sequence data format) and run baseml with the options\nmodel = 4\nMgene = 4\nthe baseml program will fit an HKY model but accounts for differences among the three codon\npositions. In the output file, there will also be some output like the following:\n\"Tree with branch lengths for codon models:\n(((rabbit:0.243994, rat:0.560065):0.069631, human:0.210058):0.086463, goat-cow:0.214479,\nmarsupial:1.020316);\"\nSee Yang (2000 J. Mol. Evol. 51, 423-432) for some test results."
+ },
+ {
+  "src": "faq",
+  "cat": "CODEML",
+  "q": "How do I generate approximate branch lengths for codon-based analysis?",
+  "a": "For a large data set, estimating the branch lengths in a codon-based model can be very slow. One\npossibility is to estimate the branch lengths under model M0 (NSsites = 0, model = 0, method =\n1). Then copy the tree with branch lengths from the main output file (say mlc) into the tree file\nand choose fix_blength = 2 when you run the other codon models such as NSsites = 1 2 7 8.\nAnother option is to estimate the branch lengths under a nucleotide-substitution model. However,\ndifferent definitions of branch lengths are used in the codon and nucleotide models. In nucleotide\nbased analysis (DNAML, fastDNAML, PAUP and baseml), the branch length is defined as the\nexpected number of nucleotide substitutions per nucleotide site, while in codon based analysis, it is\ndefined as the expected number of nucleotide substitutions per codon. Note that branch\nlengths estimated from PAUP or DNAML in PHYLIP are not directly usable. Since a codon\nusually has 3 nucleotide sites, you should multiply the nucleotide-based branch lengths by 3 to get\nthe branch lengths for codon models.\nIf you put the option variables GC on the first line of the sequence data file (see the\ndocumentation on sequence data format) and run baseml with the options\nmodel = 4\nMgene = 4\nthe baseml program will fit an HKY model but accounts for differences among the three codon\npositions. In the output file, there will also be some output like the following:\n\"Tree with branch lengths for codon models:\n(((rabbit:0.243994, rat:0.560065):0.069631, human:0.210058):0.086463, goat-cow:0.214479,\nmarsupial:1.020316);\"\nSee Yang (2000 J. Mol. Evol. 51, 423-432) for some test results."
+ },
+ {
+  "src": "faq",
+  "cat": "CODEML",
+  "q": "How do I run the branch-site models (A & B in Yang&Nielsen 2002 MBE)?",
+  "a": "The options are\nModel A: (model = 2, NSsites = 2)\nModel B: (model = 2, NSsites = 3)\nThey should be in codeml since version 3.12. I have not got time to document them properly, but\nthe output should be self-explanatory."
+ },
+ {
+  "src": "faq",
+  "cat": "CODEML",
+  "q": "I got strange estimates of ω (dN/dS) like –1, 89. What do they mean?",
+  "a": "Normally -1 means error generated by dS = 0 (absence of synonymous changes), and 89 and 99\nare preset upper limits, again generated by dS = 0, so all of those strange values mean infinity.\nYou can report dN and dS if they are in the output.\n\nThe likelihood ratio test implemented in the program is fine whether or not the estimated dS = 0.\nIt is quite possible to have dN/dS = infinity but the likelihood ratio test is not significant; that is, a\ndN/dS ratio estimated to be infinity may not be significantly different from 1. Note that 10\nnonsynonymous changes and 0 synonymous changes are stronger evidence for a high dN/dS than\n1 nonsynonymous change and 0 synonymous changes, even though both 10/0 and 1/0 are\ninfinity. In a sense the LRT is able to distinguish between the two situations."
+ },
+ {
+  "src": "faq",
+  "cat": "CODEML",
+  "q": "How can I estimate an amino acid substitution matrix from my own data, like mtmam.dat and wag.dat?",
+  "a": "You choose the option variable\nmodel = 9 :REVaa(nr=189)\nYou can also use fix_alpha = 0 to fit a REVaa+Gamma model.\nIf the data set is large, you might want to prepare an in.codeml file to start the iteration from a\ngood starting point. Here is a way of preparing the file to run the REVaa+Gamma model. No clock\n(clock = 0) is assumed.\nStep 1: Use model = 3 to generate good starting values for branch lengths and for alpha.\nmodel = 3\naaRatefile = mtmam.dat for mt proteins or wag.dat for nuclear proteins\nfix_alpha = 0\nalpha = 0.5\nmethod = 1\nStep 2: Run REVaa to get good initial values for the substitution rate matrix.\nCopy the tree with branch lengths obtained in step 1 into the tree file and choose fix_blength =1\nto use them as initial values. Other options are\nmodel = 9\nfix_alpha = 1\nalpha = 1\nmethod = 0\nThe program will re-estimate the branch lengths as well as the substitution rate parameters in the\nrate matrix. The parameter estimates are in the main result file mlc. All of them should then be\ncopied into the in.codeml file, plus the alpha estimate from step 1. See notes in step 3. Note that\nREVaa+Gamma has one extra parameter alpha compared with REVaa.\nStep 3: Run REVaa+Gamma. This model involves one more parameter, alpha, than REVaa without\nthe gamma. Copy the parameter estimates under REVaa from step 2 into a file named in.codeml.\nAdd another value for alpha at the end. You had better use the alpha estimate from step 1. Other\noptions are\nmodel = 9\nfix_alpha = 0\nalpha = 0.5\nmethod = 0\nThis sounds too complicated. The output from this run include a lower-diagonal matrix, which you\ncan copy into a file suitably named, say, MyFavoriteProteinMatrix.dat. Look at mtmam.dat or\njones.dat etc. for the format. You can then use model = 2 or 3 for other analysis without reestimating the matrix all over again. As a check, you should obtain identical (except for small\nrounding errors) branch lengths and log likelihood values when you use model = 2 or 3 but using\nthe rate matrix you estimated under model = 9."
+ },
+ {
+  "src": "faq",
+  "cat": "YN00",
+  "q": "Why did I get this message: “1967 nucleotides, not a multiple of 3!?”",
+  "a": "Both codeml (seqtype = 1) and yn00 require that the sequence length is a multiple of 3. This is\ndone on purpose because I discovered that some people wanted to calculate dS and dN from\nintron or noncoding sequences. If your sequences are really coding sequences, you can edit the\nfile either to delete one or two nucleotides or add one or two alignment gaps at the beginning or\nend of the sequence.\nNeither codeml nor yn00 can be used for gene prediction."
+ },
+ {
+  "src": "faq",
+  "cat": "EVOLVER",
+  "q": "Where is the control file for evolver?",
+  "a": "Evolver does not have a control file as the other programs do. You run the program and it will\ndisplay a naive text menu. If you choose to simulate sequence data sets, the program will use data\nfiles MCbase.dat, MCcodon.dat, and MCaa.dat to simulate nucleotide, codon, and amino acid\nsequences, respectively. Print out a copy of the data file and change parameters as necessary."
+ },
+ {
+  "src": "faq",
+  "cat": "EVOLVER",
+  "q": "Can I run evolver with command-line arguments?",
+  "a": "Yes, only for simulating data sets. In this case evolver takes 2 arguments. The first has to be one\nof 5, 6, or 7 to simulate base, codon, or amino acid sequences, respectively. The second argument\nwill be the data file to be used in the simulation. So here are all the four ways of running evolver:\nevolver\nevolver 5 MyMCbaseFile\nevolver 6 MyMCcodonFile\nevolver 7 MyMCaaFile"
+ },
+ {
+  "src": "faq",
+  "cat": "EVOLVER",
+  "q": "Can I get the ancestral sequences generated during the simulation in evolver?",
+  "a": "Yes. If evolver does not print out a file named ancestral.txt, you need to change the source code\nevolver.c and recompile the program. Look for the following line in the routine Simulate():\n\nint verbose=0;\nand change it into\n\nint verbose=1;\nThen recompile. The ancestral sequences will be collected into a file named ancestral.seq. If you\ndo not like this name, you can change it in the source code (next line below in the same routine)\nwhen you change verbose. Note that this change makes the program even more effective in filling\nyour hard disk."
+ },
+ {
+  "src": "faq",
+  "cat": "EVOLVER",
+  "q": "How do I simulate data under codon models of variable dN/dS (omega) ratios among sites as did Anisimova et al. (2001 MBE)?",
+  "a": "(1) You need to define a variable and recompile the program evolver. Look at the beginning of the\nfile evolver.c. There are the following lines.\n\n/*\n#define CodonNSbranches 1\n#define CodonNSsites 1\n*/\n\nChange these lines into\n\n#define CodonNSsites 1\nThen type make or look at the paml/src/readme.txt for compiling instructions. I suggest that you\nrename the executable something like evolverNSsites so that it will not be confused with the\ndefault evolver in the distribution.\nAlternative to changing the source code, you can use the following command to compile evolver:\n\ncc -DCodonNSsites -o evolverNSsites -O2 evolver.c tools.c eigen.c -lm\nYou might need to chaneg cc into gcc, and you might need to remove the flag -lm.\n(2) After the change, the program does not display the text menu anymore and will simulate data\nsets taking input from MCcodonNSsites.dat (not MCcodon.dat). That file is in the v3.1 distribution.\nAgain watch out for the screen output to make sure that the input data file is read correctly."
+ },
+ {
+  "src": "faq",
+  "cat": "EVOLVER",
+  "q": "How do I simulate data sets to be analyzed by paup?",
+  "a": "If you choose the PAUP* format, the program will look for files with the following names: paupstart\n(which the program copies to the start of the data file), paupblock (which the program copies to\nthe end of each simulated data set), and paupend (which the program incorporates at the end of\nthe file. This makes it possible to use PAUP* to analyze all data sets in one run."
+ },
+ {
+  "src": "faq",
+  "cat": "EVOLVER",
+  "q": "What is the difference between evolver and seq-gen?",
+  "a": "There is not much difference between evolver and seq-gen for simulating nucleotide sequences.\nEither one is fine. evolver can also simulate amino acid and codon sequences."
+ }
+]

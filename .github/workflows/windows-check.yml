@@ -1,0 +1,43 @@
+# Runs the native Windows PAML programs of the desktop app on a real Windows machine and compares their results with the
+# reference values of the Linux build (desktop/check_native.py). The programs are built on Linux exactly as in
+# desktop/build_native.sh (llvm-mingw; mcmctree.exe linked with desktop/win_spawn.c). The check runs with --no-path, so
+# the MCMCtree step only succeeds if mcmctree.exe starts baseml.exe from its own folder without cmd.exe.
+# Started by hand: Actions → "Windows native PAML check" → Run workflow.
+name: Windows native PAML check
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: PAML 4.10.9 sources and llvm-mingw
+        run: |
+          curl -fsSL -o paml.tgz https://github.com/abacus-gene/paml/archive/refs/tags/v4.10.9.tar.gz
+          echo "19ca9d484d729324748b9c86453e4c8f4a1fa79ad6fa3ac7cdbfaa7d0bfb8c22  paml.tgz" | sha256sum -c -
+          tar -xzf paml.tgz
+          curl -fsSL -o mingw.tar.xz https://github.com/mstorsjo/llvm-mingw/releases/download/20261202/llvm-mingw-20261202-ucrt-ubuntu-22.04-x86_64.tar.xz
+          tar -xJf mingw.tar.xz
+      - name: Build as in build_native.sh
+        run: NO_MAC=1 bash desktop/build_native.sh paml-4.10.9/src llvm-mingw-20261202-ucrt-ubuntu-22.04-x86_64
+      - uses: actions/upload-artifact@v4
+        with: { name: win-bin, path: build/native/win/ }
+  check:
+    needs: build
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: win-bin, path: bin }
+      - name: PAML 4.10.9 examples
+        shell: bash
+        run: |
+          curl -fsSL -o paml.tgz https://github.com/abacus-gene/paml/archive/refs/tags/v4.10.9.tar.gz
+          tar -xzf paml.tgz
+      - name: Check against the reference values (no PATH, no cmd.exe for mcmctree's baseml step)
+        shell: bash
+        run: |
+          ls -l bin
+          python desktop/check_native.py bin paml-4.10.9/examples --no-path

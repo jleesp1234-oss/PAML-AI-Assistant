@@ -1,0 +1,63 @@
+# Runs the native PAML programs of the macOS app on real Macs and compares their results with the reference values
+# of the Linux build (desktop/check_native.py). Started by hand (Actions → "macOS native PAML check" → Run workflow),
+# because macOS runner minutes count tenfold in private repositories.
+# With a release tag, the programs are taken from that release's macOS zips (as signed in the app) and the app's
+# signature is checked too; without one, they are prepared the way desktop/build_native.sh does.
+name: macOS native PAML check
+on:
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: "Release tag whose macOS zips to test (empty: programs prepared as in build_native.sh)"
+        required: false
+        default: ""
+permissions:
+  contents: read
+jobs:
+  check:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { runner: macos-15, arch: arm64 }        # Apple silicon
+          - { runner: macos-15-intel, arch: x64 }    # Intel
+    runs-on: ${{ matrix.runner }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: PAML 4.10.9 sources and examples
+        run: |
+          curl -fsSL -o paml.tgz https://github.com/abacus-gene/paml/archive/refs/tags/v4.10.9.tar.gz
+          echo "19ca9d484d729324748b9c86453e4c8f4a1fa79ad6fa3ac7cdbfaa7d0bfb8c22  paml.tgz" | shasum -a 256 -c -
+          tar -xzf paml.tgz
+          ls -d paml-4.10.9/examples/DatingSoftBound
+      - name: Programs from the release zip
+        if: ${{ inputs.release_tag != '' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.release_tag }}
+        run: |
+          gh release download "$TAG" -p "*-mac-${{ matrix.arch }}.zip" -O app.zip
+          ditto -x -k app.zip appdir
+          APP="appdir/PAML AI Assistant.app"
+          codesign --verify --deep --strict --verbose=2 "$APP"
+          for p in codeml baseml mcmctree; do codesign -dv "$APP/Contents/Resources/app/bin/$p" 2>&1 | grep -E "Identifier|Signature"; done
+          mkdir bin && cp "$APP"/Contents/Resources/app/bin/{codeml,baseml,mcmctree} bin/
+      - name: Programs prepared as in build_native.sh
+        if: ${{ inputs.release_tag == '' }}
+        run: |
+          mkdir bin
+          if [ "${{ matrix.arch }}" = arm64 ]; then
+            curl -fsSL -o mac.tgz https://github.com/abacus-gene/paml/releases/download/v4.10.9/paml-4.10.9-mac-arm64.tar.gz
+            echo "15e278147fc018cf30dc81a4e661a5cf4123f7133eb16823a77cef77a8be29b9  mac.tgz" | shasum -a 256 -c -
+            tar -xzf mac.tgz && cp paml-4.10.9-mac-arm64/bin/{codeml,baseml,mcmctree} bin/
+          else
+            python3 -m venv zig && zig/bin/pip install -q ziglang==0.17.1
+            for p in codeml baseml mcmctree; do
+              zig/bin/python -m ziglang cc -target x86_64-macos.13.0 -O3 -w -Wl,-stack_size,0x1000000 \
+                -o bin/$p paml-4.10.9/src/$p.c paml-4.10.9/src/tools.c -lm
+            done
+          fi
+      - name: Check against the reference values
+        run: |
+          uname -m; sw_vers; file bin/*
+          python3 desktop/check_native.py bin paml-4.10.9/examples

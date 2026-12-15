@@ -1,0 +1,8 @@
+{
+  "name": "paml-ai-assistant",
+  "productName": "PAML AI Assistant",
+  "version": "1.0.0",
+  "description": "PAML codeml and MCMCtree with a graphical interface",
+  "main": "main.js",
+  "license": "GPL-3.0-or-later"
+}

@@ -1,0 +1,444 @@
+<header class="bar">
+  <div class="bar-in">
+    <a class="brand" href="#home" title="PAML AI Assistant — a GUI for PAML codeml and MCMCtree"><span class="mk">ω</span>PAML AI Assistant <small>PAML 4.10.9</small></a>
+    <div class="seg modesw" id="modeSw" role="group" aria-label="Program"><button type="button" data-m="codeml" aria-pressed="true">codeml</button><button type="button" data-m="mcmctree" aria-pressed="false">MCMCtree</button></div>
+    <nav class="tabs" id="tabs" aria-label="Main">
+      <a href="#home" data-view="home">Home</a>
+      <a href="#prepare" data-view="prepare" data-mode="codeml"><span class="n">1</span>Prepare</a>
+      <a href="#dating" data-view="dating" data-mode="mcmctree"><span class="n">1</span>Set up</a>
+      <a href="#run" data-view="run"><span class="n">2</span>Run <span class="cnt" id="runCount" hidden>0</span></a>
+      <a href="#branch" data-view="branch" data-mode="codeml"><span class="n">3</span>Branch</a>
+      <a href="#bs" data-view="bs" data-mode="codeml"><span class="n">3</span>Branch-site</a>
+      <a href="#site" data-view="site" data-mode="codeml"><span class="n">3</span>Site</a>
+      <a href="#clade" data-view="clade" data-mode="codeml"><span class="n">3</span>Clade</a>
+      <a href="#summary" data-view="summary" data-mode="codeml"><span class="n">4</span>Multi-gene</a>
+      <a href="#timetree" data-view="timetree" data-mode="mcmctree"><span class="n">3</span>Time tree</a>
+    </nav>
+    <div class="engine" id="engine" title="codeml engine status"><span class="dot"></span><span class="t" id="engineText">Loading engine</span></div>
+  </div>
+</header>
+
+<!-- ================= HOME ================= -->
+<main class="view" id="v-home">
+  <div class="wrap">
+    <section class="choose">
+      <div class="choose-h">
+        <div class="eyebrow">PAML AI Assistant · a <span class="only-desktop">desktop </span>GUI for PAML codeml and MCMCtree</div>
+        <h1>What would you like to run?</h1>
+        <p class="lead">Click a card to choose the program; the tabs at the top follow it. You can also switch at any time with the switch in the top bar; run history is kept for both.</p>
+      </div>
+      <div class="modes">
+        <article class="mode-card" data-mode="codeml" tabindex="0" role="button" aria-pressed="true" aria-label="Choose codeml (selection analyses)">
+          <div class="mode-top"><span class="mode-ic" aria-hidden="true">ω</span><div><div class="eyebrow">codeml</div><h2>Selection analyses</h2></div></div>
+          <p>Is a gene under positive selection, on some lineages or at some sites? dN/dS (ω) models from a codon alignment and an unrooted tree.</p>
+          <ul class="mode-list"><li>Branch-site model A (foreground #1)</li><li>Site models M0–M8, M8a</li><li>Clade model C vs M2a_rel</li><li>pal2nal, BEB sites, 3D structure, multi-gene FDR table</li></ul>
+          <ol class="mode-steps"><li>Prepare</li><li>Run</li><li>Results</li></ol>
+          <div class="toolbar"><button type="button" class="primary big-btn" data-go="codeml">Start codeml</button><button type="button" class="big-btn" id="btnTryExample" title="Mx genes of 10 mammals and 2 birds from the PAML tutorial (Álvarez-Carretero, Kapli &amp; Yang 2023)">Example: Mx genes (PAML tutorial)</button></div>
+        </article>
+        <article class="mode-card" data-mode="mcmctree" tabindex="0" role="button" aria-pressed="false" aria-label="Choose MCMCtree (divergence times)">
+          <div class="mode-top"><span class="mode-ic" aria-hidden="true">⏱</span><div><div class="eyebrow">MCMCtree</div><h2>Divergence times</h2></div></div>
+          <p>When did the lineages split? Bayesian dating with fossil or TimeTree calibrations from alignments and a rooted tree.</p>
+          <ul class="mode-list"><li>Click a node to set B / L / U calibrations in Ma</li><li>Pointer to timetree.org for secondary calibrations</li><li>Approximate likelihood: Hessian, two chains, prior run</li><li>Time tree with 95% HPD, convergence, FigTree export</li></ul>
+          <ol class="mode-steps"><li>Set up</li><li>Run</li><li>Time tree</li></ol>
+          <div class="toolbar"><button type="button" class="primary big-btn" data-go="mcmctree">Start MCMCtree</button><button type="button" class="big-btn" id="btnTryDating" title="12 mitochondrial proteins of 7 apes from the PAML tutorial on MCMCtree with amino acids (LG+F+Γ)">Example: ape proteins (PAML tutorial)</button></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-h"><h2>Run history</h2><span class="sub"><span class="only-web">Analyses stored in this browser</span><span class="only-desktop">Analyses stored on this computer</span> <button type="button" id="hReset" class="danger" style="margin-left:8px" title="Delete all run history and saved viewer state in this browser, and start again from the example">Reset PAML AI Assistant</button></span></div>
+      <div id="homeJobs"></div>
+    </section>
+
+    <section class="panel facts facts-row">
+      <div><i></i><span><b class="only-web">Your files never leave this browser.</b><b class="only-desktop">Everything runs on this computer.</b> Alignments, trees and results are processed locally; nothing is uploaded.</span></div>
+      <div><i></i><span><b>Same results as native PAML.</b> <span class="only-web">The unmodified 4.10.9 sources are compiled to WebAssembly and run at about 0.8× native speed.</span><span class="only-desktop"><span class="if-native">The unmodified 4.10.9 sources run as native programs at full speed, one per CPU core.</span><span class="if-wasm">The unmodified 4.10.9 sources are compiled to WebAssembly and run on this computer, one run per CPU core.</span></span></span></div>
+      <div><i></i><span><b class="only-web">Keep this tab open while jobs run.</b><b class="only-desktop">Keep the window open while jobs run.</b> Letting the computer sleep pauses the runs.</span></div>
+      <div><i></i><span><b>Large data sets belong on a server.</b> Every analysis can be downloaded as a ZIP with control files and a run script.</span></div>
+    </section>
+
+    <section class="panel foot" style="max-width:none">
+      <div class="panel-h"><h2>About</h2></div>
+      <p><b>codeml.</b> <span class="mono">codeml.c</span> and <span class="mono">tools.c</span> from PAML 4.10.9 (7 May 2025, <span class="mono">github.com/abacus-gene/paml</span>, GPL-3.0), compiled without changes <span class="only-web">with <span class="mono">clang --target=wasm32-wasi -O3</span>. File input and output go through an in-memory file system.</span><span class="only-desktop"><span class="if-native">as native programs (<span class="mono">clang -O3</span>; on Windows with llvm-mingw, UCRT) that run in a temporary folder for each run.</span><span class="if-wasm">with <span class="mono">clang --target=wasm32-wasi -O3</span> and run inside the app (WebAssembly).</span></span> Please cite PAML in publications: Yang Z. (2007) PAML 4: Phylogenetic Analysis by Maximum Likelihood. <i>Mol Biol Evol</i> 24:1586–1591.</p>
+      <p><b>mcmctree and baseml.</b> Compiled from the same PAML 4.10.9 sources; mcmctree’s calls to baseml/codeml for the Hessian (usedata = 3) are run on the same in-memory files. Cite dos Reis &amp; Yang (2011) <i>Mol Biol Evol</i> 28:2161–2172 for the approximate likelihood, and Kumar et al. (2022) <i>Mol Biol Evol</i> 39:msac174 when calibrations come from TimeTree.</p>
+      <p><b>Tests (following the PAML manual).</b> Branch-site Test 2: Model A vs. the null with ω₂ = 1. P-values are based on χ²₁ (5% critical value 3.84) as the manual recommends; the 50:50 mixture (2.71) is shown for reference. Site models: M1a vs. M2a and M7 vs. M8 (χ²₂; M1a–M2a is the more stringent), M8a vs. M8 (50:50 mixture). M0 vs. M3 tests for variable ω among sites, not for positive selection. Sites are taken from BEB (Yang, Wong &amp; Nielsen 2005; available for M2a, M8 and Model A), not NEB. Multi-gene q-values are Benjamini–Hochberg FDR.</p>
+      <p><b>Storage.</b> <span class="only-web">Run history is kept in browser storage (IndexedDB). It is lost if you clear browser data, so download important results with “Results ZIP”.</span><span class="only-desktop">Run history is kept in this computer’s user profile and survives updates of the app. <button type="button" id="openData" style="margin-left:4px">Open data folder</button></span></p>
+      <p class="only-desktop" id="appInfo"><b>This app.</b> <span id="appVer">PAML AI Assistant</span> · <a href="https://github.com/abacus-gene/paml" target="_blank" rel="noopener">PAML on GitHub</a> · <a href="https://github.com/abacus-gene/paml/tree/master/doc" target="_blank" rel="noopener">PAML manual (pamlDOC)</a> · <a href="https://timetree.org/" target="_blank" rel="noopener">TimeTree</a> · zoom with Ctrl + / Ctrl − / Ctrl 0</p>
+    </section>
+  </div>
+</main>
+
+<!-- ================= PREPARE ================= -->
+<main class="view" id="v-prepare" hidden>
+  <div class="wrap">
+    <header class="top">
+      <div>
+        <div class="eyebrow">Step 1 · Prepare</div>
+        <h1>Add an alignment and a tree, then pick the analyses</h1>
+        <p>Use a codon alignment as is, or build one with pal2nal from a protein alignment and the CDS. Names are matched, codons are checked, the tree is unrooted and the foreground is marked before the codeml control files are written.</p>
+      </div>
+      <div class="toolbar"><button type="button" id="pExample" title="Mx genes from the PAML tutorial: a codon alignment, or (in Build with pal2nal) the protein alignment and the unaligned CDS">Load example</button><button type="button" id="pClear">Clear all</button></div>
+    </header>
+
+    <div class="grid-prep">
+      <div class="stack">
+        <section class="drop" id="pDrop">
+          <div class="drop-h">
+            <div class="seg" id="pMode" role="group" aria-label="Input type"><button type="button" data-v="codon" aria-pressed="true">I have a codon alignment</button><button type="button" data-v="p2n" aria-pressed="false">Build with pal2nal</button></div>
+            <label class="btn" for="pMulti">Choose files<input id="pMulti" type="file" multiple style="position:absolute;width:1px;height:1px;opacity:0"></label>
+          </div>
+          <p class="hint" id="pModeHint" style="margin:0"></p>
+          <div class="slots" id="pSlots"></div>
+          <div class="notes" id="pNotes"></div>
+        </section>
+
+        <section class="panel" id="p2nPanel" hidden>
+          <div class="panel-h"><h2>pal2nal</h2><span class="sub" id="p2nSub">Aligns the CDS codon by codon to the protein alignment</span></div>
+          <div class="checks">
+            <label class="check"><input type="checkbox" id="p2nNogap" checked> <span><span class="mono">-nogap</span> remove columns with gaps</span></label>
+            <label class="check"><input type="checkbox" id="p2nNomis" checked> <span><span class="mono">-nomismatch</span> remove columns where the translation disagrees</span></label>
+            <label class="check"><input type="checkbox" id="p2nNostop" checked> remove stop-codon columns</label>
+          </div>
+          <p class="hint" style="margin-top:6px">Translation uses the genetic code set in icode below. UTRs and the terminal stop codon in the CDS are found by translation and skipped.</p>
+          <div id="p2nReport" style="margin-top:12px"></div>
+          <div class="toolbar" style="margin-top:10px">
+            <button type="button" id="p2nSaveFa" disabled>Save codon alignment (FASTA)</button>
+            <button type="button" id="p2nSavePhy" disabled>Save PAML format</button>
+            <span class="sp"></span>
+            <button type="button" id="p2nTranslate" disabled title="No protein alignment yet? Translate the CDS to get a protein FASTA to align with MAFFT, MUSCLE or similar">Save translated CDS</button>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-h"><h2>Analyses</h2><span class="sub">Pick one or more</span></div>
+          <div class="ana">
+            <label><input type="checkbox" id="anaSite"><div><b>Site models</b><span>Are there positively selected sites, averaged over all branches? M0, M1a, M2a, M3, M7, M8 (+M8a)</span></div></label>
+            <label><input type="checkbox" id="anaBS" checked><div><b>Branch-site (Model A)</b><span>Are some sites under positive selection on the foreground branches? Alternative (ω₂ estimated) vs. null (ω₂ = 1)</span></div></label>
+            <label><input type="checkbox" id="anaBranch"><div><b>Branch models</b><span>Does ω differ on the marked branches (#1, #2, …)? Two-ratio vs one-ratio (M0); optional test of ω₁ = 1 and the free-ratio model</span></div></label>
+            <label><input type="checkbox" id="anaClade"><div><b>Clade model C</b><span>Does selective pressure differ between clades? Mark each clade with Clade $ ($1, $2, …). Clade model C vs M2a_rel</span></div></label>
+          </div>
+          <div class="fields" style="margin-top:14px">
+            <div class="field"><label for="pGene">Gene name (used in file names)</label><input type="text" id="pGene" placeholder="e.g. Mx" autocomplete="off"></div>
+            <div class="field"><label for="pOmegas">Starting ω for the alternative (comma-separated)</label><input type="text" id="pOmegas" value="0.5, 1.5, 3" autocomplete="off"></div>
+          </div>
+          <p class="hint" style="margin-top:8px">Each starting ω is run separately and the run with the highest lnL is used for the LRT. This is the standard guard against local optima.</p>
+          <div id="branchOpts" style="margin-top:14px" hidden>
+            <div class="checks" style="flex-direction:column;gap:4px">
+              <label class="check"><input type="checkbox" id="pBrFix1" checked> <span>Also test ω₁ = 1 (two-ratio with the foreground ω fixed at 1) — is ω on the foreground above 1?</span></label>
+              <label class="check"><input type="checkbox" id="pBrFree"> <span>Free-ratio model (model = 1, one ω per branch) vs M0 — exploratory, many parameters and slow</span></label>
+            </div>
+            <p class="hint">Branch types come from the marks: unmarked = background (ω₀), #1 / $1 = ω₁, #2 / $2 = ω₂, …. The two-ratio (or multi-ratio) model is tested against the one-ratio model M0 with df = number of marked branch types. The ω₁ = 1 test needs only #1 marks. Branch models average ω over all sites, so they rarely detect selection acting on a few sites; use branch-site model A for that.</p>
+          </div>
+          <div id="siteOpts" style="margin-top:14px" hidden>
+            <div class="field"><span class="lab">Site models (NSsites)</span>
+              <div class="chipset" id="pNS">
+                <label class="chip"><input type="checkbox" value="0" checked>M0</label>
+                <label class="chip"><input type="checkbox" value="1" checked>M1a</label>
+                <label class="chip"><input type="checkbox" value="2" checked>M2a</label>
+                <label class="chip"><input type="checkbox" value="3" checked>M3</label>
+                <label class="chip"><input type="checkbox" value="7" checked>M7</label>
+                <label class="chip"><input type="checkbox" value="8" checked>M8</label>
+                <label class="chip"><input type="checkbox" value="8a" checked>M8a (ω = 1)</label>
+              </div>
+            </div>
+            <label class="check" style="margin-top:10px"><input type="checkbox" id="pSplit" checked> Run each model separately, in parallel (faster)</label>
+            <p class="hint">Unchecked, the models run one after another in a single batch, <span class="mono">NSsites = 0 1 2 3 7 8</span>, as in native codeml.</p>
+          </div>
+          <div id="cladeOpts" style="margin-top:14px" hidden>
+            <div class="field"><label for="pCladeOmegas">Starting ω for clade model C and M2a_rel (comma-separated)</label><input type="text" id="pCladeOmegas" value="0.5, 1.5, 3" autocomplete="off"></div>
+            <p class="hint">Clade model C often has several likelihood peaks, so it and its null M2a_rel both run from each starting ω and the highest lnL of each is used. Mark each clade with <b>Clade $</b> above the tree: click only the branch leading to the clade (its stem); $1 then labels that branch and every branch below it, so the branches inside need no mark. To compare a second, separate clade with its own ω, choose 2 in the <b>Label</b> menu and mark its stem $2. Unmarked branches are branch type 0; df = number of marked clades. (Single branches can be marked #1, #2… with Branch #.)</p>
+          </div>
+        </section>
+
+        <section class="panel" id="pSettings">
+          <div class="panel-h"><h2>Settings</h2><span class="sub">codeml.ctl variables (per the PAML manual)</span></div>
+          <div class="fields">
+            <div class="field"><label for="pCF">CodonFreq · codon frequency model</label><select id="pCF">
+              <option value="0">0 · Fequal (1/61 each)</option><option value="1">1 · F1×4</option><option value="2" selected>2 · F3×4</option><option value="3">3 · F61 (codon table)</option>
+              <option value="4">4 · F1×4MG</option><option value="5">5 · F3×4MG</option><option value="6">6 · FMutSel0</option><option value="7">7 · FMutSel</option></select></div>
+            <div class="field"><label for="pIcode">icode · genetic code</label><select id="pIcode">
+              <option value="0" selected>0 · Universal</option><option value="1">1 · Vertebrate mitochondrial</option><option value="2">2 · Yeast mitochondrial</option><option value="3">3 · Mold mitochondrial</option>
+              <option value="4">4 · Invertebrate mitochondrial</option><option value="5">5 · Ciliate nuclear</option><option value="6">6 · Echinoderm mitochondrial</option><option value="7">7 · Euplotid mitochondrial</option>
+              <option value="8">8 · Alternative yeast nuclear</option><option value="9">9 · Ascidian mitochondrial</option><option value="10">10 · Blepharisma nuclear</option><option value="11">11 · Yang’s regularized code</option></select></div>
+            <div class="field"><label for="pClean">cleandata · gaps and ambiguities</label><select id="pClean"><option value="0" selected>0 · Keep (default)</option><option value="1">1 · Remove columns (complete)</option></select></div>
+            <div class="field"><label for="pFixBL">fix_blength · branch lengths in the tree</label><select id="pFixBL">
+              <option value="0" selected>0 · Ignore (start from distances)</option><option value="-1">−1 · Random starting values</option><option value="1">1 · Use as starting values</option><option value="2">2 · Fix at these values</option><option value="3">3 · Proportional (scale estimated)</option></select></div>
+            <div class="field"><label for="pSiteW">Site models: starting ω (omega)</label><input type="text" id="pSiteW" value="0.5" autocomplete="off"></div>
+            <div class="field"><label for="pSmall">Small_Diff</label><input type="text" id="pSmall" value="1e-7" autocomplete="off"></div>
+          </div>
+          <p class="hint" id="pSetHint" style="margin-top:8px">fix_blength = 1, 2 or 3 needs branch lengths in the tree. Use 2 to re-test when dS saturation inflates the foreground branch, and −1 when you suspect local optima. The manual recommends a Small_Diff between 1e-8 and 1e-5 and checking that results do not depend on it.</p>
+
+          <details class="adv" style="margin-top:14px">
+            <summary>Advanced settings</summary>
+            <div class="fields">
+              <div class="field"><label for="pEstFreq">estFreq · frequency/fitness parameters</label><select id="pEstFreq"><option value="0" selected>0 · Use observed frequencies</option><option value="1">1 · Estimate by ML</option></select></div>
+              <div class="field"><label for="pFixKappa">fix_kappa</label><select id="pFixKappa"><option value="0" selected>0 · Estimate κ</option><option value="1">1 · Fix κ</option></select></div>
+              <div class="field"><label for="pKappa">kappa · starting (or fixed) κ</label><input type="text" id="pKappa" value="2" autocomplete="off"></div>
+              <div class="field"><label for="pMethod">method · optimization</label><select id="pMethod"><option value="0" selected>0 · All parameters together</option><option value="1">1 · Branch lengths one at a time</option></select></div>
+              <div class="field"><label for="pNcat3">ncatG · M3 classes</label><input type="number" id="pNcat3" value="3" min="2" max="10" step="1"></div>
+              <div class="field"><label for="pNcatB">ncatG · M7/M8 beta classes</label><input type="number" id="pNcatB" value="10" min="2" max="40" step="1"></div>
+              <div class="field"><label for="pGetSE">getSE · standard errors</label><select id="pGetSE"><option value="0" selected>0 · Off</option><option value="1">1 · On (curvature approximation)</option></select></div>
+              <div class="field"><label for="pRateAnc">RateAncestor · ancestral reconstruction</label><select id="pRateAnc"><option value="0" selected>0 · Off</option><option value="1">1 · On (written to rst)</option></select></div>
+              <div class="field"><label for="pVerbose">verbose · mlc detail</label><select id="pVerbose"><option value="0">0 · Concise</option><option value="1" selected>1 · Detailed</option></select></div>
+            </div>
+            <p class="hint" style="margin-top:8px">estFreq decides whether the frequency/fitness parameters of CodonFreq 4–7 (F×4MG, FMutSel) are estimated by ML. method = 1 can be faster on large trees. getSE = 1 and RateAncestor = 1 add computation; the manual recommends LRTs over standard errors. ncatG applies only when models run separately; in a single batch codeml uses its defaults (M3 = 3, beta = 10).</p>
+          </details>
+        </section>
+      </div>
+
+      <div class="stack">
+        <section class="panel tree-edit" id="pTreePanel">
+          <div class="panel-h"><h2>Foreground</h2>
+            <div class="toolbar">
+              <div class="seg" id="pMarkMode"><button type="button" data-v="#" aria-pressed="true">Branch #</button><button type="button" data-v="$" aria-pressed="false">Clade $</button></div>
+              <label class="mk-num" id="pMarkNumWrap" title="Branch label: 1 for branch-site; 1, 2, 3… for clade models">Label <select id="pMarkNum"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
+              <button type="button" id="pMarkClear">Clear marks</button>
+            </div>
+          </div>
+          <p class="hint" style="margin-bottom:6px">Click a branch to mark it as foreground (#1). Clade $ marks that branch and every branch below it. Only the foreground needs a mark; unmarked branches are background (#0). For clade model C, use Clade $ and click only the stem branch of the clade (the branches below it are included); a second clade with its own ω gets $2 via the Label menu. Site models use the tree without marks.</p>
+          <div id="pTree"></div>
+          <pre class="newick" id="pNewick" style="margin-top:8px"></pre>
+          <div class="checks" style="margin-top:8px;flex-direction:column;gap:4px">
+            <label class="check"><input type="checkbox" id="pStrip" checked> Remove branch lengths and support values (bootstrap etc.)</label>
+            <label class="check"><input type="checkbox" id="pUnroot" checked> Unroot rooted trees automatically (recommended with clock = 0)</label>
+          </div>
+          <p class="hint" id="pTreeHint" style="margin-top:4px">The Newick above is exactly the tree codeml receives. The drawing uses branch lengths when the tree has them.</p>
+        </section>
+
+        <section class="panel">
+          <div class="panel-h"><h2>Files to be written</h2><span class="sub" id="pFilesSub"></span></div>
+          <div class="filetabs" id="pFileTabs"></div>
+          <pre class="code" id="pFileView"></pre>
+          <div class="toolbar" style="margin-top:12px">
+            <button type="button" id="pZip">Download ZIP (to run on a server)</button>
+            <span class="sp"></span>
+            <div class="field" style="flex-direction:row;align-items:center;gap:6px"><label for="rPar" style="white-space:nowrap">Parallel runs</label><select id="rPar" title="How many codeml runs go at once (one per CPU core)"></select></div>
+            <button type="button" class="primary big-btn" id="pRun"><span class="only-web">Run in browser →</span><span class="only-desktop">Run →</span></button>
+          </div>
+          <p class="hint" id="pRunHint" style="margin-top:8px"></p>
+        </section>
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- ================= RUN ================= -->
+<main class="view" id="v-run" hidden>
+  <div class="wrap">
+    <header class="top">
+      <div>
+        <div class="eyebrow">Step 2 · Run</div>
+        <h1>Runs</h1>
+        <p>Each run has its own thread (one per CPU core). <span class="only-web">Runs continue in a background tab but stop if this tab is closed.</span><span class="only-desktop">Runs continue while the window is minimised but stop if the app is closed.</span></p>
+      </div>
+      <div class="toolbar">
+        <button type="button" id="rClearDone" class="danger" title="Delete every finished, failed or stopped run from this browser's history. Running jobs are kept.">Delete finished runs</button>
+        <button type="button" id="rCancelAll" class="danger">Stop all</button>
+      </div>
+    </header>
+    <div class="notes" id="rNotes"></div>
+    <div id="rJobs" class="stack"></div>
+    <section class="panel">
+      <div class="panel-h"><h2>Run your own control file</h2><span class="sub">Add the ctl together with the alignment and tree it names</span></div>
+      <div class="toolbar">
+        <label class="btn" for="cFiles">Choose files (ctl + alignment + tree)<input id="cFiles" type="file" multiple style="position:absolute;width:1px;height:1px;opacity:0"></label>
+        <span class="muted" id="cInfo" style="font-size:12.5px">Paths are matched by file name only (<span class="mono">../aln.phy</span> → <span class="mono">aln.phy</span>).</span>
+        <span class="sp"></span>
+        <button type="button" id="cRun" disabled>Run</button>
+      </div>
+    </section>
+  </div>
+</main>
+
+<!-- ================= VIEWERS ================= -->
+<main class="view" id="v-bs" hidden>
+  <div class="wrap" style="padding-bottom:0">
+    <div class="frame-bar"><label for="bsPick">Load from run history</label><select id="bsPick"></select><span class="muted" style="font-size:12px">or drop mlc files into the viewer below.</span></div>
+  </div>
+  <div class="frame-wrap"><iframe class="viewer" id="fBS" title="Branch-site results viewer"></iframe></div>
+</main>
+<main class="view" id="v-site" hidden>
+  <div class="wrap" style="padding-bottom:0">
+    <div class="frame-bar"><label for="smPick">Load from run history</label><select id="smPick"></select><span class="muted" style="font-size:12px">or drop mlc files into the viewer below.</span></div>
+  </div>
+  <div class="frame-wrap"><iframe class="viewer" id="fSM" title="Site-model results viewer"></iframe></div>
+</main>
+
+<main class="view" id="v-branch" hidden>
+  <div class="wrap">
+    <header class="top">
+      <div>
+        <div class="eyebrow">Step 3 · Results</div>
+        <h1>Branch-model results</h1>
+        <p>Branch models let ω differ among lineages, averaged over all codons. A significant two-ratio test means the marked branches evolve under a different selective pressure; ω on the foreground significantly above 1 is evidence of positive selection on that lineage.</p>
+      </div>
+      <div class="toolbar"><label for="brPick" class="muted" style="font-size:12.5px">Run</label><select id="brPick"></select><button type="button" class="btn" data-exjob="branch" title="Precomputed results for the Mx example (duck and chicken #1)">Example</button></div>
+    </header>
+    <div id="brBody"></div>
+  </div>
+</main>
+
+<main class="view" id="v-clade" hidden>
+  <div class="wrap">
+    <header class="top">
+      <div>
+        <div class="eyebrow">Step 3 · Results</div>
+        <h1>Clade-model results</h1>
+        <p>Clade model C lets one class of sites have a different ω in each marked branch type. A significant test against M2a_rel means selective pressure on those sites differs between the clades (divergent selection).</p>
+      </div>
+      <div class="toolbar"><label for="clPick" class="muted" style="font-size:12.5px">Run</label><select id="clPick"></select><button type="button" class="btn" data-exjob="clade" title="Precomputed results for the Mx example (primates $1)">Example</button></div>
+    </header>
+    <div id="clBody"></div>
+  </div>
+</main>
+
+<!-- ================= MCMCTREE ================= -->
+<main class="view" id="v-dating" hidden>
+  <div class="wrap">
+    <header class="top">
+      <div>
+        <div class="eyebrow">Step 1 · MCMCtree set-up</div>
+        <h1>MCMCtree: date the tree</h1>
+        <p>Bayesian divergence-time estimation with soft-bound calibrations and the approximate likelihood (dos Reis &amp; Yang 2011). Runs in three steps: baseml (or codeml for proteins) computes the gradient and Hessian, two MCMC chains sample the times, and an optional run without data shows the effective prior.</p>
+      </div>
+      <div class="toolbar"><button type="button" id="dExample">Load example</button><button type="button" id="dFromPrep" title="Use the codon alignment and tree from the Prepare tab">Use Prepare tab data</button><button type="button" id="dClear">Clear</button></div>
+    </header>
+
+    <div class="grid-prep">
+      <div class="stack">
+        <section class="drop" id="dDrop">
+          <div class="drop-h"><h2 style="font-size:15px;margin:0">Alignments and tree</h2>
+            <span class="sp"></span>
+            <label class="btn" for="dAlnFile">Alignment files<input id="dAlnFile" type="file" multiple style="position:absolute;width:1px;height:1px;opacity:0"></label>
+            <label class="btn" for="dTreeFile">Tree file<input id="dTreeFile" type="file" style="position:absolute;width:1px;height:1px;opacity:0"></label>
+            <label class="btn" for="dPartFile" title="RAxML / IQ-TREE partition file or NEXUS charsets for a concatenated supermatrix">Partition file<input id="dPartFile" type="file" style="position:absolute;width:1px;height:1px;opacity:0"></label>
+          </div>
+          <p class="hint" style="margin:0">Drop files here. Each alignment file (or each block of a PAML multi-locus file) is one gene/locus. A concatenated supermatrix can be split with a partition file (RAxML/IQ-TREE <span class="mono">DNA, gene1 = 1-1200</span> or NEXUS <span class="mono">charset gene1 = 1-1200;</span>). How the genes are grouped into MCMCtree partitions is set under Settings. FASTA, PHYLIP, Clustal, MEGA and NEXUS are read. The tree must be rooted; calibrations already in it (e.g. <span class="mono">'B(.06,.08)'</span>) are kept.</p>
+          <div class="fields" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin-top:8px">
+            <div class="field"><span class="lab">Alignments</span><div id="dAlnList"></div></div>
+            <div class="field"><span class="lab">Partition file</span><div id="dPartSt"></div></div>
+            <div class="field"><span class="lab">Tree</span><div id="dTreeSt"></div></div>
+          </div>
+          <details style="margin-top:8px"><summary class="muted" style="font-size:12.5px;cursor:pointer">Paste text</summary>
+            <textarea id="dPaste" spellcheck="false" placeholder="Paste an alignment or a Newick tree" style="margin-top:6px"></textarea>
+            <div class="toolbar" style="margin-top:4px"><button type="button" class="primary" id="dPasteGo">Add</button></div></details>
+          <div class="notes" id="dNotes"></div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-h"><h2>Settings</h2><span class="sub">mcmctree control file</span></div>
+          <div class="fields">
+            <div class="field"><label for="dName">Name (used in file names)</label><input type="text" id="dName" placeholder="e.g. apes" autocomplete="off"></div>
+            <div class="field"><label for="dUnit">Time unit</label><select id="dUnit"></select></div>
+            <div class="field"><label for="dRootAge">Root age ≤ (Ma)</label><input type="number" id="dRootAge" min="0" step="any" placeholder="needed unless the root has an upper bound"></div>
+            <div class="field"><label for="dSeqtype">Data type</label><select id="dSeqtype"><option value="0" selected>Nucleotides (baseml)</option><option value="2">Amino acids (codeml)</option></select></div>
+            <div class="field" id="dNtField"><label for="dModel">Substitution model</label><select id="dModel"><option value="0">JC69</option><option value="1">K80</option><option value="2">F81</option><option value="3">F84</option><option value="4" selected>HKY85</option><option value="7">GTR (REV)</option></select></div>
+            <div class="field" id="dAAField" hidden><label for="dAAModel">Amino-acid model</label><select id="dAAModel"><option value="wag:2" selected>WAG</option><option value="wag:3">WAG+F</option><option value="lg:2">LG</option><option value="lg:3">LG+F</option><option value="jones:2">JTT</option><option value="jones:3">JTT+F</option></select></div>
+            <div class="field" style="grid-column:1/-1"><label for="dScheme">Partitions for MCMCtree</label><select id="dScheme">
+              <option value="given" selected>As loaded — one per alignment file, block or partition-file set</option>
+              <option value="one">All data as one partition</option>
+              <option value="c12_3">Codon positions: 1st+2nd and 3rd (2 partitions)</option>
+              <option value="c123">Codon positions: 1st, 2nd and 3rd (3 partitions)</option>
+              <option value="c12">Codon positions: 1st+2nd only (3rd removed)</option>
+            </select>
+            <details class="hint" style="margin-top:4px"><summary style="cursor:pointer">How should I partition the data?</summary>
+              <p style="margin:6px 0 0">In MCMCtree each partition gets its own overall rate (μ, rgene_gamma prior), its own rate variation among branches (σ², with clock 2 or 3) and its own gradient/Hessian in step 1. Partitions should group sites that evolve at clearly different rates.</p>
+              <ul style="margin:4px 0 0;padding-left:18px">
+                <li><b>A few genes:</b> one partition per gene (“As loaded”) is fine.</li>
+                <li><b>Many genes (e.g. single-copy orthologs):</b> concatenate them and use 1–4 partitions — typically codon positions 1st+2nd and 3rd, or genes grouped by rate. Hundreds of gene partitions make the MCMC slow and hard to converge.</li>
+                <li><b>Deep divergences:</b> 3rd codon positions are often saturated; “1st+2nd only” removes them.</li>
+                <li><b>Missing genes:</b> when genes are concatenated, a species missing from a gene gets “?” for those sites.</li>
+              </ul>
+              <p style="margin:4px 0 0">Codon positions are counted from the start of each gene (each alignment, block or partition-file set), so every gene must be a whole number of codons. The partition rates are shown with the results.</p>
+            </details></div>
+            <div class="field"><label for="dClock">Clock</label><select id="dClock"><option value="1">1 · strict (global) clock</option><option value="2" selected>2 · independent rates (ILN)</option><option value="3">3 · autocorrelated rates (GBM)</option></select></div>
+          </div>
+          <div class="checks" style="margin-top:10px;flex-direction:column;gap:4px">
+            <label class="check"><input type="checkbox" id="dGamma" checked> Gamma rates among sites (α = 0.5 start, 5 categories)</label>
+            <label class="check"><input type="checkbox" id="dPrior" checked> Also run without data (usedata = 0) to see the effective prior</label>
+          </div>
+          <details style="margin-top:10px"><summary class="muted" style="font-size:12.5px;cursor:pointer">Priors and MCMC</summary>
+            <div class="fields" style="margin-top:8px">
+              <div class="field"><label for="dBD">BDparas · λ μ ρ</label><input type="text" id="dBD" value="1 1 0.1" autocomplete="off"></div>
+              <div class="field"><label for="dBDflag">Time prior construction</label><select id="dBDflag"><option value="C" selected>C · conditional (default before 4.10)</option><option value="M">M · multiplicative</option></select></div>
+              <div class="field"><label for="dRgene">rgene_gamma · α β [α_Dir]</label><input type="text" id="dRgene" value="2 20 1" autocomplete="off" title="Gamma prior for the overall rate (substitutions per site per time unit). Mean = α/β."></div>
+              <div class="field"><label for="dSigma2">sigma2_gamma · α β [α_Dir]</label><input type="text" id="dSigma2" value="1 10 1" autocomplete="off"></div>
+              <div class="field"><label for="dBurnin">burnin</label><input type="number" id="dBurnin" value="2000" min="0" step="100"></div>
+              <div class="field"><label for="dSampfreq">sampfreq</label><input type="number" id="dSampfreq" value="10" min="1" step="1"></div>
+              <div class="field"><label for="dNsample">nsample</label><input type="number" id="dNsample" value="20000" min="100" step="100"></div>
+            </div>
+            <p class="hint" style="margin-top:6px">Set the mean of rgene_gamma (α/β) near the expected rate per time unit: e.g. 0.1 substitutions per site per 100 Myr is α = 2, β = 20. MCMCtree 4.10 needs C or M after the birth–death parameters; C reproduces the prior of earlier versions. Seeds are chosen at random and written in each control file.</p>
+          </details>
+        </section>
+      </div>
+
+      <div class="stack">
+        <section class="panel tree-edit">
+          <div class="panel-h"><h2>Calibrations</h2><span class="sub">click a node</span></div>
+          <div id="dTree" class="dtree"></div>
+          <div id="dNode" style="margin-top:10px"></div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-h"><h2>Files to be written</h2></div>
+          <div class="filetabs" id="dFileTabs"></div>
+          <pre class="code" id="dFileView"></pre>
+          <div class="toolbar" style="margin-top:12px">
+            <button type="button" id="dZip" disabled>Download ZIP (to run on a server)</button>
+            <span class="sp"></span>
+            <button type="button" class="primary big-btn" id="dRun" disabled><span class="only-web">Run MCMCtree in browser →</span><span class="only-desktop">Run MCMCtree →</span></button>
+          </div>
+          <p class="hint" id="dRunHint" style="margin-top:8px"></p>
+        </section>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<!-- ================= TIME TREE (MCMCtree results) ================= -->
+<main class="view" id="v-timetree" hidden>
+  <div class="wrap">
+    <header class="top">
+      <div>
+        <div class="eyebrow">Step 3 · MCMCtree results</div>
+        <h1>Time tree</h1>
+        <p>Posterior node ages with 95% HPD intervals, the prior from the run without data, and checks that the two chains agree.</p>
+      </div>
+      <div class="toolbar"><label for="dPick" class="muted" style="font-size:12.5px">Run</label><select id="dPick"></select></div>
+    </header>
+    <div id="dResults"></div>
+  </div>
+</main>
+
+<!-- ================= SUMMARY ================= -->
+<main class="view" id="v-summary" hidden>
+  <div class="wrap">
+    <header class="top">
+      <div>
+        <div class="eyebrow">Step 4 · Multi-gene summary</div>
+        <h1>LRTs for many genes in one table</h1>
+        <p>Add several mlc files or include the run history. Alternative and null results for the same alignment and tree are paired, and the table lists LRT, Benjamini–Hochberg q-values, ω and the number of BEB sites.</p>
+      </div>
+      <div class="toolbar"><button type="button" id="sCopy">Copy TSV</button><button type="button" id="sSave">Save TSV</button><button type="button" id="sClear">Clear files</button></div>
+    </header>
+    <section class="drop" id="sDrop">
+      <div class="drop-h">
+        <div><b>mlc files</b> <span class="muted" style="font-size:12.5px">Branch-site alternative and null and site-model outputs can be mixed.</span></div>
+        <div class="toolbar"><label class="check"><input type="checkbox" id="sJobs" checked> Include run history</label><label class="btn" for="sFiles">Choose files<input id="sFiles" type="file" multiple style="position:absolute;width:1px;height:1px;opacity:0"></label></div>
+      </div>
+      <div class="src-list" id="sList"></div>
+      <div class="notes" id="sNotes"></div>
+    </section>
+    <section class="panel">
+      <div class="panel-h"><h2>Branch-site (Model A vs. null)</h2><span class="sub" id="sBSsub"></span></div>
+      <div class="scroll-x" id="sBS"></div>
+    </section>
+    <section class="panel">
+      <div class="panel-h"><h2>Site models</h2><span class="sub" id="sSMsub"></span></div>
+      <div class="scroll-x" id="sSM"></div>
+    </section>
+    <p class="foot">q-values are Benjamini–Hochberg corrected across the tests in each table. When there are several alternative runs, the one with the highest lnL is used. Click a gene name to edit it.</p>
+  </div>
+</main>
+<div class="tip-pop" id="tip" hidden></div>

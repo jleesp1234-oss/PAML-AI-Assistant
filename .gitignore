@@ -1,0 +1,19 @@
+# build outputs (the installer goes to GitHub Releases, not into git)
+build/
+dist/desktop/
+*.exe
+*.zip
+__pycache__/
+*.pyc
+# local tools and downloads used by the build scripts
+paml/
+wasi-sysroot-*/
+libclang_rt.*/
+rt/
+*.tar.gz
+*.tar.xz
+# editor / OS files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

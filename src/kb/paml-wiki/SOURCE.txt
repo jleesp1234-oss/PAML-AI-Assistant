@@ -1,0 +1,1 @@
+abacus-gene/paml wiki (https://github.com/abacus-gene/paml/wiki), commit c57ee74306e3d622d320f15bd81df89fbdac84a1 (2026-01-08). © 1993-2023 Ziheng Yang, distributed under the GNU GPL v3 (see the wiki's footer). Only the Markdown pages are copied; figures are not.

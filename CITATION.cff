@@ -1,0 +1,31 @@
+cff-version: 1.2.0
+message: "If you use PAML AI Assistant, please cite it as below, and cite PAML (Yang 2007)."
+title: "PAML AI Assistant: Selection and divergence time analyses using PAML with an AI assistant that answers questions from the PAML documentation"
+type: software
+version: 1.0.0
+license: GPL-3.0-or-later
+authors:
+  - family-names: "Youn"
+    given-names: "Junsang"
+    affiliation: "Department of Life Science, Chung-Ang University, Seoul, Korea"
+    orcid: "https://orcid.org/0009-0009-6643-0509"
+repository-code: "https://github.com/jleesp1234-oss/PAML-AI-Assistant"
+keywords:
+  - PAML
+  - codeml
+  - MCMCtree
+  - positive selection
+  - dN/dS
+  - divergence time
+references:
+  - type: article
+    title: "PAML 4: Phylogenetic Analysis by Maximum Likelihood"
+    authors:
+      - family-names: "Yang"
+        given-names: "Ziheng"
+    journal: "Molecular Biology and Evolution"
+    volume: 24
+    start: 1586
+    end: 1591
+    year: 2007
+    doi: "10.1093/molbev/msm088"

@@ -1,0 +1,1504 @@
+{
+ "about": "Retrieval test set for the Ask PAML knowledge base: questions phrased the way users ask them (not copied from entry titles), each with the entries that answer it. Keys: studio:<note id>, faq:<title>, github:#<number>, manual:<chapter>/<section> (any part of the section counts), tutorial:<title>. Scored by recall@1, recall@3 and MRR of the first correct entry. Sets: title-like (70; written while reading the entry titles, so they share many words with them), paraphrase-dev (18) and paraphrase-test (17): questions that avoid the entries' key terms; methods were tuned on title-like and paraphrase-dev only, paraphrase-test is held out. v3: after 15 notes were added (Dec 2026), the new note studio:mcchoose was added to the labels of every fossil-calibration question; knowledge-base wording was adjusted only from misses in the title-like and paraphrase-dev sets. new-notes (15): checks that the notes added in Dec 2026 are found. v4: the MCMCtree tutorials (14 entries) were added (Dec 2026); following v3, the tutorial entries were added to the labels of the two title-like questions they answer (usedata = 3, fossil calibrations), and tutorials (6) checks that the tutorial entries are found. Version 5 adds 'models' (31 questions about what each model is, the questions whose weak answers led to the model notes of December 2026; tuned on) and 'models-test' (14 questions written after the notes, held out: the notes were not changed after seeing their results). Version 6 adds 'paml-tutorial' (9 questions answered by the PAML tutorials on GitHub, written before looking at the retrieval results; not tuned). Version 7 adds 'paml-wiki' (8 questions answered by the PAML Wiki, written before looking at their results; not tuned).",
+ "version": 7,
+ "questions": [
+  {
+   "q": "My log likelihood values change every time I rerun the alternative model",
+   "gold": [
+    "studio:omega0",
+    "studio:m8conv",
+    "faq:How can I make NSsites models 7 and 8 converge?"
+   ],
+   "set": "title-like"
+  },
+  {
+   "q": "codeml says end of tree file after finishing",
+   "gold": [
+    "github:#67",
+    "github:#56",
+    "studio:tree"
+   ],
+   "set": "title-like"
+  },
+  {
+   "q": "which p value do I report for model A versus the null",
+   "gold": [
+    "studio:bstest",
+    "studio:test1"
+   ],
+   "set": "title-like"
+  },
+  {
+   "q": "omega for the foreground class came out as 999",
+   "gold": [
+    "studio:w2big",
+    "faq:I got strange estimates of ω (dN/dS) like –1, 89. What do they mean?"
+   ],
+   "set": "title-like"
+  },
+  {
+   "q": "how to label the branch of interest in the newick file",
+   "gold": [
+    "studio:mark",
+    "manual:Data file formats/Tree file format and representations of tree topology"
+   ],
+   "set": "title-like"
+  },
+  {
+   "q": "do I have to delete columns with gaps before running codeml",
+   "gold": [
+    "studio:gaps",
+    "faq:Should I remove alignment gaps and ambiguity characters in my analysis?",
+    "faq:How does baseml/codeml deal with ambiguity characters and alignment gaps?"
+   ],
+   "set": "title-like"
+  },
+  {
+   "q": "error saying the number of nucleotides is not a multiple of 3",
+   "gold": [
+    "faq:Why did I get this message: “1967 nucleotides, not a multiple of 3!?”",
+    "studio:stop"
+   ],
+   "set": "title-like"
+  },
+  {
+   "q": "should I give codeml a tree with a root",
+   "gold": [
+    "studio:rooted",
+    "faq:How do I prepare an unrooted tree?",
+    "faq:“This is a rooted tree, without clock. Check.” What does the message mean?",
+    "github:#55"
+   ],
+   "set": "title-like"
+  },
+  {
+   "q": "is a higher dN/dS on my lineage evidence of adaptive evolution",
+   "gold": [
+    "studio:branchmodel",
+    "faq:Can I conclude positive selection if I found significantly higher dN/dS ratios for my branches of interest than for other branches?"
+   ],
+   "set": "title-like"
+  },
+  {
+   "q": "the null model has a better likelihood than the alternative",
+   "gold": [
+    "studio:lnllow"
+   ],
+   "set": "title-like"
+  },
+  {
+   "q": "significant test but no site above 0.95 posterior",
+   "gold": [
+    "studio:nobeb",
+    "studio:beb"
+   ],
+   "set": "title-like"
+  },
+  {
+   "q": "how to interpret Bayes empirical Bayes output",
+   "gold": [
+    "studio:beb",
+    "studio:whichsites"
+   ],
+   "set": "title-like"
+  },
+  {
+   "q": "do I need Bonferroni if I test many branches",
+   "gold": [
+    "studio:multi"
+   ],
+   "set": "title-like"
+  },
+  {
+   "q": "M2a and M1a have exactly the same likelihood",
+   "gold": [
+    "studio:m2ap1"
+   ],
+   "set": "title-like"
+  },
+  {
+   "q": "M8 is significant against M7 but M2a is not significant against M1a",
+   "gold": [
+    "studio:m7only",
+    "studio:sitetests"
+   ],
+   "set": "title-like"
+  },
+  {
+   "q": "M7 and M8 do not converge",
+   "gold": [
+    "studio:m8conv",
+    "faq:How can I make NSsites models 7 and 8 converge?",
+    "github:#27"
+   ],
+   "set": "title-like"
+  },
+  {
+   "q": "which site model comparison should I use for positive selection",
+   "gold": [
+    "studio:sitetests",
+    "faq:Some general notes about use of codon models to detect positive selection"
+   ],
+   "set": "title-like"
+  },
+  {
+   "q": "which codon frequency model is best",
+   "gold": [
+    "studio:codonfreq"
+   ],
+   "set": "title-like"
+  },
+  {
+   "q": "genetic code for mitochondrial genes",
+   "gold": [
+    "studio:icode",
+    "manual:codeml (codonml and aaml)/The control file"
+   ],
+   "set": "title-like"
+  },
+  {
+   "q": "what is fix_blength = 2",
+   "gold": [
+    "studio:fixbl",
+    "manual:codeml (codonml and aaml)/The control file",
+    "manual:baseml/The control file"
+   ],
+   "set": "title-like"
+  },
+  {
+   "q": "my sequence names in the alignment are different from the tree",
+   "gold": [
+    "studio:names",
+    "github:#30",
+    "github:#28"
+   ],
+   "set": "title-like"
+  },
+  {
+   "q": "are my sequences too divergent, dS is very large",
+   "gold": [
+    "studio:diverge",
+    "faq:Are my sequences too divergent for a sensible ML analysis?",
+    "github:#16"
+   ],
+   "set": "title-like"
+  },
+  {
+   "q": "how many sequences can codeml handle",
+   "gold": [
+    "faq:What are the limits in terms of number of sequences in the alignment?",
+    "faq:My data set is too large. Can I still analyze them?",
+    "studio:time",
+    "github:#42"
+   ],
+   "set": "title-like"
+  },
+  {
+   "q": "running many genes in one control file",
+   "gold": [
+    "faq:How do I analyze multiple data sets?",
+    "faq:How can I get codeml to accept more that one data set at a time?"
+   ],
+   "set": "title-like"
+  },
+  {
+   "q": "how do I compute pairwise dN and dS between all species",
+   "gold": [
+    "faq:Can I estimate dN and dS between all pairs of taxa in an alignment?",
+    "manual:yn00/yn00"
+   ],
+   "set": "title-like"
+  },
+  {
+   "q": "can I run selection tests on protein sequences instead of DNA",
+   "gold": [
+    "studio:aa",
+    "github:#62"
+   ],
+   "set": "title-like"
+  },
+  {
+   "q": "what is clade model C and how is it tested",
+   "gold": [
+    "studio:clade",
+    "studio:claderead"
+   ],
+   "set": "title-like"
+  },
+  {
+   "q": "clade model C found no BEB sites",
+   "gold": [
+    "github:#79",
+    "studio:claderead"
+   ],
+   "set": "title-like"
+  },
+  {
+   "q": "explain the likelihood ratio test",
+   "gold": [
+    "studio:lrtdef",
+    "studio:lnl"
+   ],
+   "set": "title-like"
+  },
+  {
+   "q": "what should I put in the methods section of my paper",
+   "gold": [
+    "studio:methods",
+    "studio:cite"
+   ],
+   "set": "title-like"
+  },
+  {
+   "q": "which papers to cite for the branch-site test",
+   "gold": [
+    "studio:cite"
+   ],
+   "set": "title-like"
+  },
+  {
+   "q": "is the web version giving the same numbers as the real codeml",
+   "gold": [
+    "studio:same"
+   ],
+   "set": "title-like"
+  },
+  {
+   "q": "does my data get uploaded anywhere",
+   "gold": [
+    "studio:privacy"
+   ],
+   "set": "title-like"
+  },
+  {
+   "q": "how do I set fossil calibrations in MCMCtree",
+   "gold": [
+    "studio:mccal",
+    "manual:mcmctree/Fossil calibration",
+    "studio:mcchoose",
+    "tutorial:Tree file with fossil calibrations for MCMCtree"
+   ],
+   "set": "title-like"
+  },
+  {
+   "q": "error: set RootAge in control file",
+   "gold": [
+    "github:#87",
+    "github:#80",
+    "studio:mccal"
+   ],
+   "set": "title-like"
+  },
+  {
+   "q": "how to check MCMC convergence in mcmctree",
+   "gold": [
+    "studio:mcconv"
+   ],
+   "set": "title-like"
+  },
+  {
+   "q": "should I partition my genome data by codon position for dating",
+   "gold": [
+    "studio:mcpartition"
+   ],
+   "set": "title-like"
+  },
+  {
+   "q": "what is usedata = 3 and the approximate likelihood",
+   "gold": [
+    "manual:mcmctree/Approximate likelihood calculation",
+    "studio:mcmctree",
+    "tutorial:Approximate likelihood, step 1: branch lengths, gradient and Hessian (usedata = 3)"
+   ],
+   "set": "title-like"
+  },
+  {
+   "q": "what do the birth death parameters mean in mcmctree",
+   "gold": [
+    "studio:mcbd",
+    "manual:mcmctree/The control file"
+   ],
+   "set": "title-like"
+  },
+  {
+   "q": "using TimeTree ages as secondary calibrations",
+   "gold": [
+    "studio:timetree"
+   ],
+   "set": "title-like"
+  },
+  {
+   "q": "mcmctree on amino acid data",
+   "gold": [
+    "github:#19",
+    "manual:mcmctree/Approximate likelihood calculation"
+   ],
+   "set": "title-like"
+  },
+  {
+   "q": "mcmctree fails on Apple M1",
+   "gold": [
+    "github:#45",
+    "github:#35"
+   ],
+   "set": "title-like"
+  },
+  {
+   "q": "how to compile PAML on Linux",
+   "gold": [
+    "manual:Compiling and punning PAML programs/UNIX",
+    "faq:Windows, UNIX, and MAC OS X basics",
+    "manual:Miscelaneous notes/UNIX/Linux/Mac OSX notes"
+   ],
+   "set": "title-like"
+  },
+  {
+   "q": "simulate codon sequences with evolver",
+   "gold": [
+    "manual:evolver/evolver",
+    "faq:How do I simulate data under codon models of variable dN/dS (omega) ratios among sites as did Anisimova et al. (2001 MBE)?",
+    "faq:Where is the control file for evolver?"
+   ],
+   "set": "title-like"
+  },
+  {
+   "q": "a fully conserved site was called positively selected",
+   "gold": [
+    "github:#57"
+   ],
+   "set": "title-like"
+  },
+  {
+   "q": "polytomies in the tree are they allowed",
+   "gold": [
+    "github:#92"
+   ],
+   "set": "title-like"
+  },
+  {
+   "q": "포그라운드 가지는 어떻게 표시하나요",
+   "gold": [
+    "studio:mark"
+   ],
+   "set": "title-like"
+  },
+  {
+   "q": "브랜치 사이트 검정에서 p값은 어떤 걸 보고해야 하나요",
+   "gold": [
+    "studio:bstest",
+    "studio:test1"
+   ],
+   "set": "title-like"
+  },
+  {
+   "q": "정렬에서 갭이 있는 열을 지워야 하나요",
+   "gold": [
+    "studio:gaps",
+    "faq:Should I remove alignment gaps and ambiguity characters in my analysis?",
+    "faq:How does baseml/codeml deal with ambiguity characters and alignment gaps?"
+   ],
+   "set": "title-like"
+  },
+  {
+   "q": "종결 코돈이 있다고 나와요",
+   "gold": [
+    "studio:stop"
+   ],
+   "set": "title-like"
+  },
+  {
+   "q": "트리는 루트가 있어야 하나요 없어야 하나요",
+   "gold": [
+    "studio:rooted",
+    "faq:How do I prepare an unrooted tree?"
+   ],
+   "set": "title-like"
+  },
+  {
+   "q": "오메가가 999로 나왔어요",
+   "gold": [
+    "studio:w2big",
+    "faq:I got strange estimates of ω (dN/dS) like –1, 89. What do they mean?"
+   ],
+   "set": "title-like"
+  },
+  {
+   "q": "대립가설의 로그우도가 귀무가설보다 낮아요",
+   "gold": [
+    "studio:lnllow"
+   ],
+   "set": "title-like"
+  },
+  {
+   "q": "BEB 사이트는 어떻게 해석하나요",
+   "gold": [
+    "studio:beb",
+    "studio:whichsites"
+   ],
+   "set": "title-like"
+  },
+  {
+   "q": "여러 가지를 검정하면 다중검정 보정이 필요한가요",
+   "gold": [
+    "studio:multi"
+   ],
+   "set": "title-like"
+  },
+  {
+   "q": "M8이 수렴하지 않아요",
+   "gold": [
+    "studio:m8conv",
+    "faq:How can I make NSsites models 7 and 8 converge?",
+    "github:#27"
+   ],
+   "set": "title-like"
+  },
+  {
+   "q": "어떤 유전 암호를 써야 하나요",
+   "gold": [
+    "studio:icode"
+   ],
+   "set": "title-like"
+  },
+  {
+   "q": "서열 이름이 트리와 맞지 않아요",
+   "gold": [
+    "studio:names",
+    "github:#30",
+    "github:#28"
+   ],
+   "set": "title-like"
+  },
+  {
+   "q": "위양성일 가능성이 있나요",
+   "gold": [
+    "studio:fp"
+   ],
+   "set": "title-like"
+  },
+  {
+   "q": "아미노산 서열로도 분석할 수 있나요",
+   "gold": [
+    "studio:aa",
+    "github:#62"
+   ],
+   "set": "title-like"
+  },
+  {
+   "q": "논문 방법 부분은 어떻게 써야 하나요",
+   "gold": [
+    "studio:methods",
+    "studio:cite"
+   ],
+   "set": "title-like"
+  },
+  {
+   "q": "내 서열이 서버로 업로드되나요",
+   "gold": [
+    "studio:privacy"
+   ],
+   "set": "title-like"
+  },
+  {
+   "q": "분기 시간 추정은 어떻게 하나요",
+   "gold": [
+    "studio:mcmctree",
+    "manual:mcmctree/Overview"
+   ],
+   "set": "title-like"
+  },
+  {
+   "q": "화석 보정은 어떻게 입력하나요",
+   "gold": [
+    "studio:mccal",
+    "manual:mcmctree/Fossil calibration",
+    "studio:mcchoose"
+   ],
+   "set": "title-like"
+  },
+  {
+   "q": "MCMC가 수렴했는지 어떻게 알 수 있나요",
+   "gold": [
+    "studio:mcconv"
+   ],
+   "set": "title-like"
+  },
+  {
+   "q": "코돈 위치별로 파티션을 나눠야 하나요",
+   "gold": [
+    "studio:mcpartition"
+   ],
+   "set": "title-like"
+  },
+  {
+   "q": "실행 시간이 너무 오래 걸려요",
+   "gold": [
+    "studio:time",
+    "faq:My data set is too large. Can I still analyze them?",
+    "github:#42"
+   ],
+   "set": "title-like"
+  },
+  {
+   "q": "여러 유전자 결과를 한 번에 정리하고 싶어요",
+   "gold": [
+    "studio:summary"
+   ],
+   "set": "title-like"
+  },
+  {
+   "q": "결과를 저장하거나 공유하는 방법",
+   "gold": [
+    "studio:save"
+   ],
+   "set": "title-like"
+  },
+  {
+   "q": "가지 모델에서 오메가가 높으면 양성선택인가요",
+   "gold": [
+    "studio:branchmodel",
+    "faq:Can I conclude positive selection if I found significantly higher dN/dS ratios for my branches of interest than for other branches?"
+   ],
+   "set": "title-like"
+  },
+  {
+   "q": "my result is not the same when I run it twice",
+   "gold": [
+    "studio:omega0",
+    "studio:m8conv",
+    "faq:How can I make NSsites models 7 and 8 converge?"
+   ],
+   "set": "paraphrase-dev"
+  },
+  {
+   "q": "the program complains about the phylogeny file right at the end",
+   "gold": [
+    "github:#67",
+    "github:#56",
+    "studio:tree"
+   ],
+   "set": "paraphrase-test"
+  },
+  {
+   "q": "the value for the selected category is absurdly high",
+   "gold": [
+    "studio:w2big",
+    "faq:I got strange estimates of ω (dN/dS) like –1, 89. What do they mean?"
+   ],
+   "set": "paraphrase-dev"
+  },
+  {
+   "q": "how do I tell the program which lineage to test",
+   "gold": [
+    "studio:mark",
+    "manual:Data file formats/Tree file format and representations of tree topology"
+   ],
+   "set": "paraphrase-test"
+  },
+  {
+   "q": "missing data in my alignment: delete or keep",
+   "gold": [
+    "studio:gaps",
+    "faq:Should I remove alignment gaps and ambiguity characters in my analysis?",
+    "faq:How does baseml/codeml deal with ambiguity characters and alignment gaps?"
+   ],
+   "set": "paraphrase-dev"
+  },
+  {
+   "q": "sequence length cannot be divided into triplets",
+   "gold": [
+    "faq:Why did I get this message: “1967 nucleotides, not a multiple of 3!?”",
+    "studio:stop"
+   ],
+   "set": "paraphrase-test"
+  },
+  {
+   "q": "is a fast-evolving lineage proof of Darwinian selection",
+   "gold": [
+    "studio:branchmodel",
+    "faq:Can I conclude positive selection if I found significantly higher dN/dS ratios for my branches of interest than for other branches?"
+   ],
+   "set": "paraphrase-dev"
+  },
+  {
+   "q": "the more complex model fits worse than the simpler one",
+   "gold": [
+    "studio:lnllow"
+   ],
+   "set": "paraphrase-test"
+  },
+  {
+   "q": "no single residue is strongly supported although the test passed",
+   "gold": [
+    "studio:nobeb",
+    "studio:beb"
+   ],
+   "set": "paraphrase-dev"
+  },
+  {
+   "q": "adjusting p-values when testing many lineages",
+   "gold": [
+    "studio:multi"
+   ],
+   "set": "paraphrase-test"
+  },
+  {
+   "q": "two nested site models give the same score",
+   "gold": [
+    "studio:m2ap1"
+   ],
+   "set": "paraphrase-dev"
+  },
+  {
+   "q": "the beta distribution comparison is significant but the discrete one is not",
+   "gold": [
+    "studio:m7only",
+    "studio:sitetests"
+   ],
+   "set": "paraphrase-test"
+  },
+  {
+   "q": "vertebrate mitochondrial translation table",
+   "gold": [
+    "studio:icode",
+    "manual:codeml (codonml and aaml)/The control file"
+   ],
+   "set": "paraphrase-dev"
+  },
+  {
+   "q": "keep the branch lengths from my input tree",
+   "gold": [
+    "studio:fixbl",
+    "manual:codeml (codonml and aaml)/The control file"
+   ],
+   "set": "paraphrase-test"
+  },
+  {
+   "q": "taxon labels are inconsistent between my two files",
+   "gold": [
+    "studio:names",
+    "github:#30",
+    "github:#28"
+   ],
+   "set": "paraphrase-dev"
+  },
+  {
+   "q": "synonymous changes look saturated",
+   "gold": [
+    "studio:diverge",
+    "faq:Are my sequences too divergent for a sensible ML analysis?",
+    "github:#16"
+   ],
+   "set": "paraphrase-test"
+  },
+  {
+   "q": "what is the maximum number of taxa",
+   "gold": [
+    "faq:What are the limits in terms of number of sequences in the alignment?",
+    "faq:My data set is too large. Can I still analyze them?"
+   ],
+   "set": "paraphrase-dev"
+  },
+  {
+   "q": "can I analyse peptides directly",
+   "gold": [
+    "studio:aa",
+    "github:#62"
+   ],
+   "set": "paraphrase-test"
+  },
+  {
+   "q": "detecting divergent selection between clades",
+   "gold": [
+    "studio:clade",
+    "studio:claderead"
+   ],
+   "set": "paraphrase-dev"
+  },
+  {
+   "q": "is my analysis kept private",
+   "gold": [
+    "studio:privacy"
+   ],
+   "set": "paraphrase-test"
+  },
+  {
+   "q": "how do I tell the program the age of a fossil",
+   "gold": [
+    "studio:mccal",
+    "manual:mcmctree/Fossil calibration",
+    "studio:mcchoose"
+   ],
+   "set": "paraphrase-dev"
+  },
+  {
+   "q": "the dating program demands an upper bound for the oldest node",
+   "gold": [
+    "github:#87",
+    "github:#80",
+    "studio:mccal"
+   ],
+   "set": "paraphrase-test"
+  },
+  {
+   "q": "how do I know the dating chains have mixed",
+   "gold": [
+    "studio:mcconv"
+   ],
+   "set": "paraphrase-dev"
+  },
+  {
+   "q": "separate rates for first, second and third positions when dating",
+   "gold": [
+    "studio:mcpartition"
+   ],
+   "set": "paraphrase-test"
+  },
+  {
+   "q": "speeding up dating of a large genome alignment with a Hessian",
+   "gold": [
+    "manual:mcmctree/Approximate likelihood calculation",
+    "studio:mcmctree"
+   ],
+   "set": "paraphrase-dev"
+  },
+  {
+   "q": "build the programs from source on a Mac",
+   "gold": [
+    "manual:Compiling and punning PAML programs/Mac OS X",
+    "manual:Miscelaneous notes/UNIX/Linux/Mac OSX notes",
+    "faq:Windows, UNIX, and MAC OS X basics"
+   ],
+   "set": "paraphrase-test"
+  },
+  {
+   "q": "generate artificial alignments for a power analysis",
+   "gold": [
+    "manual:evolver/evolver",
+    "faq:How do I simulate data under codon models of variable dN/dS (omega) ratios among sites as did Anisimova et al. (2001 MBE)?"
+   ],
+   "set": "paraphrase-dev"
+  },
+  {
+   "q": "an invariant column was flagged as adaptive",
+   "gold": [
+    "github:#57"
+   ],
+   "set": "paraphrase-test"
+  },
+  {
+   "q": "my tree has unresolved nodes",
+   "gold": [
+    "github:#92"
+   ],
+   "set": "paraphrase-dev"
+  },
+  {
+   "q": "reporting the analysis in a manuscript",
+   "gold": [
+    "studio:methods",
+    "studio:cite"
+   ],
+   "set": "paraphrase-test"
+  },
+  {
+   "q": "두 번 돌렸더니 결과가 달라요",
+   "gold": [
+    "studio:omega0",
+    "studio:m8conv",
+    "faq:How can I make NSsites models 7 and 8 converge?"
+   ],
+   "set": "paraphrase-dev"
+  },
+  {
+   "q": "어느 계통을 검사할지 프로그램에 어떻게 알려주나요",
+   "gold": [
+    "studio:mark"
+   ],
+   "set": "paraphrase-test"
+  },
+  {
+   "q": "모델이 더 복잡한데 적합도가 더 나빠요",
+   "gold": [
+    "studio:lnllow"
+   ],
+   "set": "paraphrase-dev"
+  },
+  {
+   "q": "화석 나이를 어떻게 넣나요",
+   "gold": [
+    "studio:mccal",
+    "manual:mcmctree/Fossil calibration",
+    "studio:mcchoose"
+   ],
+   "set": "paraphrase-test"
+  },
+  {
+   "q": "결과가 우연일 수도 있나요",
+   "gold": [
+    "studio:fp"
+   ],
+   "set": "paraphrase-dev"
+  },
+  {
+   "q": "could misaligned codons create a false selection signal",
+   "gold": [
+    "studio:alncheck",
+    "studio:fp"
+   ],
+   "set": "new-notes"
+  },
+  {
+   "q": "two bases changed in one codon on the same branch",
+   "gold": [
+    "studio:mnm"
+   ],
+   "set": "new-notes"
+  },
+  {
+   "q": "is it positive selection or just relaxed purifying selection",
+   "gold": [
+    "studio:relaxed",
+    "studio:branchmodel"
+   ],
+   "set": "new-notes"
+  },
+  {
+   "q": "does recombination affect site model results",
+   "gold": [
+    "studio:recomb"
+   ],
+   "set": "new-notes"
+  },
+  {
+   "q": "my test is not significant, can I say there was no selection",
+   "gold": [
+    "studio:power"
+   ],
+   "set": "new-notes"
+  },
+  {
+   "q": "what do the selected sites mean for protein function",
+   "gold": [
+    "studio:bio",
+    "studio:3d"
+   ],
+   "set": "new-notes"
+  },
+  {
+   "q": "should I use the species tree or a gene tree",
+   "gold": [
+    "studio:whichtree"
+   ],
+   "set": "new-notes"
+  },
+  {
+   "q": "the prior-only ages do not match my calibrations",
+   "gold": [
+    "studio:mcprior"
+   ],
+   "set": "new-notes"
+  },
+  {
+   "q": "strict or relaxed clock, which one",
+   "gold": [
+    "studio:mcclock",
+    "studio:mcbd"
+   ],
+   "set": "new-notes"
+  },
+  {
+   "q": "credibility intervals are very wide even with lots of data",
+   "gold": [
+    "studio:mcinf"
+   ],
+   "set": "new-notes"
+  },
+  {
+   "q": "the two chains give different node ages",
+   "gold": [
+    "studio:mcfail",
+    "studio:mcconv"
+   ],
+   "set": "new-notes"
+  },
+  {
+   "q": "how to set the rate prior",
+   "gold": [
+    "studio:mcrate",
+    "studio:mcbd"
+   ],
+   "set": "new-notes"
+  },
+  {
+   "q": "유전자 전체 오메가가 1보다 작은데 양성선택 사이트가 있을 수 있나요",
+   "gold": [
+    "studio:wholeomega"
+   ],
+   "set": "new-notes"
+  },
+  {
+   "q": "재조합이 결과에 영향을 주나요",
+   "gold": [
+    "studio:recomb"
+   ],
+   "set": "new-notes"
+  },
+  {
+   "q": "시계 모델은 어떤 걸 써야 하나요",
+   "gold": [
+    "studio:mcclock",
+    "studio:mcbd"
+   ],
+   "set": "new-notes"
+  },
+  {
+   "q": "how do I check convergence by running MCMCtree twice",
+   "gold": [
+    "tutorial:MCMCtree output files and checking convergence between two runs"
+   ],
+   "set": "tutorials"
+  },
+  {
+   "q": "how do I change the time unit from 100 Myr to 1 Myr",
+   "gold": [
+    "tutorial:Changing the time scale: how the rate priors must change"
+   ],
+   "set": "tutorials"
+  },
+  {
+   "q": "MCMCtree with amino acid sequences and the approximate method",
+   "gold": [
+    "tutorial:Approximate likelihood with protein data (WAG+Gamma Hessian with codeml)"
+   ],
+   "set": "tutorials"
+  },
+  {
+   "q": "what is the Infinitesites program",
+   "gold": [
+    "tutorial:Infinite-sites analysis under the clock (Infinitesites program)"
+   ],
+   "set": "tutorials"
+  },
+  {
+   "q": "what do the acceptance proportions mean while MCMCtree runs",
+   "gold": [
+    "tutorial:Running MCMCtree: auto-finetune and acceptance proportions"
+   ],
+   "set": "tutorials"
+  },
+  {
+   "q": "how to rename out.BV to in.BV and run the second step",
+   "gold": [
+    "tutorial:Approximate likelihood, step 2: MCMC with in.BV (usedata = 2)"
+   ],
+   "set": "tutorials"
+  },
+  {
+   "q": "What is the branch-site model?",
+   "gold": [
+    "studio:bsmodel"
+   ],
+   "set": "models"
+  },
+  {
+   "q": "what is model A",
+   "gold": [
+    "studio:bsmodel"
+   ],
+   "set": "models"
+  },
+  {
+   "q": "What is M0?",
+   "gold": [
+    "studio:m0"
+   ],
+   "set": "models"
+  },
+  {
+   "q": "What is M1a and M2a?",
+   "gold": [
+    "studio:m1m2"
+   ],
+   "set": "models"
+  },
+  {
+   "q": "What is the difference between M7 and M8?",
+   "gold": [
+    "studio:m7m8"
+   ],
+   "set": "models"
+  },
+  {
+   "q": "what is M8a",
+   "gold": [
+    "studio:m8a"
+   ],
+   "set": "models"
+  },
+  {
+   "q": "What is the M3 model?",
+   "gold": [
+    "studio:m3"
+   ],
+   "set": "models"
+  },
+  {
+   "q": "what is the free-ratio model",
+   "gold": [
+    "studio:branchmodels"
+   ],
+   "set": "models"
+  },
+  {
+   "q": "what is the two-ratio model",
+   "gold": [
+    "studio:branchmodels"
+   ],
+   "set": "models"
+  },
+  {
+   "q": "What is the branch model?",
+   "gold": [
+    "studio:branchmodels"
+   ],
+   "set": "models"
+  },
+  {
+   "q": "difference between branch model and branch-site model",
+   "gold": [
+    "studio:modelfamilies"
+   ],
+   "set": "models"
+  },
+  {
+   "q": "what is clade model C",
+   "gold": [
+    "studio:clade"
+   ],
+   "set": "models"
+  },
+  {
+   "q": "what is M2a_rel",
+   "gold": [
+    "studio:clade",
+    "studio:models"
+   ],
+   "set": "models"
+  },
+  {
+   "q": "which site model should I use",
+   "gold": [
+    "studio:sitemodels",
+    "studio:sitetests"
+   ],
+   "set": "models"
+  },
+  {
+   "q": "what are the models in codeml",
+   "gold": [
+    "studio:models"
+   ],
+   "set": "models"
+  },
+  {
+   "q": "what does NSsites = 8 do",
+   "gold": [
+    "studio:m7m8",
+    "studio:m8a"
+   ],
+   "set": "models"
+  },
+  {
+   "q": "what is the null model of the branch-site test",
+   "gold": [
+    "studio:bsmodel"
+   ],
+   "set": "models"
+  },
+  {
+   "q": "explain the site models",
+   "gold": [
+    "studio:sitemodels"
+   ],
+   "set": "models"
+  },
+  {
+   "q": "how do site models work",
+   "gold": [
+    "studio:sitemodels"
+   ],
+   "set": "models"
+  },
+  {
+   "q": "what is model B",
+   "gold": [
+    "studio:modelb"
+   ],
+   "set": "models"
+  },
+  {
+   "q": "what is the correlated rates model",
+   "gold": [
+    "studio:mcclock"
+   ],
+   "set": "models"
+  },
+  {
+   "q": "what substitution model should I use in MCMCtree",
+   "gold": [
+    "studio:nucmodels"
+   ],
+   "set": "models"
+  },
+  {
+   "q": "what is HKY85 in baseml",
+   "gold": [
+    "studio:nucmodels"
+   ],
+   "set": "models"
+  },
+  {
+   "q": "what is the GY94 model",
+   "gold": [
+    "studio:codonmodel"
+   ],
+   "set": "models"
+  },
+  {
+   "q": "what is the codon model",
+   "gold": [
+    "studio:codonmodel"
+   ],
+   "set": "models"
+  },
+  {
+   "q": "브랜치 사이트 모델이 뭐야?",
+   "gold": [
+    "studio:bsmodel"
+   ],
+   "set": "models"
+  },
+  {
+   "q": "사이트 모델 설명해줘",
+   "gold": [
+    "studio:sitemodels"
+   ],
+   "set": "models"
+  },
+  {
+   "q": "모델 A가 뭐야",
+   "gold": [
+    "studio:bsmodel"
+   ],
+   "set": "models"
+  },
+  {
+   "q": "클레이드 모델 C가 뭐야",
+   "gold": [
+    "studio:clade"
+   ],
+   "set": "models"
+  },
+  {
+   "q": "what AI model does the assistant use",
+   "gold": [
+    "studio:aimodel"
+   ],
+   "set": "models"
+  },
+  {
+   "q": "what is Gemma",
+   "gold": [
+    "studio:aimodel"
+   ],
+   "set": "models"
+  },
+  {
+   "q": "how many site classes does branch-site model A have",
+   "gold": [
+    "studio:bsmodel"
+   ],
+   "set": "models-test"
+  },
+  {
+   "q": "what are the parameters of the nearly neutral model",
+   "gold": [
+    "studio:m1m2"
+   ],
+   "set": "models-test"
+  },
+  {
+   "q": "why can't M7 detect positive selection",
+   "gold": [
+    "studio:m7m8"
+   ],
+   "set": "models-test"
+  },
+  {
+   "q": "is M0 vs M3 a test for positive selection",
+   "gold": [
+    "studio:m3",
+    "studio:m0m3",
+    "studio:sitetests"
+   ],
+   "set": "models-test"
+  },
+  {
+   "q": "what is the boundary problem in the M8a test",
+   "gold": [
+    "studio:m8a"
+   ],
+   "set": "models-test"
+  },
+  {
+   "q": "what is the difference between F3x4 and F61",
+   "gold": [
+    "studio:codonmodel"
+   ],
+   "set": "models-test"
+  },
+  {
+   "q": "which empirical matrix is used for proteins in MCMCtree",
+   "gold": [
+    "studio:aamodels"
+   ],
+   "set": "models-test"
+  },
+  {
+   "q": "should I use model A or model B",
+   "gold": [
+    "studio:modelb"
+   ],
+   "set": "models-test"
+  },
+  {
+   "q": "what does the one ratio model assume",
+   "gold": [
+    "studio:m0"
+   ],
+   "set": "models-test"
+  },
+  {
+   "q": "what is GTR in PAML",
+   "gold": [
+    "studio:nucmodels"
+   ],
+   "set": "models-test"
+  },
+  {
+   "q": "selection on the same codons across the whole tree which model",
+   "gold": [
+    "studio:sitemodels",
+    "studio:modelfamilies"
+   ],
+   "set": "models-test"
+  },
+  {
+   "q": "is the local model good enough to answer questions",
+   "gold": [
+    "studio:aimodel"
+   ],
+   "set": "models-test"
+  },
+  {
+   "q": "M2a 모델 파라미터",
+   "gold": [
+    "studio:m1m2"
+   ],
+   "set": "models-test"
+  },
+  {
+   "q": "베타 모델이 뭐야",
+   "gold": [
+    "studio:m7m8"
+   ],
+   "set": "models-test"
+  },
+  {
+   "q": "how were the Mx sequences aligned with TranslatorX and MAFFT",
+   "gold": [
+    "pamltut:2. Generating gene alignments › Aligning sequence data › First procedure followed to align dataset 1",
+    "pamltut:2. Generating gene alignments › Aligning sequence data › Second procedure followed to align dataset 1",
+    "pamltut:2. Generating gene alignments › Aligning sequence data › Third procedure followed to align dataset 1"
+   ],
+   "set": "paml-tutorial"
+  },
+  {
+   "q": "why were some codons removed from the Mx alignment before running codeml",
+   "gold": [
+    "pamltut:2. Generating gene alignments › Aligning sequence data › Third procedure followed to align dataset 1",
+    "pamltut:4. Summary (part 1 of 2)",
+    "pamltut:4. Summary (part 2 of 2)"
+   ],
+   "set": "paml-tutorial"
+  },
+  {
+   "q": "how was the Mx gene tree estimated with RAxML",
+   "gold": [
+    "pamltut:3. Generating gene tree › Procedure we followed"
+   ],
+   "set": "paml-tutorial"
+  },
+  {
+   "q": "what are trace plots and autocorrelation plots of an MCMC",
+   "gold": [
+    "pamltut:PART 3: MCMC diagnostics › Trace plots",
+    "pamltut:PART 3: MCMC diagnostics › Autocorrelation Function (ACF) plots"
+   ],
+   "set": "paml-tutorial"
+  },
+  {
+   "q": "how do I get the gradient and Hessian with codeml for amino acid data",
+   "gold": [
+    "pamltut:Analyses with PAML programs › Estimating branch lengths, Hessian, and gradient (part 1 of 4)",
+    "pamltut:Analyses with PAML programs › Estimating branch lengths, Hessian, and gradient (part 2 of 4)",
+    "pamltut:Analyses with PAML programs › Estimating branch lengths, Hessian, and gradient (part 3 of 4)",
+    "pamltut:Analyses with PAML programs › Estimating branch lengths, Hessian, and gradient (part 4 of 4)"
+   ],
+   "set": "paml-tutorial"
+  },
+  {
+   "q": "what did the tutorial find with the branch-site test for duck and chicken",
+   "gold": [
+    "pamltut:Likelihood Ratio Test (LRT)",
+    "pamltut:Likelihood Ratio Test (LRT)",
+    "pamltut:2. Likelihood Ratio Test (LRT)"
+   ],
+   "set": "paml-tutorial"
+  },
+  {
+   "q": "how do I analyse several genes together in codeml with option G",
+   "gold": [
+    "pamltut:Analyses with more than one gene",
+    "pamltut:Case a (part 1 of 2)",
+    "pamltut:Case a (part 2 of 2)",
+    "pamltut:Case b (part 1 of 2)",
+    "pamltut:Case b (part 2 of 2)",
+    "pamltut:Case c (part 1 of 3)",
+    "pamltut:Case c (part 2 of 3)",
+    "pamltut:Case c (part 3 of 3)",
+    "pamltut:Case d (part 1 of 2)",
+    "pamltut:Case d (part 2 of 2)"
+   ],
+   "set": "paml-tutorial"
+  },
+  {
+   "q": "how do I plot my timetree with TreeViewer",
+   "gold": [
+    "pamltut:Display your timetree",
+    "pamltut:Plotting with TreeViewer"
+   ],
+   "set": "paml-tutorial"
+  },
+  {
+   "q": "what is the efficiency of an MCMC chain",
+   "gold": [
+    "pamltut:PART 3: MCMC diagnostics › Chain efficiency"
+   ],
+   "set": "paml-tutorial"
+  },
+  {
+   "q": "how do I compile PAML from source on Linux",
+   "gold": [
+    "wiki:PAML Wiki · Installation/PAML for Linux",
+    "wiki:PAML Wiki · Installation/PAML for Linux › Exporting paths (Linux)"
+   ],
+   "set": "paml-wiki"
+  },
+  {
+   "q": "what is the interleaved format of a sequence file",
+   "gold": [
+    "wiki:PAML Wiki · Data formatting/Sequence data file format",
+    "wiki:PAML Wiki · Data formatting/Sequence data file format › Sequential and interleaved formats",
+    "wiki:PAML Wiki · Data formatting/Sequence data file format › Sequential and interleaved formats › Species/sequence names (part 1 of 2)",
+    "wiki:PAML Wiki · Data formatting/Sequence data file format › Sequential and interleaved formats › Species/sequence names (part 2 of 2)",
+    "wiki:PAML Wiki · Data formatting/Sequence data file format › Sequential and interleaved formats › Option G (part 1 of 2)",
+    "wiki:PAML Wiki · Data formatting/Sequence data file format › Sequential and interleaved formats › Option G (part 2 of 2)",
+    "wiki:PAML Wiki · Data formatting/Sequence data file format › Sequential and interleaved formats › Option G for codon sequences (CODEML with seqtype = 1)",
+    "wiki:PAML Wiki · Data formatting/Sequence data file format › Site pattern counts (part 1 of 3)",
+    "wiki:PAML Wiki · Data formatting/Sequence data file format › Site pattern counts (part 2 of 3)",
+    "wiki:PAML Wiki · Data formatting/Sequence data file format › Site pattern counts (part 3 of 3)",
+    "wiki:PAML Wiki · Data formatting/Sequence data file format › Site pattern counts › Possible uses of this option"
+   ],
+   "set": "paml-wiki"
+  },
+  {
+   "q": "how do I use the lower bound L(tL,p,c) calibration in MCMCtree",
+   "gold": [
+    "wiki:PAML Wiki · MCMCtree/Calibrations: how to set up node age constraints? (part 1 of 4)",
+    "wiki:PAML Wiki · MCMCtree/Calibrations: how to set up node age constraints? (part 2 of 4)",
+    "wiki:PAML Wiki · MCMCtree/Calibrations: how to set up node age constraints? (part 3 of 4)",
+    "wiki:PAML Wiki · MCMCtree/Calibrations: how to set up node age constraints? (part 4 of 4)",
+    "wiki:PAML Wiki · MCMCtree/Calibrations: how to set up node age constraints? › How to visualise your calibration densities?"
+   ],
+   "set": "paml-wiki"
+  },
+  {
+   "q": "what are the options of the evolver program",
+   "gold": [
+    "wiki:PAML Wiki · Evolver/evolver (part 1 of 4)",
+    "wiki:PAML Wiki · Evolver/evolver (part 2 of 4)",
+    "wiki:PAML Wiki · Evolver/evolver (part 3 of 4)",
+    "wiki:PAML Wiki · Evolver/evolver (part 4 of 4)",
+    "wiki:PAML Wiki · Evolver/Simulating phylogenies under relaxed-clock models",
+    "wiki:PAML Wiki · Evolver/Notes on possible warning/error messages when simulating large genomic datasets"
+   ],
+   "set": "paml-wiki"
+  },
+  {
+   "q": "which nucleotide substitution models does BASEML implement",
+   "gold": [
+    "wiki:PAML Wiki · Substitution models/Nucleotide substitution models (part 1 of 2)",
+    "wiki:PAML Wiki · Substitution models/Nucleotide substitution models (part 2 of 2)",
+    "wiki:PAML Wiki · BASEML/Control file (part 1 of 17)",
+    "wiki:PAML Wiki · BASEML/Control file (part 2 of 17: seqfile, noisy, verbose, runmode, model)",
+    "wiki:PAML Wiki · BASEML/Control file (part 3 of 17: Mgene)",
+    "wiki:PAML Wiki · BASEML/Control file (part 4 of 17)",
+    "wiki:PAML Wiki · BASEML/Control file (part 5 of 17)",
+    "wiki:PAML Wiki · BASEML/Control file (part 6 of 17: ndata)",
+    "wiki:PAML Wiki · BASEML/Control file (part 7 of 17: clock)",
+    "wiki:PAML Wiki · BASEML/Control file (part 8 of 17: TipDate, fix_kappa, fix_alpa)",
+    "wiki:PAML Wiki · BASEML/Control file (part 9 of 17)",
+    "wiki:PAML Wiki · BASEML/Control file (part 10 of 17: fix_rho, nparK, nhomo)",
+    "wiki:PAML Wiki · BASEML/Control file (part 11 of 17)",
+    "wiki:PAML Wiki · BASEML/Control file (part 12 of 17)",
+    "wiki:PAML Wiki · BASEML/Control file (part 13 of 17)",
+    "wiki:PAML Wiki · BASEML/Control file (part 14 of 17)",
+    "wiki:PAML Wiki · BASEML/Control file (part 15 of 17: getSE, RateAncestor)",
+    "wiki:PAML Wiki · BASEML/Control file (part 16 of 17: Small_Diff, cleandata, method, icode)",
+    "wiki:PAML Wiki · BASEML/Control file (part 17 of 17: fix_blength)"
+   ],
+   "set": "paml-wiki"
+  },
+  {
+   "q": "what is the infinite-sites plot in Infinitesites",
+   "gold": [
+    "wiki:PAML Wiki · Infinitesites/infinitesites (part 1 of 2)",
+    "wiki:PAML Wiki · Infinitesites/infinitesites (part 2 of 2)"
+   ],
+   "set": "paml-wiki"
+  },
+  {
+   "q": "what does yn00 compute and which methods does it use",
+   "gold": [
+    "wiki:PAML Wiki · yn00/yn00 (part 1 of 2)",
+    "wiki:PAML Wiki · yn00/yn00 (part 2 of 2)"
+   ],
+   "set": "paml-wiki"
+  },
+  {
+   "q": "how do I write branch labels and node labels in the tree file",
+   "gold": [
+    "wiki:PAML Wiki · Data formatting/Tree file format and representations of tree topology",
+    "wiki:PAML Wiki · Data formatting/Tree file format and representations of tree topology › Parenthesis notation",
+    "wiki:PAML Wiki · Data formatting/Tree file format and representations of tree topology › Tree files produced by PAUP and MacClade",
+    "wiki:PAML Wiki · Data formatting/Tree file format and representations of tree topology › Branch or node labels (part 1 of 2)",
+    "wiki:PAML Wiki · Data formatting/Tree file format and representations of tree topology › Branch or node labels (part 2 of 2)",
+    "wiki:PAML Wiki · Data formatting/Tree file format and representations of tree topology › Divergence date symbol @",
+    "wiki:PAML Wiki · Data formatting/Tree file format and representations of tree topology › Branch representation of tree topology"
+   ],
+   "set": "paml-wiki"
+  }
+ ]
+}
